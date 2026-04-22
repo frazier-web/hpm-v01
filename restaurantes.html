@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Restaurantes — Hotel Playa Mazatlán</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0B1F35;
+      --navy-dark: #0D1E2E;
+      --navy-mid: #1A3A5C;
+      --gold: #C9A067;
+      --gold-light: #DDB87A;
+      --sand: #F7F3EC;
+      --sand-dark: #EDE7DC;
+      --white: #FAF8F4;
+      --white-pure: #FFFFFF;
+      --text: #1C1C1C;
+      --text-muted: #6B7A8A;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font: 'DM Sans', system-ui, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-36px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .reveal.in,
+    .reveal-left.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ── NAV ── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 0 40px;
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background .35s ease, box-shadow .35s ease;
+    }
+
+    .nav.scrolled {
+      background: var(--navy);
+      box-shadow: 0 2px 20px rgba(0,0,0,.25);
+    }
+
+    .nav-logo img {
+      height: 44px;
+      filter: invert(1) brightness(2);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: .875rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.85);
+      letter-spacing: .04em;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--gold-light);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-lang {
+      font-size: .8rem;
+      font-weight: 600;
+      color: rgba(255,255,255,.7);
+      letter-spacing: .08em;
+      cursor: pointer;
+      transition: color .2s;
+    }
+
+    .nav-lang:hover { color: var(--gold-light); }
+
+    .btn-gold {
+      display: inline-block;
+      padding: 10px 22px;
+      background: var(--gold);
+      color: var(--navy-dark);
+      font-family: var(--font);
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      border: none;
+      cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      height: 60vh;
+      min-height: 480px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop') center/cover no-repeat;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(11,31,53,.55) 0%, rgba(11,31,53,.75) 100%);
+    }
+
+    .hero-content {
+      position: relative;
+      text-align: center;
+      padding: 0 24px;
+      max-width: 860px;
+      animation: fadeUp .9s ease both;
+    }
+
+    .hero-eyebrow {
+      font-size: .8rem;
+      font-weight: 600;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.65);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 700;
+      font-style: italic;
+      color: var(--white-pure);
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .hero-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,.78);
+      line-height: 1.65;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* ── FILTER BAR ── */
+    .filter-bar {
+      background: var(--white-pure);
+      border-bottom: 1px solid var(--sand-dark);
+      padding: 20px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 72px;
+      z-index: 50;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 8px 18px;
+      border-radius: 100px;
+      font-size: .8rem;
+      font-weight: 500;
+      letter-spacing: .03em;
+      cursor: pointer;
+      border: 1.5px solid var(--sand-dark);
+      background: transparent;
+      color: var(--text-muted);
+      transition: all .2s;
+    }
+
+    .pill:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .pill.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: var(--white-pure);
+    }
+
+    .filter-sort select {
+      padding: 8px 14px;
+      border: 1.5px solid var(--sand-dark);
+      border-radius: 6px;
+      font-family: var(--font);
+      font-size: .8rem;
+      color: var(--text-muted);
+      background: var(--white-pure);
+      cursor: pointer;
+      outline: none;
+      transition: border-color .2s;
+    }
+
+    .filter-sort select:focus { border-color: var(--gold); }
+
+    /* ── FEATURED RESTAURANT ── */
+    .featured-restaurant {
+      position: relative;
+      height: 420px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+
+    .featured-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.pexels.com/photos/1458916/pexels-photo-1458916.jpeg?auto=compress&cs=tinysrgb&w=1400&h=700&fit=crop') center/cover no-repeat;
+      transition: transform .6s ease;
+    }
+
+    .featured-restaurant:hover .featured-bg { transform: scale(1.03); }
+
+    .featured-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(11,31,53,.88) 0%, rgba(11,31,53,.25) 65%, transparent 100%);
+    }
+
+    .featured-content {
+      position: relative;
+      padding: 40px 56px;
+      width: 100%;
+      max-width: 760px;
+    }
+
+    .badge-gold {
+      display: inline-block;
+      padding: 5px 14px;
+      background: var(--gold);
+      color: var(--navy-dark);
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .featured-content h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-style: italic;
+      color: var(--white-pure);
+      margin-bottom: 12px;
+    }
+
+    .featured-content p {
+      color: rgba(255,255,255,.8);
+      font-size: .95rem;
+      line-height: 1.6;
+      max-width: 540px;
+      margin-bottom: 20px;
+    }
+
+    .featured-info {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+
+    .featured-info span {
+      font-size: .8rem;
+      color: rgba(255,255,255,.7);
+      font-weight: 400;
+    }
+
+    .featured-info span strong {
+      color: rgba(255,255,255,.9);
+      font-weight: 600;
+    }
+
+    .badge-included {
+      padding: 4px 12px;
+      background: rgba(201,160,103,.22);
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      border-radius: 4px;
+    }
+
+    /* ── RESTAURANT GRID ── */
+    .restaurant-grid-section {
+      background: var(--white-pure);
+      padding: 72px 40px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+
+    .section-eyebrow {
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.25;
+    }
+
+    .restaurant-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .restaurant-card {
+      background: var(--white);
+      border: 1px solid var(--sand-dark);
+      overflow: hidden;
+      transition: box-shadow .3s, transform .3s;
+      position: relative;
+    }
+
+    .restaurant-card:hover {
+      box-shadow: 0 12px 40px rgba(11,31,53,.12);
+      transform: translateY(-4px);
+    }
+
+    .restaurant-card.show-night {
+      border-color: var(--gold);
+    }
+
+    .card-img {
+      position: relative;
+      height: 210px;
+      overflow: hidden;
+    }
+
+    .card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+
+    .restaurant-card:hover .card-img img { transform: scale(1.06); }
+
+    .card-show-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--gold);
+      color: var(--navy-dark);
+      font-size: .67rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+    }
+
+    .card-body {
+      padding: 22px 24px 26px;
+    }
+
+    .card-cuisine-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 100px;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .tag-buffet     { background: #E8F4FD; color: #2680C2; }
+    .tag-snacks     { background: #FEF3C7; color: #92600A; }
+    .tag-show       { background: #FDF2F8; color: #9C27B0; }
+    .tag-mariscos   { background: #E6FAF0; color: #1B7A4B; }
+    .tag-carta      { background: #FFF0EC; color: #C0392B; }
+
+    .card-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .card-hours {
+      font-size: .8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .card-hours span { font-weight: 600; color: var(--text); }
+
+    .card-desc {
+      font-size: .85rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 14px;
+    }
+
+    .badge-plan {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 4px;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+
+    .badge-plan.included {
+      background: #E6FAF0;
+      color: #1B7A4B;
+    }
+
+    .badge-plan.extra {
+      background: rgba(201,160,103,.15);
+      border: 1px solid var(--gold);
+      color: #8B6230;
+    }
+
+    /* ── STORYTELLING BLOCK ── */
+    .storytelling {
+      background: var(--navy-dark);
+      padding: 80px 40px;
+    }
+
+    .storytelling-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .storytelling-img {
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0,0,0,.4);
+    }
+
+    .storytelling-img img {
+      width: 100%;
+      height: 480px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .storytelling-text .eyebrow {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .storytelling-text h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-style: italic;
+      color: var(--white-pure);
+      line-height: 1.2;
+      margin-bottom: 22px;
+    }
+
+    .storytelling-text p {
+      color: rgba(255,255,255,.7);
+      font-size: .95rem;
+      line-height: 1.75;
+      margin-bottom: 32px;
+    }
+
+    .dish-highlights {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dish-highlights li {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: rgba(255,255,255,.85);
+      font-size: .92rem;
+      font-weight: 500;
+    }
+
+    .dish-highlights li::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ── CROSS LINKS ── */
+    .cross-links {
+      background: var(--sand);
+      padding: 72px 40px;
+    }
+
+    .cross-links-header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .cross-links-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .cross-links-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .cross-card {
+      background: var(--white-pure);
+      border: 1px solid var(--sand-dark);
+      padding: 36px 28px;
+      text-align: center;
+      transition: box-shadow .3s, transform .3s;
+    }
+
+    .cross-card:hover {
+      box-shadow: 0 8px 32px rgba(11,31,53,.1);
+      transform: translateY(-3px);
+    }
+
+    .cross-card-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+    }
+
+    .cross-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .cross-card p {
+      font-size: .85rem;
+      color: var(--text-muted);
+      line-height: 1.55;
+      margin-bottom: 20px;
+    }
+
+    .btn-outline-navy {
+      display: inline-block;
+      padding: 9px 20px;
+      border: 1.5px solid var(--navy);
+      color: var(--navy);
+      font-family: var(--font);
+      font-size: .78rem;
+      font-weight: 600;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      transition: background .2s, color .2s;
+    }
+
+    .btn-outline-navy:hover {
+      background: var(--navy);
+      color: var(--white-pure);
+    }
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      background: var(--white-pure);
+      padding: 72px 40px;
+      text-align: center;
+    }
+
+    .newsletter h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      color: var(--navy);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .newsletter p {
+      color: var(--text-muted);
+      font-size: .9rem;
+      margin-bottom: 28px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0;
+      max-width: 440px;
+      margin: 0 auto;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      padding: 12px 18px;
+      border: 1.5px solid var(--sand-dark);
+      border-right: none;
+      font-family: var(--font);
+      font-size: .875rem;
+      color: var(--text);
+      background: var(--white-pure);
+      outline: none;
+    }
+
+    .newsletter-form input:focus { border-color: var(--gold); }
+
+    .newsletter-form button {
+      padding: 12px 24px;
+      background: var(--gold);
+      border: none;
+      color: var(--navy-dark);
+      font-family: var(--font);
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .2s;
+    }
+
+    .newsletter-form button:hover { background: var(--gold-light); }
+
+    /* ── FOOTER ── */
+    .footer {
+      background: var(--navy);
+      padding: 64px 40px 32px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr 1fr;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto 48px;
+    }
+
+    .footer-brand img {
+      height: 40px;
+      filter: invert(1) brightness(2);
+      margin-bottom: 16px;
+    }
+
+    .footer-brand p {
+      font-size: .85rem;
+      color: rgba(255,255,255,.55);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 12px;
+    }
+
+    .social-icon {
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255,255,255,.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,.6);
+      font-size: .75rem;
+      font-weight: 700;
+      transition: border-color .2s, color .2s;
+    }
+
+    .social-icon:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .footer-col h4 {
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-col ul li a {
+      font-size: .85rem;
+      color: rgba(255,255,255,.55);
+      transition: color .2s;
+    }
+
+    .footer-col ul li a:hover { color: var(--gold-light); }
+
+    .footer-col p {
+      font-size: .85rem;
+      color: rgba(255,255,255,.55);
+      line-height: 1.65;
+    }
+
+    .footer-divider {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,.1);
+      max-width: 1200px;
+      margin: 0 auto 24px;
+    }
+
+    .footer-bottom {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .footer-bottom p {
+      font-size: .78rem;
+      color: rgba(255,255,255,.35);
+    }
+
+    .footer-bottom-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    .footer-bottom-links a {
+      font-size: .78rem;
+      color: rgba(255,255,255,.35);
+      transition: color .2s;
+    }
+
+    .footer-bottom-links a:hover { color: var(--gold-light); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 1024px) {
+      .restaurant-grid { grid-template-columns: repeat(2, 1fr); }
+      .storytelling-inner { grid-template-columns: 1fr; gap: 40px; }
+      .storytelling-img img { height: 340px; }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 768px) {
+      .nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      .filter-bar { padding: 16px 20px; top: 72px; }
+      .featured-content { padding: 28px 24px; }
+      .restaurant-grid { grid-template-columns: 1fr; }
+      .restaurant-grid-section { padding: 52px 20px; }
+      .storytelling { padding: 60px 20px; }
+      .cross-links { padding: 52px 20px; }
+      .cross-links-grid { grid-template-columns: 1fr; }
+      .newsletter { padding: 52px 20px; }
+      .footer { padding: 52px 20px 28px; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.75rem; }
+    }
+
+    /* ── CARD HIDE (filter) ── */
+    .restaurant-card[data-hidden="true"] {
+      display: none;
+    }
+  </style>
+  <link rel="stylesheet" href="styles/brand.css">
+</head>
+<body>
+
+  <!-- ════════ NAV ════════ -->
+  <nav class="nav" id="mainNav">
+    <div class="container">
+      <div class="nav-inner">
+
+        <a href="/" class="nav-logo">
+          <img src="Logo.png" alt="Hotel Playa Mazatlán">
+          <div class="nav-logo-text">
+            <strong>Hotel Playa Mazatlán</strong>
+            <span>Zona Dorada · Desde 1955</span>
+          </div>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="/habitaciones">Habitaciones</a></li>
+          <li><a href="/restaurantes">Restaurantes</a></li>
+          <li><a href="/amenidades">Amenidades</a></li>
+          <li><a href="/eventos">Eventos</a></li>
+          <li><a href="/ofertas">Ofertas</a></li>
+          <li><a href="/nosotros">Nosotros</a></li>
+        </ul>
+
+        <div class="nav-right">
+          <div class="nav-lang">ES <span>|</span> EN</div>
+          <a href="/reservar" class="btn-gold">Reservar ahora</a>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- ════════ HERO ════════ -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Gastronomía &middot; Hotel Playa Mazatlán</p>
+      <h1>Cene frente al mar &mdash; el camarón de Mazatlán, cocina Sinaloense y shows bajo las estrellas</h1>
+      <p class="hero-sub">20 establecimientos gastronómicos. Desde buffet internacional hasta cenas show a la italiana. Todo incluido en su plan.</p>
+    </div>
+  </section>
+
+  <!-- ════════ FILTER BAR ════════ -->
+  <div class="filter-bar" id="filterBar">
+    <div class="filter-pills">
+      <button class="pill active" data-filter="todos">Todos</button>
+      <button class="pill" data-filter="buffet">Buffet</button>
+      <button class="pill" data-filter="carta">A la Carta</button>
+      <button class="pill" data-filter="snacks">Snacks &amp; Bar</button>
+      <button class="pill" data-filter="shows">Shows Nocturnos</button>
+      <button class="pill" data-filter="terraza">Terraza al Mar</button>
+    </div>
+    <div class="filter-sort">
+      <select aria-label="Ordenar restaurantes">
+        <option>Por horario</option>
+        <option>Nombre A–Z</option>
+        <option>Incluidos primero</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- ════════ FEATURED RESTAURANT ════════ -->
+  <section class="featured-restaurant reveal" data-category="terraza">
+    <div class="featured-bg"></div>
+    <div class="featured-overlay"></div>
+    <div class="featured-content">
+      <div class="badge-gold">Restaurante Insignia</div>
+      <h2>Terraza Playa</h2>
+      <p>Mariscos al estilo Sinaloense, camarones de la bahía, ceviches tradicionales &mdash; con la mejor vista del Pacífico.</p>
+      <div class="featured-info">
+        <span><strong>Horario:</strong> 7:00–22:00</span>
+        <span><strong>Dress code:</strong> Smart casual</span>
+        <span class="badge-included">Incluido en plan</span>
+      </div>
+      <a href="#reservar" class="btn-gold">Reservar mesa</a>
+    </div>
+  </section>
+
+  <!-- ════════ RESTAURANT GRID ════════ -->
+  <section class="restaurant-grid-section">
+    <div class="section-header reveal">
+      <p class="section-eyebrow">Nuestros Restaurantes</p>
+      <h2>20 opciones gastronómicas para cada momento</h2>
+    </div>
+
+    <div class="restaurant-grid" id="restaurantGrid">
+
+      <!-- El Zarpe -->
+      <div class="restaurant-card reveal" data-category="buffet">
+        <div class="card-img">
+          <img src="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="El Zarpe — Buffet Internacional" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="card-cuisine-tag tag-buffet">Buffet Internacional</span>
+          <h3>El Zarpe</h3>
+          <p class="card-hours">Horario: <span>7:00–10:30 &middot; 13:00–15:00 &middot; 19:00–21:30</span></p>
+          <p class="card-desc">Amplio buffet con estaciones internacionales y especialidades mexicanas para desayuno, comida y cena.</p>
+          <span class="badge-plan included">Incluido: Sí</span>
+        </div>
+      </div>
+
+      <!-- La Carreta Bar -->
+      <div class="restaurant-card reveal" data-category="snacks">
+        <div class="card-img">
+          <img src="https://images.pexels.com/photos/1307698/pexels-photo-1307698.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="La Carreta Bar — Snacks y Bebidas" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="card-cuisine-tag tag-snacks">Snacks &amp; Bebidas</span>
+          <h3>La Carreta Bar</h3>
+          <p class="card-hours">Horario: <span>10:00–23:00</span></p>
+          <p class="card-desc">Bocadillos, antojitos y cocteles tropicales en ambiente relajado, perfecto para el descanso entre actividades.</p>
+          <span class="badge-plan included">Incluido: Sí</span>
+        </div>
+      </div>
+
+      <!-- Show a la Italiana -->
+      <div class="restaurant-card show-night reveal" data-category="shows">
+        <div class="card-img">
+          <img src="https://images.pexels.com/photos/2290070/pexels-photo-2290070.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Show a la Italiana — Cena Show" loading="lazy" />
+          <div class="card-show-badge">Show nocturno</div>
+        </div>
+        <div class="card-body">
+          <span class="card-cuisine-tag tag-show">Show Nocturno</span>
+          <h3>Show a la Italiana</h3>
+          <p class="card-hours">Horario: <span>Lunes, Miércoles, Viernes 20:00</span></p>
+          <p class="card-desc">Una experiencia gastronómica y artística única con cocina italiana auténtica y espectáculo en vivo.</p>
+          <span class="badge-plan extra">Costo adicional</span>
+        </div>
+      </div>
+
+      <!-- El Shrimp Bucket -->
+      <div class="restaurant-card reveal" data-category="carta">
+        <div class="card-img">
+          <img src="https://images.pexels.com/photos/3535383/pexels-photo-3535383.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="El Shrimp Bucket — Mariscos a la Carta" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="card-cuisine-tag tag-mariscos">Mariscos a la Carta</span>
+          <h3>El Shrimp Bucket</h3>
+          <p class="card-hours">Horario: <span>12:00–22:00</span></p>
+          <p class="card-desc">El camarón de Mazatlán en todas sus expresiones: aguachile, empanizado, al mojo de ajo y más clásicos sinaloenses.</p>
+          <span class="badge-plan included">Incluido: Sí</span>
+        </div>
+      </div>
+
+      <!-- La Palapa -->
+      <div class="restaurant-card reveal" data-category="snacks terraza">
+        <div class="card-img">
+          <img src="https://images.pexels.com/photos/941861/pexels-photo-941861.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="La Palapa — Snacks y Bar en playa" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="card-cuisine-tag tag-snacks">Snacks &amp; Bar en playa</span>
+          <h3>La Palapa</h3>
+          <p class="card-hours">Horario: <span>10:00–18:00</span></p>
+          <p class="card-desc">Bebidas frescas, fruta de temporada y snacks ligeros a pie de playa, con hamacas y vista al Pacífico.</p>
+          <span class="badge-plan included">Incluido: Sí</span>
+        </div>
+      </div>
+
+      <!-- Señor Pepper -->
+      <div class="restaurant-card show-night reveal" data-category="shows">
+        <div class="card-img">
+          <img src="https://images.pexels.com/photos/696218/pexels-photo-696218.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop" alt="Señor Pepper — Show Nocturno" loading="lazy" />
+        </div>
+        <div class="card-body">
+          <span class="card-cuisine-tag tag-show">Show Nocturno</span>
+          <h3>Señor Pepper</h3>
+          <p class="card-hours">Horario: <span>Martes, Jueves, Sábado 20:00</span></p>
+          <p class="card-desc">Música en vivo, baile y cocina de autor en una velada de entretenimiento y sabor bajo las estrellas mazatlecas.</p>
+          <span class="badge-plan extra">Costo adicional</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ════════ STORYTELLING BLOCK ════════ -->
+  <section class="storytelling">
+    <div class="storytelling-inner">
+      <div class="storytelling-img reveal-left">
+        <img src="https://images.pexels.com/photos/3535383/pexels-photo-3535383.jpeg?auto=compress&cs=tinysrgb&w=700&h=550&fit=crop" alt="Gastronomía Sinaloense — Camarón de Mazatlán" loading="lazy" />
+      </div>
+      <div class="storytelling-text reveal">
+        <p class="eyebrow">Identidad gastronómica</p>
+        <h2>Saborea Sinaloa</h2>
+        <p>Mazatlán es la capital del camarón de México. Nuestros chefs trabajan con ingredientes locales y recetas tradicionales sinaloenses transmitidas por generaciones. Cada platillo cuenta la historia de nuestra bahía, nuestros pescadores y nuestra tierra.</p>
+        <ul class="dish-highlights">
+          <li>Aguachile Mazatleco</li>
+          <li>Camarón Empanizado</li>
+          <li>Chilorio Sinaloense</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ CROSS LINKS ════════ -->
+  <section class="cross-links">
+    <div class="cross-links-header reveal">
+      <h2>Continúe explorando el hotel</h2>
+    </div>
+    <div class="cross-links-grid">
+      <div class="cross-card reveal">
+        <div class="cross-card-icon">&#9733;</div>
+        <h3>Todo Incluido</h3>
+        <p>Descubra todo lo que su plan incluye: comidas, bebidas, actividades y más.</p>
+        <a href="todo-incluido.html" class="btn-outline-navy">Ver qué está incluido</a>
+      </div>
+      <div class="cross-card reveal">
+        <div class="cross-card-icon">&#10052;</div>
+        <h3>Bodas &amp; Eventos</h3>
+        <p>Celebre su ocasión especial con nuestros banquetes y menús personalizados.</p>
+        <a href="bodas.html" class="btn-outline-navy">Banquetes y menús</a>
+      </div>
+      <div class="cross-card reveal">
+        <div class="cross-card-icon">&#9788;</div>
+        <h3>Habitaciones</h3>
+        <p>Reserve su estancia y viva la experiencia completa del Hotel Playa Mazatlán.</p>
+        <a href="habitaciones.html" class="btn-outline-navy">Reservar su estancia</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════ NEWSLETTER ════════ -->
+  <section class="newsletter reveal">
+    <h2>Reciba nuestras mejores ofertas</h2>
+    <p>Suscríbase y sea el primero en conocer promociones exclusivas, nuevos menús y eventos especiales.</p>
+    <form class="newsletter-form" onsubmit="return false;">
+      <input type="email" placeholder="Su correo electrónico" aria-label="Correo electrónico" />
+      <button type="submit">Suscribirse</button>
+    </form>
+  </section>
+
+  <!-- ════════ FOOTER ════════ -->
+  <footer class="footer">
+    <div class="footer-grid">
+
+      <div class="footer-brand">
+        <img src="logo.png" alt="Hotel Playa Mazatlán" />
+        <p>El destino favorito de Mazatlán desde 1955. Frente al Océano Pacífico, en el corazón de la Zona Dorada.</p>
+        <div class="footer-social">
+          <a href="#" class="social-icon" aria-label="Facebook">f</a>
+          <a href="#" class="social-icon" aria-label="Instagram">in</a>
+          <a href="#" class="social-icon" aria-label="Twitter">tw</a>
+          <a href="#" class="social-icon" aria-label="YouTube">yt</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>El Hotel</h4>
+        <ul>
+          <li><a href="habitaciones.html">Habitaciones</a></li>
+          <li><a href="restaurantes.html">Restaurantes</a></li>
+          <li><a href="todo-incluido.html">Todo Incluido</a></li>
+          <li><a href="atracciones.html">Atracciones</a></li>
+          <li><a href="bodas.html">Bodas &amp; Eventos</a></li>
+          <li><a href="ofertas.html">Ofertas</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Destino</h4>
+        <ul>
+          <li><a href="destino.html">Mazatlán</a></li>
+          <li><a href="#">El Malecón</a></li>
+          <li><a href="#">Zona Dorada</a></li>
+          <li><a href="#">Isla de la Piedra</a></li>
+          <li><a href="#">Carnaval</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <p>Av. Camarón Sábalo 6291<br />Zona Dorada, Mazatlán<br />Sinaloa, México C.P. 82110</p>
+        <br />
+        <p>Tel: +52 (669) 989-0555<br />reservas@hotelplayamazatlan.com</p>
+      </div>
+
+    </div>
+    <hr class="footer-divider" />
+    <div class="footer-bottom">
+      <p>&copy; 2026 Hotel Playa Mazatlán. Todos los derechos reservados.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Aviso de privacidad</a>
+        <a href="#">Términos y condiciones</a>
+        <a href="#">Política de cookies</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════ JS ════════ -->
+  <script>
+    // ── Nav scroll ──
+    const nav = document.getElementById('mainNav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    // ── IntersectionObserver reveal ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.reveal, .reveal-left').forEach(el => observer.observe(el));
+
+    // ── Filter pills ──
+    const pills = document.querySelectorAll('.pill');
+    const cards = document.querySelectorAll('#restaurantGrid .restaurant-card');
+    const featured = document.querySelector('.featured-restaurant');
+
+    pills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        // Update active pill
+        pills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+
+        const filter = pill.dataset.filter;
+
+        // Filter grid cards
+        cards.forEach(card => {
+          const cats = card.dataset.category || '';
+          if (filter === 'todos' || cats.includes(filter)) {
+            card.removeAttribute('data-hidden');
+          } else {
+            card.setAttribute('data-hidden', 'true');
+          }
+        });
+
+        // Filter featured card
+        if (featured) {
+          const featCat = featured.dataset.category || '';
+          if (filter === 'todos' || featCat.includes(filter)) {
+            featured.style.display = '';
+          } else {
+            featured.style.display = 'none';
+          }
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

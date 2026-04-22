@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fotos — Hotel Playa Mazatlán</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── DESIGN TOKENS ─────────────────────────────────────────────────── */
+    :root {
+      --navy:      #0B1F35;
+      --navy-dark: #0D1E2E;
+      --navy-mid:  #1A3A5C;
+      --gold:      #C9A067;
+      --gold-light:#DDB87A;
+      --sand:      #F7F3EC;
+      --white:     #FAF8F4;
+      --text:      #1C1C1C;
+      --text-muted:#6B7A8A;
+      --font-display:'Playfair Display',Georgia,serif;
+      --font:'DM Sans',system-ui,sans-serif;
+    }
+
+    /* ─── RESET & BASE ──────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.6;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ─── KEYFRAMES ─────────────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ─── SCROLL REVEAL ─────────────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── NAVIGATION ────────────────────────────────────────────────────── */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      background: transparent;
+      transition: background 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease;
+    }
+    .nav.scrolled {
+      background: var(--navy);
+      padding: 12px 40px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+    }
+    .nav-logo img {
+      height: 48px;
+      filter: invert(1) brightness(2);
+      transition: height 0.35s ease;
+    }
+    .nav.scrolled .nav-logo img { height: 40px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: rgba(255,255,255,0.88);
+      transition: color 0.2s;
+      text-transform: uppercase;
+    }
+    .nav-links a:hover { color: var(--gold-light); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .lang-toggle {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.75);
+      letter-spacing: 0.06em;
+      cursor: pointer;
+    }
+    .lang-toggle span { color: var(--gold-light); }
+    .btn-gold {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy-dark);
+      font-family: var(--font);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+      white-space: nowrap;
+    }
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+    }
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: #fff;
+      transition: 0.3s;
+    }
+
+    /* ─── HERO (40vh) ───────────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      height: 40vh;
+      min-height: 280px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.pexels.com/photos/1179156/pexels-photo-1179156.jpeg?auto=compress&cs=tinysrgb&w=1920&h=800&fit=crop');
+      background-size: cover;
+      background-position: center;
+      transform: scale(1.04);
+      transition: transform 8s ease;
+    }
+    .hero-bg.loaded { transform: scale(1); }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(11,31,53,0.55) 0%,
+        rgba(11,31,53,0.72) 60%,
+        rgba(11,31,53,0.85) 100%
+      );
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      padding: 0 24px;
+      animation: fadeUp 0.9s ease both;
+    }
+    .hero-content h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3.5vw, 2.8rem);
+      font-style: italic;
+      font-weight: 600;
+      color: #fff;
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .hero-content p {
+      font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+      color: rgba(255,255,255,0.82);
+      font-weight: 300;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+
+    /* ─── CATEGORY FILTER TABS ──────────────────────────────────────────── */
+    .filter-wrap {
+      position: sticky;
+      top: 64px;
+      z-index: 900;
+      background: var(--white);
+      border-bottom: 1px solid rgba(11,31,53,0.1);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .filter-tabs {
+      display: flex;
+      align-items: center;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 40px;
+    }
+    .filter-tabs::-webkit-scrollbar { display: none; }
+    .tab-btn {
+      flex-shrink: 0;
+      background: none;
+      border: none;
+      border-bottom: 3px solid transparent;
+      padding: 16px 22px;
+      font-family: var(--font);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s;
+      white-space: nowrap;
+      position: relative;
+      letter-spacing: 0.02em;
+      outline: none;
+    }
+    .tab-btn::after {
+      content: '';
+      position: absolute;
+      bottom: -3px; left: 0; right: 0;
+      height: 3px;
+      background: transparent;
+      transition: background 0.2s;
+    }
+    .tab-btn:hover {
+      color: var(--navy);
+    }
+    .tab-btn[aria-selected="true"] {
+      color: var(--navy);
+      font-weight: 600;
+      border-bottom-color: var(--navy);
+    }
+    .tab-btn[aria-selected="true"]::after {
+      background: var(--gold);
+    }
+    /* Focus visible for keyboard accessibility */
+    .tab-btn:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+
+    /* ─── PHOTO GRID SECTION ────────────────────────────────────────────── */
+    .gallery-section {
+      background: var(--white);
+      padding: 80px 40px;
+    }
+    .gallery-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .masonry-grid {
+      columns: 3;
+      column-gap: 16px;
+    }
+    .masonry-grid figure {
+      break-inside: avoid;
+      margin-bottom: 16px;
+      position: relative;
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+    .masonry-grid figure img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      transition: transform 0.35s ease;
+    }
+    .masonry-grid figure:hover img {
+      transform: scale(1.02);
+    }
+    .masonry-grid figure figcaption {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, rgba(11,31,53,0.82) 0%, transparent 100%);
+      color: rgba(255,255,255,0.92);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 28px 14px 12px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+    .masonry-grid figure:hover figcaption {
+      opacity: 1;
+    }
+    /* Hidden by filter */
+    .masonry-grid figure[hidden] { display: none; }
+
+    /* Load More Button */
+    .load-more-wrap {
+      text-align: center;
+      margin-top: 48px;
+    }
+    .btn-outline-gold {
+      display: inline-block;
+      background: transparent;
+      color: var(--navy);
+      border: 2px solid var(--gold);
+      font-family: var(--font);
+      font-size: 0.88rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 13px 36px;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s, transform 0.15s;
+    }
+    .btn-outline-gold:hover {
+      background: var(--gold);
+      color: var(--navy-dark);
+      transform: translateY(-1px);
+    }
+
+    /* ─── CTA BLOCK ─────────────────────────────────────────────────────── */
+    .cta-block {
+      background: var(--navy);
+      padding: 80px 40px;
+      text-align: center;
+    }
+    .cta-block h2 {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3vw, 2.6rem);
+      font-style: italic;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 16px;
+    }
+    .cta-block p {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,0.7);
+      max-width: 480px;
+      margin: 0 auto 36px;
+      font-weight: 300;
+    }
+
+    /* ─── CROSS LINKS ───────────────────────────────────────────────────── */
+    .cross-links {
+      background: var(--white);
+      padding: 80px 40px;
+    }
+    .cross-links-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .cross-card {
+      border: 1px solid rgba(11,31,53,0.12);
+      border-radius: 6px;
+      padding: 36px 28px;
+      text-align: center;
+      transition: box-shadow 0.25s, border-color 0.25s, transform 0.25s;
+    }
+    .cross-card:hover {
+      box-shadow: 0 8px 30px rgba(11,31,53,0.1);
+      border-color: var(--gold);
+      transform: translateY(-3px);
+    }
+    .cross-card-label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+    .cross-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 14px;
+    }
+    .cross-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      line-height: 1.55;
+    }
+    .cross-card-link {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--navy);
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 2px;
+      transition: color 0.2s;
+    }
+    .cross-card-link:hover { color: var(--gold); }
+
+    /* ─── FOOTER ────────────────────────────────────────────────────────── */
+    .footer {
+      background: var(--navy-dark);
+      color: rgba(255,255,255,0.7);
+      padding: 64px 40px 32px;
+    }
+    .footer-grid {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    .footer-brand img {
+      height: 44px;
+      filter: invert(1) brightness(2);
+      margin-bottom: 16px;
+    }
+    .footer-brand p {
+      font-size: 0.85rem;
+      line-height: 1.65;
+      max-width: 240px;
+      color: rgba(255,255,255,0.6);
+    }
+    .footer-col h4 {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--gold-light);
+      margin-bottom: 18px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 10px; }
+    .footer-col ul li a {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.6);
+      transition: color 0.2s;
+    }
+    .footer-col ul li a:hover { color: var(--gold-light); }
+    .footer-bottom {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.35);
+      flex-wrap: wrap;
+    }
+
+    /* ─── LIGHTBOX ──────────────────────────────────────────────────────── */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(11,31,53,0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+    .lightbox.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .lightbox-img-wrap {
+      position: relative;
+      max-width: 90vw;
+      max-height: 88vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .lightbox-img-wrap img {
+      max-width: 90vw;
+      max-height: 82vh;
+      width: auto;
+      height: auto;
+      border-radius: 4px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+      animation: fadeIn 0.3s ease;
+    }
+    .lightbox-caption {
+      position: absolute;
+      bottom: -36px;
+      left: 0; right: 0;
+      text-align: center;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.65);
+      font-weight: 400;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 20px; right: 28px;
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.75);
+      font-size: 2rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 8px;
+      transition: color 0.2s, transform 0.2s;
+      z-index: 2010;
+    }
+    .lightbox-close:hover {
+      color: #fff;
+      transform: rotate(90deg);
+    }
+    .lightbox-close:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+    .lightbox-prev,
+    .lightbox-next {
+      position: fixed;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(11,31,53,0.55);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: rgba(255,255,255,0.85);
+      font-size: 1.6rem;
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s;
+      z-index: 2010;
+    }
+    .lightbox-prev { left: 20px; }
+    .lightbox-next { right: 20px; }
+    .lightbox-prev:hover,
+    .lightbox-next:hover {
+      background: rgba(201,160,103,0.75);
+      color: #fff;
+    }
+    .lightbox-prev:focus-visible,
+    .lightbox-next:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 2px;
+    }
+    .lightbox-counter {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.06em;
+    }
+
+    /* ─── RESPONSIVE ────────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .masonry-grid { columns: 2; }
+      .cross-links-inner { grid-template-columns: 1fr 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 36px; }
+    }
+
+    @media (max-width: 768px) {
+      .nav { padding: 16px 20px; }
+      .nav.scrolled { padding: 10px 20px; }
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .masonry-grid { columns: 2; }
+      .gallery-section { padding: 60px 20px; }
+      .cta-block { padding: 60px 20px; }
+      .cross-links { padding: 60px 20px; }
+      .filter-tabs { padding: 0 20px; }
+      .footer { padding: 48px 20px 24px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px; }
+    }
+
+    @media (max-width: 480px) {
+      .masonry-grid { columns: 1; }
+      .cross-links-inner { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+      .lightbox-prev { left: 10px; }
+      .lightbox-next { right: 10px; }
+      .tab-btn { padding: 14px 14px; font-size: 0.82rem; }
+    }
+  </style>
+  <link rel="stylesheet" href="styles/brand.css">
+</head>
+<body>
+
+  <!-- ─── NAVIGATION ─────────────────────────────────────────────────── -->
+  <nav class="nav" id="mainNav">
+    <div class="container">
+      <div class="nav-inner">
+
+        <a href="/" class="nav-logo">
+          <img src="Logo.png" alt="Hotel Playa Mazatlán">
+          <div class="nav-logo-text">
+            <strong>Hotel Playa Mazatlán</strong>
+            <span>Zona Dorada · Desde 1955</span>
+          </div>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="/habitaciones">Habitaciones</a></li>
+          <li><a href="/restaurantes">Restaurantes</a></li>
+          <li><a href="/amenidades">Amenidades</a></li>
+          <li><a href="/eventos">Eventos</a></li>
+          <li><a href="/ofertas">Ofertas</a></li>
+          <li><a href="/nosotros">Nosotros</a></li>
+        </ul>
+
+        <div class="nav-right">
+          <div class="nav-lang">ES <span>|</span> EN</div>
+          <a href="/reservar" class="btn-gold">Reservar ahora</a>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ───────────────────────────────────────────────────────── -->
+  <header class="hero" role="banner">
+    <div class="hero-bg" id="heroBg"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-content">
+      <h1><em>Fotos Hotel Playa Mazatlán — vea el hotel antes de llegar</em></h1>
+      <p>Galería oficial. Imágenes reales de habitaciones, restaurantes, albercas, playa y eventos.</p>
+    </div>
+  </header>
+
+  <!-- ─── CATEGORY FILTER TABS ───────────────────────────────────────── -->
+  <div class="filter-wrap" id="filterWrap">
+    <div class="filter-tabs" role="tablist" aria-label="Categorías de fotos">
+      <button class="tab-btn" role="tab" aria-selected="true"  data-cat="hotel"        id="tab-hotel">Hotel</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-cat="areas"        id="tab-areas">Áreas Comunes</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-cat="bares"        id="tab-bares">Bares</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-cat="restaurantes" id="tab-restaurantes">Restaurantes</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-cat="eventos"      id="tab-eventos">Eventos</button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-cat="habitaciones" id="tab-habitaciones">Habitaciones</button>
+    </div>
+  </div>
+
+  <!-- ─── PHOTO MASONRY GRID ─────────────────────────────────────────── -->
+  <section class="gallery-section" aria-label="Galería de fotos">
+    <div class="gallery-inner">
+      <div class="masonry-grid" id="masonryGrid" role="list">
+
+        <!-- Hotel -->
+        <figure data-cat="hotel" role="listitem" tabindex="0"
+                data-src="https://images.pexels.com/photos/1179156/pexels-photo-1179156.jpeg?auto=compress&cs=tinysrgb&w=800"
+                data-caption="Vista aérea"
+                aria-label="Abrir foto: Vista aérea">
+          <img src="https://images.pexels.com/photos/1179156/pexels-photo-1179156.jpeg?auto=compress&cs=tinysrgb&w=800"
+               alt="Vista aérea del Hotel Playa Mazatlán" loading="lazy" width="800" />
+          <figcaption>Vista aérea</figcaption>
+        </figure>
+
+        <figure data-cat="hotel" role="listitem" tabindex="0"
+                data-src="https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg?auto=compress&cs=tinysrgb&w=800"
+                data-caption="Alberca principal"
+                aria-label="Abrir foto: Alberca principal">
+          <img src="https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg?auto=compress&cs=tinysrgb&w=800"
+               alt="Alberca principal del hotel" loading="lazy" width="800" />
+          <figcaption>Alberca principal</figcaption>
+        </figure>
+
+        <figure data-cat="hotel" role="listitem" tabindex="0"
+                data-src="https://images.pexels.com/photos/338504/pexels-photo-338504.jpeg?auto=compress&cs=tinysrgb&w=800"
+                data-caption="Frente al mar"
+                aria-label="Abrir foto: Frente al mar">
+          <img src="https://images.pexels.com/photos/338504/pexels-photo-338504.jpeg?auto=compress&cs=tinysrgb&w=800"
+               alt="Fachada del hotel frente al mar" loading="lazy" width="800" />
+          <figcaption>Frente al mar</figcaption>
+        </figure>
+
+        <!-- Áreas Comunes -->
+        <figure data-cat="areas" role="listitem" tabindex="0" hidden
+                data-src="https://images.pexels.com/photos/1001682/pexels-photo-1001682.jpeg?auto=compress&cs=tinysrgb&w=800"
+                data-caption="Playa privada"
+                aria-label="Abrir foto: Playa privada">
+          <img src="https://images.pexels.com/photos/1001682/pexels-photo-1001682.jpeg?auto=compress&cs=tinysrgb&w=800"
+               alt="Playa privada del hotel" loading="lazy" width="800" />
+          <figcaption>Playa privada</figcaption>
+        </figure>
+
+        <figure data-cat="areas" role="listitem" tabindex="0" hidden
+                data-src="https://images.pexels.com/photos/1705254/pexels-photo-1705254.jpeg?auto=compress&cs=tinysrgb&w=800"
+                data-caption="Jardines tropicales"
+                aria-label="Abrir foto: Jardines tropicales">
+          <img src="https://images.pexels.com/photos/1705254/pexels-photo-1705254.jpeg?auto=compress&cs=tinysrgb&w=800"
+               alt="Jardines tropicales del hotel" loading="lazy" width="800" />
+          <figcaption>Jardines tropicales</figcaption>
+        </figure>
+
+        <figure data-cat="areas" role="listitem" tabindex="0" hidden
+                data-src="https://images.pexels.com/photos/2422461/pexels-photo-2422461.jpeg?auto=compress&cs=tinysrgb&w=800"
+                data-caption="Área de descanso"
+                aria-label="Abrir foto: Área de descanso">
+          <img src="https://images.pexels.com/photos/2422461/pexels-photo-2422461.jpeg?auto=compress&cs=tinysrgb&w=800"
+               alt="Área de descanso junto a la piscina" loading="lazy" width="800" />
+          <figcaption>Área de descanso</figcaption>
+        </figure>
+
+        <!-- Bares -->
+        <figure data-cat="bares" role="listitem" tabindex="0" hidden
+                data-src="https://images.pexels.com/photos/1307698/pexels-photo-1307698.jpeg?auto=compress&cs=tinysrgb&w=800"
+                data-caption="La Carreta Bar"
+                aria-label="Abrir foto: La Carreta Bar">
+          <img src="https://images.pexels.com/photos/1307698/pexels-photo-1307698.jpeg?auto=compress&cs=tinysrgb&w=800"
+               alt="La Carreta Bar" loading="lazy" width="800" />
+          <figcaption>La Carreta Bar</figcaption>
+        </figure>
+
+        <figure data-cat="bares" role="listitem" tabindex="0" hidden
+                data-src="https://images.pexels.com/photos/696218/pexels-photo-696218.jpeg?auto=compress&cs=tinysrgb&w=800"
+                data-caption="Bar nocturno"
+                aria-label="Abrir foto: Bar nocturno">
+          <img src="https://images.pexels.com/photos/696218/pexels-photo-696218.jpeg?auto=compress&cs=tinysrgb&w=800"
+               alt="Bar nocturno del hotel" loading="lazy" width="800" />
+          <figcaption>Bar nocturno</figcaption>
+        </figure>
+
+        <!-- Restaurantes -->
+        <figure data-cat="restaurantes" role="listitem" tabindex="0" hidden
+                data-src="https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?auto=compress&cs=tinysrgb&w=800"
+                data-caption="Terraza Playa"
+                aria-label="Abrir foto: Terraza Playa">
+          <img src="https://images.pexels.com/photos/1267320/pexels-photo-1267320.jpeg?auto=compress&cs=tinysrgb&w=800"
+               alt="Terraza Playa restaurante" loading="lazy" width="800" />
+          <figcaption>Terraza Playa</figcaption>
+        </figure>
+
+        <figure data-cat="restaurantes" role="listitem" tabindex="0" hidden
+                data-src="https://images.pexels.com/photos/1458916/pexels-photo-1458916.jpeg?auto=compress&cs=tinysrgb&w=800"
+                data-caption="Cena romántica"
+                aria-label="Abrir foto: Cena romántica">
+          <img src="https://images.pexels.com/photos/1458916/pexels-photo-1458916.jpeg?auto=compress&cs=tinysrgb&w=800"
+               alt="Cena romántica en el restaurante" loading="lazy" width="800" />
+          <figcaption>Cena romántica</figcaption>
+        </figure>
+
+        <figure data-cat="restaurantes" role="listitem" tabindex="0" hidden
+                data-src="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=800"
+                data-caption="Buffet internacional"
+                aria-label="Abrir foto: Buffet internacional">
+          <img src="https://images.pexels.com/photos/262978/pexels-photo-262978.jpeg?auto=compress&cs=tinysrgb&w=800"
+               alt="Buffet internacional del hotel" loading="lazy" width="800" />
+          <figcaption>Buffet internacional</figcaption>
+        </figure>
+
+        <figure data-cat="restaurantes" role="listitem" tabindex="0" hidden
+                data-src="https://images.pexels.com/photos/3535383/pexels-photo-3535383.jpeg?auto=compress&cs=tinysrgb&w=800"
+                data-caption="Mariscos sinaloenses"
+                aria-label="Abrir foto: Mariscos sinaloenses">
+          <img src="https://images.pexels.com/photos/3535383/pexels-photo-3535383.jpeg?auto=compress&cs=tinysrgb&w=800"
+               alt="Mariscos sinaloenses frescos" loading="lazy" width="800" />
+          <figcaption>Mariscos sinaloenses</figcaption>
+        </figure>
+
+        <!-- Eventos -->
+        <figure data-cat="eventos" role="listitem" tabindex="0" hidden
+                data-src="https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=800"
+                data-caption="Boda en playa"
+                aria-label="Abrir foto: Boda en playa">
+          <img src="https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=800"
+               alt="Boda en la playa del hotel" loading="lazy" width="800" />
+          <figcaption>Boda en playa</figcaption>
+        </figure>
+
+        <figure data-cat="eventos" role="listitem" tabindex="0" hidden
+                data-src="https://images.pexels.com/photos/3585798/pexels-photo-3585798.jpeg?auto=compress&cs=tinysrgb&w=800"
+                data-caption="Evento corporativo"
+                aria-label="Abrir foto: Evento corporativo">
+          <img src="https://images.pexels.com/photos/3585798/pexels-photo-3585798.jpeg?auto=compress&cs=tinysrgb&w=800"
+               alt="Evento corporativo en el hotel" loading="lazy" width="800" />
+          <figcaption>Evento corporativo</figcaption>
+        </figure>
+
+        <figure data-cat="eventos" role="listitem" tabindex="0" hidden
+                data-src="https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg?auto=compress&cs=tinysrgb&w=800"
+                data-caption="Reunión de negocios"
+                aria-label="Abrir foto: Reunión de negocios">
+          <img src="https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg?auto=compress&cs=tinysrgb&w=800"
+               alt="Sala para reuniones de negocios" loading="lazy" width="800" />
+          <figcaption>Reunión de negocios</figcaption>
+        </figure>
+
+        <!-- Habitaciones -->
+        <figure data-cat="habitaciones" role="listitem" tabindex="0" hidden
+                data-src="https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg?auto=compress&cs=tinysrgb&w=800"
+                data-caption="Suite con vista al mar"
+                aria-label="Abrir foto: Suite con vista al mar">
+          <img src="https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg?auto=compress&cs=tinysrgb&w=800"
+               alt="Suite con vista al mar" loading="lazy" width="800" />
+          <figcaption>Suite con vista al mar</figcaption>
+        </figure>
+
+        <figure data-cat="habitaciones" role="listitem" tabindex="0" hidden
+                data-src="https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg?auto=compress&cs=tinysrgb&w=800"
+                data-caption="Habitación estándar"
+                aria-label="Abrir foto: Habitación estándar">
+          <img src="https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg?auto=compress&cs=tinysrgb&w=800"
+               alt="Habitación estándar del hotel" loading="lazy" width="800" />
+          <figcaption>Habitación estándar</figcaption>
+        </figure>
+
+        <figure data-cat="habitaciones" role="listitem" tabindex="0" hidden
+                data-src="https://images.pexels.com/photos/1743229/pexels-photo-1743229.jpeg?auto=compress&cs=tinysrgb&w=800"
+                data-caption="Junior Suite"
+                aria-label="Abrir foto: Junior Suite">
+          <img src="https://images.pexels.com/photos/1743229/pexels-photo-1743229.jpeg?auto=compress&cs=tinysrgb&w=800"
+               alt="Junior Suite del hotel" loading="lazy" width="800" />
+          <figcaption>Junior Suite</figcaption>
+        </figure>
+
+      </div><!-- /.masonry-grid -->
+
+      <!-- Load More (visual only) -->
+      <div class="load-more-wrap reveal">
+        <button class="btn-outline-gold" type="button" aria-label="Cargar más fotos">
+          Cargar más fotos
+        </button>
+      </div>
+    </div><!-- /.gallery-inner -->
+  </section>
+
+  <!-- ─── CTA BLOCK ──────────────────────────────────────────────────── -->
+  <section class="cta-block" aria-labelledby="ctaHeading">
+    <h2 id="ctaHeading" class="reveal"><em>¿Le gusta lo que ve?</em></h2>
+    <p class="reveal">Reserve directamente y obtenga el mejor precio garantizado.</p>
+    <a href="reservar.html" class="btn-gold reveal">Verificar disponibilidad</a>
+  </section>
+
+  <!-- ─── CROSS LINKS ────────────────────────────────────────────────── -->
+  <section class="cross-links" aria-label="Explorar más">
+    <div class="cross-links-inner">
+
+      <a href="habitaciones.html" class="cross-card reveal">
+        <p class="cross-card-label">Alojamiento</p>
+        <h3>Habitaciones</h3>
+        <p>Desde habitaciones estándar hasta suites frente al mar con todas las comodidades.</p>
+        <span class="cross-card-link">Ver tipos y reservar</span>
+      </a>
+
+      <a href="restaurantes.html" class="cross-card reveal">
+        <p class="cross-card-label">Gastronomía</p>
+        <h3>Restaurantes</h3>
+        <p>Sabores locales e internacionales en terrazas con vistas al Pacífico.</p>
+        <span class="cross-card-link">Menús y horarios</span>
+      </a>
+
+      <a href="ofertas.html" class="cross-card reveal">
+        <p class="cross-card-label">Promociones</p>
+        <h3>Ofertas</h3>
+        <p>Paquetes especiales con desayuno, spa, bodas y escapadas románticas.</p>
+        <span class="cross-card-link">Paquetes disponibles</span>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─────────────────────────────────────────────────────── -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <img src="logo.png" alt="Hotel Playa Mazatlán" width="120" height="44" />
+        <p>Av. Playa Gaviotas 202, Zona Dorada<br />Mazatlán, Sinaloa, México 82110<br /><br />+52 (669) 989-0555</p>
+      </div>
+      <div class="footer-col">
+        <h4>El Hotel</h4>
+        <ul>
+          <li><a href="habitaciones.html">Habitaciones</a></li>
+          <li><a href="restaurantes.html">Restaurantes</a></li>
+          <li><a href="todo-incluido.html">Todo Incluido</a></li>
+          <li><a href="fotos.html">Fotos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Experiencias</h4>
+        <ul>
+          <li><a href="atracciones.html">Atracciones</a></li>
+          <li><a href="destino.html">Destino Mazatlán</a></li>
+          <li><a href="ofertas.html">Ofertas</a></li>
+          <li><a href="bodas.html">Bodas &amp; Eventos</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ayuda</h4>
+        <ul>
+          <li><a href="reservar.html">Reservar</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="politicas.html">Políticas</a></li>
+          <li><a href="aviso-privacidad.html">Privacidad</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; 2026 Hotel Playa Mazatlán. Todos los derechos reservados.</span>
+      <span>Diseño web — Zona Dorada Digital</span>
+    </div>
+  </footer>
+
+  <!-- ─── LIGHTBOX ───────────────────────────────────────────────────── -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de fotos" aria-hidden="true">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar visor">&times;</button>
+    <button class="lightbox-prev" id="lightboxPrev" aria-label="Foto anterior">&#8592;</button>
+    <div class="lightbox-img-wrap" id="lightboxImgWrap">
+      <img src="" alt="" id="lightboxImg" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+    <button class="lightbox-next" id="lightboxNext" aria-label="Foto siguiente">&#8594;</button>
+    <div class="lightbox-counter" id="lightboxCounter" aria-live="polite"></div>
+  </div>
+
+  <!-- ─── JAVASCRIPT ─────────────────────────────────────────────────── -->
+  <script>
+    /* ── NAV SCROLL ─────────────────────────────────────────────────── */
+    (function () {
+      const nav = document.getElementById('mainNav');
+      function onScroll() {
+        nav.classList.toggle('scrolled', window.scrollY > 40);
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+
+    /* ── HAMBURGER (mobile) ─────────────────────────────────────────── */
+    (function () {
+      const btn = document.getElementById('hamburgerBtn');
+      const links = document.querySelector('.nav-links');
+      if (!btn || !links) return;
+      btn.addEventListener('click', function () {
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        links.style.display = expanded ? '' : 'flex';
+        links.style.flexDirection = 'column';
+        links.style.position = 'fixed';
+        links.style.top = '64px';
+        links.style.left = '0';
+        links.style.right = '0';
+        links.style.background = 'var(--navy)';
+        links.style.padding = '20px 24px 28px';
+        links.style.gap = '20px';
+        links.style.zIndex = '999';
+        if (expanded) links.removeAttribute('style');
+      });
+    })();
+
+    /* ── HERO BG TRANSITION ─────────────────────────────────────────── */
+    (function () {
+      const bg = document.getElementById('heroBg');
+      if (!bg) return;
+      const img = new Image();
+      img.onload = function () { bg.classList.add('loaded'); };
+      img.src = 'https://images.pexels.com/photos/1179156/pexels-photo-1179156.jpeg?auto=compress&cs=tinysrgb&w=1920&h=800&fit=crop';
+    })();
+
+    /* ── SCROLL REVEAL ──────────────────────────────────────────────── */
+    (function () {
+      const els = document.querySelectorAll('.reveal');
+      if (!els.length) return;
+      const io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+
+    /* ── CATEGORY TAB FILTER ────────────────────────────────────────── */
+    (function () {
+      var tabs    = document.querySelectorAll('.tab-btn');
+      var figures = document.querySelectorAll('#masonryGrid figure');
+
+      function showCategory(cat) {
+        figures.forEach(function (fig) {
+          if (fig.dataset.cat === cat) {
+            fig.hidden = false;
+          } else {
+            fig.hidden = true;
+          }
+        });
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          showCategory(tab.dataset.cat);
+        });
+
+        /* Keyboard: Enter/Space to activate */
+        tab.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            tab.click();
+          }
+        });
+      });
+
+      /* Default: show "hotel" */
+      showCategory('hotel');
+    })();
+
+    /* ── LIGHTBOX ───────────────────────────────────────────────────── */
+    (function () {
+      var lightbox    = document.getElementById('lightbox');
+      var lbImg       = document.getElementById('lightboxImg');
+      var lbCaption   = document.getElementById('lightboxCaption');
+      var lbCounter   = document.getElementById('lightboxCounter');
+      var lbClose     = document.getElementById('lightboxClose');
+      var lbPrev      = document.getElementById('lightboxPrev');
+      var lbNext      = document.getElementById('lightboxNext');
+
+      var currentIndex = 0;
+      var visibleImages = [];
+
+      function buildVisibleImages() {
+        visibleImages = [];
+        document.querySelectorAll('#masonryGrid figure:not([hidden])').forEach(function (fig) {
+          visibleImages.push({
+            src:     fig.dataset.src,
+            caption: fig.dataset.caption
+          });
+        });
+      }
+
+      function openLightbox(index) {
+        buildVisibleImages();
+        if (!visibleImages.length) return;
+        currentIndex = Math.max(0, Math.min(index, visibleImages.length - 1));
+        renderLightbox();
+        lightbox.classList.add('open');
+        lightbox.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        lbClose.focus();
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove('open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      function renderLightbox() {
+        var item = visibleImages[currentIndex];
+        if (!item) return;
+        lbImg.src = item.src;
+        lbImg.alt = item.caption;
+        lbCaption.textContent = item.caption;
+        lbCounter.textContent = (currentIndex + 1) + ' / ' + visibleImages.length;
+        lbPrev.style.display = visibleImages.length > 1 ? '' : 'none';
+        lbNext.style.display = visibleImages.length > 1 ? '' : 'none';
+      }
+
+      function showPrev() {
+        currentIndex = (currentIndex - 1 + visibleImages.length) % visibleImages.length;
+        renderLightbox();
+      }
+
+      function showNext() {
+        currentIndex = (currentIndex + 1) % visibleImages.length;
+        renderLightbox();
+      }
+
+      /* Attach click on figures */
+      document.getElementById('masonryGrid').addEventListener('click', function (e) {
+        var fig = e.target.closest('figure');
+        if (!fig) return;
+        buildVisibleImages();
+        var allVisible = Array.from(document.querySelectorAll('#masonryGrid figure:not([hidden])'));
+        var idx = allVisible.indexOf(fig);
+        openLightbox(idx);
+      });
+
+      /* Keyboard on figures */
+      document.getElementById('masonryGrid').addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          var fig = e.target.closest('figure');
+          if (!fig) return;
+          e.preventDefault();
+          buildVisibleImages();
+          var allVisible = Array.from(document.querySelectorAll('#masonryGrid figure:not([hidden])'));
+          var idx = allVisible.indexOf(fig);
+          openLightbox(idx);
+        }
+      });
+
+      lbClose.addEventListener('click', closeLightbox);
+      lbPrev.addEventListener('click', showPrev);
+      lbNext.addEventListener('click', showNext);
+
+      /* Click outside image closes */
+      lightbox.addEventListener('click', function (e) {
+        if (e.target === lightbox) closeLightbox();
+      });
+
+      /* Keyboard: Escape, ArrowLeft, ArrowRight */
+      document.addEventListener('keydown', function (e) {
+        if (!lightbox.classList.contains('open')) return;
+        if (e.key === 'Escape') { closeLightbox(); return; }
+        if (e.key === 'ArrowLeft')  { showPrev(); return; }
+        if (e.key === 'ArrowRight') { showNext(); return; }
+      });
+    })();
+  </script>
+</body>
+</html>

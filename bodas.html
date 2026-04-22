@@ -1,0 +1,1583 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bodas — Hotel Playa Mazatlán</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet" />
+  <style>
+    /* ── Design Tokens ─────────────────────────────────────────── */
+    :root {
+      --navy:      #0B1F35;
+      --navy-dark: #0D1E2E;
+      --navy-mid:  #1A3A5C;
+      --gold:      #C9A067;
+      --gold-light:#DDB87A;
+      --sand:      #F7F3EC;
+      --white:     #FAF8F4;
+      --text:      #1C1C1C;
+      --text-muted:#6B7A8A;
+      --font-display:'Playfair Display', Georgia, serif;
+      --font:      'DM Sans', system-ui, sans-serif;
+      --radius:    8px;
+      --shadow:    0 4px 24px rgba(11,31,53,.10);
+      --shadow-lg: 0 8px 40px rgba(11,31,53,.16);
+      --transition:.3s ease;
+    }
+
+    /* ── Reset & Base ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      font-size: 16px;
+      color: var(--text);
+      background: var(--white);
+      line-height: 1.65;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font-family: inherit; }
+
+    /* ── Keyframes ─────────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    /* ── Scroll Reveal ─────────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-22px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+    .reveal-left.in {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ── Layout Helpers ────────────────────────────────────────── */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    .section-eyebrow {
+      font-family: var(--font);
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .section-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .section-sub {
+      font-size: 1rem;
+      color: var(--text-muted);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* ── Buttons ───────────────────────────────────────────────── */
+    .btn-gold {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: var(--font);
+      font-size: .875rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      padding: 12px 28px;
+      border-radius: 4px;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    }
+    .btn-gold:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(201,160,103,.35);
+    }
+    .btn-outline {
+      display: inline-block;
+      border: 1.5px solid var(--navy);
+      color: var(--navy);
+      font-family: var(--font);
+      font-size: .875rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      padding: 11px 26px;
+      border-radius: 4px;
+      transition: background var(--transition), color var(--transition);
+    }
+    .btn-outline:hover {
+      background: var(--navy);
+      color: var(--white);
+    }
+    .btn-outline-gold {
+      display: inline-block;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      font-family: var(--font);
+      font-size: .875rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      padding: 11px 26px;
+      border-radius: 4px;
+      transition: background var(--transition), color var(--transition);
+    }
+    .btn-outline-gold:hover {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    /* ── NAV ───────────────────────────────────────────────────── */
+    .nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      padding: 18px 0;
+      transition: background var(--transition), padding var(--transition), box-shadow var(--transition);
+    }
+    .nav.scrolled {
+      background: var(--navy);
+      padding: 12px 0;
+      box-shadow: 0 2px 20px rgba(0,0,0,.25);
+    }
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-logo img {
+      height: 44px;
+      width: auto;
+      filter: brightness(0) invert(1);
+    }
+    .nav-logo span {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: .02em;
+      line-height: 1.2;
+    }
+    .nav-links {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      flex: 1;
+    }
+    .nav-links a {
+      font-size: .82rem;
+      font-weight: 500;
+      color: rgba(255,255,255,.85);
+      padding: 6px 10px;
+      border-radius: 4px;
+      transition: color var(--transition), background var(--transition);
+      white-space: nowrap;
+    }
+    .nav-links a:hover {
+      color: var(--white);
+      background: rgba(255,255,255,.08);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-left: auto;
+    }
+    .nav-lang {
+      font-size: .8rem;
+      font-weight: 600;
+      color: rgba(255,255,255,.75);
+      letter-spacing: .06em;
+    }
+    .nav-lang span { color: var(--white); }
+    .nav-lang a { color: rgba(255,255,255,.55); transition: color var(--transition); }
+    .nav-lang a:hover { color: var(--white); }
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      padding: 4px;
+      margin-left: auto;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+    }
+
+    /* ── HERO ──────────────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      height: 70vh;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop');
+      background-size: cover;
+      background-position: center 30%;
+      z-index: 0;
+    }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(11,31,53,.30) 0%,
+        rgba(11,31,53,.45) 50%,
+        rgba(11,31,53,.82) 100%
+      );
+      z-index: 1;
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+      padding-top: 80px;
+      animation: fadeUp .9s ease both;
+    }
+    .hero-eyebrow {
+      font-family: var(--font);
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.72);
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      font-weight: 500;
+      color: var(--white);
+      line-height: 1.18;
+      max-width: 760px;
+      margin-bottom: 20px;
+    }
+    .hero-sub {
+      font-size: 1rem;
+      color: rgba(255,255,255,.82);
+      max-width: 600px;
+      line-height: 1.7;
+      margin-bottom: 32px;
+    }
+
+    /* ── VENUE CARDS ───────────────────────────────────────────── */
+    .venues {
+      padding: 96px 0;
+      background: var(--white);
+    }
+    .venues-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .venues-header .section-sub {
+      margin: 0 auto;
+    }
+    .venues-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .venue-card {
+      background: var(--white);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform var(--transition), box-shadow var(--transition);
+      cursor: pointer;
+    }
+    .venue-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+    .venue-card-img {
+      position: relative;
+      height: 240px;
+      overflow: hidden;
+    }
+    .venue-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .5s ease;
+    }
+    .venue-card:hover .venue-card-img img {
+      transform: scale(1.04);
+    }
+    .venue-badge {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 3px;
+    }
+    .venue-card-body {
+      padding: 24px 24px 28px;
+    }
+    .venue-card-body h3 {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+    .venue-tagline {
+      font-size: .88rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+    .venue-capacity {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: .85rem;
+      font-weight: 500;
+      color: var(--navy-mid);
+      margin-bottom: 20px;
+    }
+    .venue-capacity::before {
+      content: '';
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231A3A5C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M23 21v-2a4 4 0 0 0-3-3.87'/%3E%3Cpath d='M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E");
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
+
+    /* ── PACKAGES ──────────────────────────────────────────────── */
+    .packages {
+      padding: 96px 0;
+      background: var(--sand);
+    }
+    .packages-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+    .packages-header .section-sub { margin: 0 auto; }
+    .packages-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px;
+    }
+    .pkg-card {
+      background: var(--white);
+      border-radius: 10px;
+      padding: 40px 36px;
+      position: relative;
+    }
+    .pkg-card--featured {
+      border: 2px solid var(--navy);
+      box-shadow: var(--shadow-lg);
+    }
+    .pkg-card--standard {
+      border: 1.5px solid rgba(201,160,103,.35);
+      box-shadow: var(--shadow);
+    }
+    .pkg-badge {
+      position: absolute;
+      top: -13px;
+      left: 36px;
+      background: var(--gold);
+      color: var(--navy);
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: 4px 14px;
+      border-radius: 3px;
+    }
+    .pkg-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .pkg-tagline {
+      font-size: .9rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-style: italic;
+    }
+    .pkg-list {
+      margin-bottom: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pkg-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: .92rem;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .pkg-check {
+      color: var(--gold);
+      font-weight: 700;
+      font-size: 1rem;
+      flex-shrink: 0;
+      line-height: 1.5;
+    }
+
+    /* ── BANQUET MENU ACCORDION ────────────────────────────────── */
+    .banquet {
+      padding: 96px 0;
+      background: var(--white);
+    }
+    .banquet-header {
+      margin-bottom: 48px;
+    }
+    .accordion {
+      border-top: 1px solid rgba(11,31,53,.12);
+    }
+    .accordion-item {
+      border-bottom: 1px solid rgba(11,31,53,.12);
+    }
+    .accordion-item summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      cursor: pointer;
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--navy);
+      list-style: none;
+      user-select: none;
+      transition: color var(--transition);
+    }
+    .accordion-item summary::-webkit-details-marker { display: none; }
+    .accordion-item summary:hover { color: var(--navy-mid); }
+    .accordion-indicator {
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: var(--gold);
+      line-height: 1;
+      flex-shrink: 0;
+      transition: transform var(--transition);
+    }
+    .accordion-item[open] .accordion-indicator {
+      transform: rotate(45deg);
+    }
+    .accordion-body {
+      padding: 0 0 24px;
+    }
+    .accordion-body ul {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .accordion-body ul li {
+      font-size: .93rem;
+      color: var(--text-muted);
+      padding-left: 16px;
+      position: relative;
+    }
+    .accordion-body ul li::before {
+      content: '·';
+      position: absolute;
+      left: 4px;
+      color: var(--gold);
+      font-weight: 700;
+    }
+    .banquet-note {
+      margin-top: 40px;
+      padding: 24px 28px;
+      background: var(--sand);
+      border-radius: 8px;
+      border-left: 3px solid var(--gold);
+      font-size: .9rem;
+      color: var(--text-muted);
+    }
+    .banquet-note strong { color: var(--navy); display: block; margin-bottom: 4px; }
+    .banquet-note a { color: var(--gold); font-weight: 600; }
+    .banquet-note a:hover { text-decoration: underline; }
+
+    /* ── TESTIMONIAL ───────────────────────────────────────────── */
+    .testimonial {
+      padding: 96px 24px;
+      background: var(--navy-dark);
+      text-align: center;
+    }
+    .testimonial-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .testimonial-stars {
+      color: var(--gold);
+      font-size: 1.25rem;
+      letter-spacing: .08em;
+      margin-bottom: 28px;
+    }
+    .testimonial-quote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+      color: var(--white);
+      line-height: 1.65;
+      margin-bottom: 36px;
+    }
+    .testimonial-quote::before { content: '\201C'; }
+    .testimonial-quote::after  { content: '\201D'; }
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .testimonial-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--navy-mid);
+      border: 2px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .testimonial-meta {
+      text-align: left;
+    }
+    .testimonial-name {
+      font-weight: 600;
+      font-size: .95rem;
+      color: var(--white);
+    }
+    .testimonial-detail {
+      font-size: .8rem;
+      color: rgba(255,255,255,.55);
+      margin-top: 2px;
+    }
+
+    /* ── LEGAL ACCORDION ───────────────────────────────────────── */
+    .legal {
+      padding: 96px 0;
+      background: var(--white);
+    }
+    .legal-header {
+      margin-bottom: 48px;
+    }
+
+    /* ── QUOTE FORM ────────────────────────────────────────────── */
+    .quote-form-section {
+      padding: 96px 0;
+      background: var(--sand);
+    }
+    .quote-form-section .section-sub { margin-bottom: 0; }
+    .form-wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .form-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .form-header .section-heading { margin-bottom: 10px; }
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .form-group label {
+      font-size: .82rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      color: var(--navy);
+      text-transform: uppercase;
+    }
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      font-family: var(--font);
+      font-size: .95rem;
+      color: var(--text);
+      background: var(--white);
+      border: 1.5px solid rgba(11,31,53,.18);
+      border-radius: 6px;
+      padding: 12px 16px;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      outline: none;
+      width: 100%;
+    }
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(201,160,103,.18);
+    }
+    .form-group textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+    .form-group select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%236B7A8A' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      padding-right: 36px;
+    }
+    .btn-submit {
+      width: 100%;
+      padding: 15px 28px;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: .04em;
+      background: var(--gold);
+      color: var(--navy);
+      border-radius: 6px;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      margin-top: 4px;
+    }
+    .btn-submit:hover {
+      background: var(--gold-light);
+      transform: translateY(-1px);
+      box-shadow: 0 6px 20px rgba(201,160,103,.35);
+    }
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 40px 32px;
+      background: var(--white);
+      border-radius: 10px;
+      border: 1.5px solid rgba(201,160,103,.4);
+    }
+    .form-success.visible { display: block; }
+    .form-success-icon {
+      width: 56px;
+      height: 56px;
+      background: var(--navy);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+      font-size: 1.4rem;
+    }
+    .form-success p {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+    .form-success strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+    .form-trust {
+      text-align: center;
+      margin-top: 20px;
+      font-size: .8rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .form-trust::before {
+      content: '';
+      display: inline-block;
+      width: 12px;
+      height: 12px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236B7A8A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='11' width='18' height='11' rx='2' ry='2'/%3E%3Cpath d='M7 11V7a5 5 0 0 1 10 0v4'/%3E%3C/svg%3E");
+      background-size: contain;
+      background-repeat: no-repeat;
+    }
+
+    /* ── CROSS LINKS ───────────────────────────────────────────── */
+    .cross-links {
+      padding: 80px 0;
+      background: var(--white);
+    }
+    .cross-links-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .cross-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    .cross-card {
+      border: 1.5px solid rgba(11,31,53,.12);
+      border-radius: 10px;
+      padding: 32px 28px;
+      transition: border-color var(--transition), box-shadow var(--transition), transform var(--transition);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cross-card:hover {
+      border-color: var(--gold);
+      box-shadow: var(--shadow);
+      transform: translateY(-3px);
+    }
+    .cross-card-label {
+      font-size: .72rem;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .cross-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.3;
+    }
+    .cross-card-arrow {
+      margin-top: auto;
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--navy-mid);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap var(--transition), color var(--transition);
+    }
+    .cross-card:hover .cross-card-arrow {
+      gap: 10px;
+      color: var(--gold);
+    }
+
+    /* ── NEWSLETTER ────────────────────────────────────────────── */
+    .newsletter {
+      padding: 72px 24px;
+      background: var(--sand);
+      text-align: center;
+    }
+    .newsletter h2 {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+    .newsletter p {
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      font-size: .95rem;
+    }
+    .newsletter-form {
+      display: flex;
+      max-width: 440px;
+      margin: 0 auto;
+      gap: 0;
+    }
+    .newsletter-form input {
+      flex: 1;
+      font-family: var(--font);
+      font-size: .9rem;
+      padding: 12px 16px;
+      border: 1.5px solid rgba(11,31,53,.18);
+      border-right: none;
+      border-radius: 6px 0 0 6px;
+      outline: none;
+      background: var(--white);
+      color: var(--text);
+    }
+    .newsletter-form input:focus { border-color: var(--gold); }
+    .newsletter-form button {
+      background: var(--navy);
+      color: var(--white);
+      font-family: var(--font);
+      font-size: .85rem;
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 0 6px 6px 0;
+      transition: background var(--transition);
+      white-space: nowrap;
+    }
+    .newsletter-form button:hover { background: var(--navy-mid); }
+
+    /* ── FOOTER ────────────────────────────────────────────────── */
+    .footer {
+      background: var(--navy);
+      padding: 64px 0 32px;
+      color: rgba(255,255,255,.75);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 48px;
+    }
+    .footer-brand .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+    .footer-brand p {
+      font-size: .85rem;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .footer-contact-item {
+      display: flex;
+      gap: 8px;
+      font-size: .82rem;
+      margin-bottom: 6px;
+    }
+    .footer-contact-item a { color: rgba(255,255,255,.75); transition: color var(--transition); }
+    .footer-contact-item a:hover { color: var(--gold); }
+    .footer-col h4 {
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+    .footer-col ul { display: flex; flex-direction: column; gap: 8px; }
+    .footer-col ul a {
+      font-size: .85rem;
+      color: rgba(255,255,255,.65);
+      transition: color var(--transition);
+    }
+    .footer-col ul a:hover,
+    .footer-col ul a.active { color: var(--white); }
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p { font-size: .78rem; color: rgba(255,255,255,.45); }
+    .footer-bottom a { color: rgba(255,255,255,.45); transition: color var(--transition); }
+    .footer-bottom a:hover { color: var(--white); }
+
+    /* ── RESPONSIVE ────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+      .venues-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .venues-grid { grid-template-columns: 1fr; }
+      .packages-grid { grid-template-columns: 1fr; }
+      .cross-grid { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .hero h1 { font-size: clamp(1.6rem, 6vw, 2.2rem); }
+    }
+    @media (max-width: 520px) {
+      .footer-grid { grid-template-columns: 1fr; }
+      .newsletter-form { flex-direction: column; }
+      .newsletter-form input { border-right: 1.5px solid rgba(11,31,53,.18); border-radius: 6px; }
+      .newsletter-form button { border-radius: 6px; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+  <link rel="stylesheet" href="styles/brand.css">
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- NAV                                                        -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <nav class="nav" id="mainNav">
+    <div class="container">
+      <div class="nav-inner">
+
+        <a href="/" class="nav-logo">
+          <img src="Logo.png" alt="Hotel Playa Mazatlán">
+          <div class="nav-logo-text">
+            <strong>Hotel Playa Mazatlán</strong>
+            <span>Zona Dorada · Desde 1955</span>
+          </div>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="/habitaciones">Habitaciones</a></li>
+          <li><a href="/restaurantes">Restaurantes</a></li>
+          <li><a href="/amenidades">Amenidades</a></li>
+          <li><a href="/eventos">Eventos</a></li>
+          <li><a href="/ofertas">Ofertas</a></li>
+          <li><a href="/nosotros">Nosotros</a></li>
+        </ul>
+
+        <div class="nav-right">
+          <div class="nav-lang">ES <span>|</span> EN</div>
+          <a href="/reservar" class="btn-gold">Reservar ahora</a>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- HERO                                                       -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <section class="hero" aria-label="Bienvenida Bodas">
+    <div class="hero-bg" role="img" aria-label="Pareja en boda frente al mar"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Bodas · Hotel Playa Mazatlán</p>
+      <h1>Su boda frente al Pacífico — en el jardín colonial de Mazatlán's primer resort</h1>
+      <p class="hero-sub">Tres espacios únicos. Banquetes de hasta 400 invitados. Coordinación completa incluida. En el hotel que fundó el turismo de Mazatlán.</p>
+      <a href="#cotizacion" class="btn-gold">Solicitar cotización de boda</a>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- VENUE CARDS                                                -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <section class="venues" id="espacios" aria-labelledby="venues-heading">
+    <div class="container">
+      <div class="venues-header reveal">
+        <p class="section-eyebrow">Nuestros espacios</p>
+        <h2 class="section-heading" id="venues-heading">Tres escenarios, un recuerdo para siempre</h2>
+      </div>
+      <div class="venues-grid">
+
+        <!-- El Dorado -->
+        <a href="#cotizacion" class="venue-card reveal" aria-label="El Dorado — solicitar precio">
+          <div class="venue-card-img">
+            <img
+              src="https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=700&h=500&fit=crop"
+              alt="Salón El Dorado — boda interior"
+              loading="lazy"
+            />
+            <span class="venue-badge">Interior</span>
+          </div>
+          <div class="venue-card-body">
+            <h3>El Dorado</h3>
+            <p class="venue-tagline">Moderno y luminoso</p>
+            <p class="venue-capacity">Hasta 250 invitados</p>
+            <span class="btn-outline">Solicitar precio</span>
+          </div>
+        </a>
+
+        <!-- Las Gaviotas -->
+        <a href="#cotizacion" class="venue-card reveal" style="transition-delay:.1s" aria-label="Las Gaviotas — solicitar precio">
+          <div class="venue-card-img">
+            <img
+              src="https://images.pexels.com/photos/3585798/pexels-photo-3585798.jpeg?auto=compress&cs=tinysrgb&w=700&h=500&fit=crop"
+              alt="Las Gaviotas — boda frente al mar"
+              loading="lazy"
+            />
+            <span class="venue-badge">Exterior</span>
+          </div>
+          <div class="venue-card-body">
+            <h3>Las Gaviotas</h3>
+            <p class="venue-tagline">Elegante frente al mar</p>
+            <p class="venue-capacity">Hasta 400 invitados</p>
+            <span class="btn-outline">Solicitar precio</span>
+          </div>
+        </a>
+
+        <!-- La Veranda -->
+        <a href="#cotizacion" class="venue-card reveal" style="transition-delay:.2s" aria-label="La Veranda — solicitar precio">
+          <div class="venue-card-img">
+            <img
+              src="https://images.pexels.com/photos/1488310/pexels-photo-1488310.jpeg?auto=compress&cs=tinysrgb&w=700&h=500&fit=crop"
+              alt="La Veranda — jardín frente al mar"
+              loading="lazy"
+            />
+            <span class="venue-badge">Jardín</span>
+          </div>
+          <div class="venue-card-body">
+            <h3>La Veranda</h3>
+            <p class="venue-tagline">Natural, cara al mar</p>
+            <p class="venue-capacity">Hasta 120 invitados</p>
+            <span class="btn-outline">Solicitar precio</span>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- PACKAGES                                                   -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <section class="packages" id="paquetes" aria-labelledby="pkg-heading">
+    <div class="container">
+      <div class="packages-header reveal">
+        <p class="section-eyebrow">Paquetes</p>
+        <h2 class="section-heading" id="pkg-heading">Todo lo que necesitan para el día perfecto</h2>
+      </div>
+      <div class="packages-grid">
+
+        <!-- Amor Eterno -->
+        <div class="pkg-card pkg-card--featured reveal">
+          <span class="pkg-badge">Más elegido</span>
+          <p class="pkg-title">Amor Eterno</p>
+          <p class="pkg-tagline">La celebración completa que siempre imaginaron</p>
+          <ul class="pkg-list">
+            <li><span class="pkg-check">✓</span> Ceremonia en playa</li>
+            <li><span class="pkg-check">✓</span> Banquete completo para 50 personas</li>
+            <li><span class="pkg-check">✓</span> Pastel nupcial</li>
+            <li><span class="pkg-check">✓</span> Decoración floral</li>
+            <li><span class="pkg-check">✓</span> Coordinador dedicado</li>
+            <li><span class="pkg-check">✓</span> Brindis de bienvenida</li>
+            <li><span class="pkg-check">✓</span> Suite nupcial una noche</li>
+            <li><span class="pkg-check">✓</span> 10% descuento en habitaciones para invitados</li>
+          </ul>
+          <a href="#cotizacion" class="btn-gold">Explorar información</a>
+        </div>
+
+        <!-- Luna de Miel -->
+        <div class="pkg-card pkg-card--standard reveal" style="transition-delay:.1s">
+          <p class="pkg-title">Luna de Miel</p>
+          <p class="pkg-tagline">Una escapada romántica e inolvidable para los novios</p>
+          <ul class="pkg-list">
+            <li><span class="pkg-check">✓</span> Noche de bodas en suite</li>
+            <li><span class="pkg-check">✓</span> Desayuno en cama</li>
+            <li><span class="pkg-check">✓</span> Decoración romántica</li>
+            <li><span class="pkg-check">✓</span> Cena privada frente al mar</li>
+            <li><span class="pkg-check">✓</span> Cóctel de bienvenida</li>
+            <li><span class="pkg-check">✓</span> Arreglo floral especial</li>
+          </ul>
+          <a href="#cotizacion" class="btn-outline" style="margin-top:auto">Explorar información</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- BANQUET MENU ACCORDION                                     -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <section class="banquet" id="menu" aria-labelledby="banquet-heading">
+    <div class="container">
+      <div class="banquet-header reveal-left">
+        <p class="section-eyebrow">Gastronomía</p>
+        <h2 class="section-heading" id="banquet-heading">Menú de banquete</h2>
+        <p class="section-sub">Nuestros chefs crean experiencias gastronómicas memorables para su celebración.</p>
+      </div>
+
+      <div class="accordion reveal" role="list">
+
+        <details class="accordion-item" role="listitem">
+          <summary>
+            Primer Tiempo
+            <span class="accordion-indicator" aria-hidden="true">+</span>
+          </summary>
+          <div class="accordion-body">
+            <ul>
+              <li>Ensalada de berros con queso de cabra y vinagreta de miel</li>
+              <li>Crema de elote estilo sinaloense</li>
+              <li>Aguachile de camarón</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="accordion-item" role="listitem">
+          <summary>
+            Segundo Tiempo
+            <span class="accordion-indicator" aria-hidden="true">+</span>
+          </summary>
+          <div class="accordion-body">
+            <ul>
+              <li>Medallón de res con salsa de vino tinto</li>
+              <li>Robalo empapelado al estilo mazatleco</li>
+              <li>Pechuga de pollo en salsa de mango</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="accordion-item" role="listitem">
+          <summary>
+            Postre
+            <span class="accordion-indicator" aria-hidden="true">+</span>
+          </summary>
+          <div class="accordion-body">
+            <ul>
+              <li>Pastel de tres leches artesanal</li>
+              <li>Natilla de coco</li>
+              <li>Fresas con crema y chantilly</li>
+            </ul>
+          </div>
+        </details>
+
+      </div>
+
+      <div class="banquet-note reveal">
+        <strong>Tarifas grupales</strong>
+        Los banquetes tienen precios especiales por número de personas. Infórmenos sobre el tamaño de su evento para recibir una cotización personalizada adaptada a sus necesidades y presupuesto.
+        <br><br>
+        <a href="#cotizacion">Ver más &rarr;</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- TESTIMONIAL                                                -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <section class="testimonial" aria-label="Testimonio de pareja">
+    <div class="testimonial-inner reveal">
+      <div class="testimonial-stars" aria-label="5 estrellas">★★★★★</div>
+      <blockquote class="testimonial-quote">
+        Nuestra coordinadora Lucía nos hizo sentir que todo estaba bajo control desde el primer momento. La ceremonia en Las Gaviotas con el Pacífico de fondo fue absolutamente mágica.
+      </blockquote>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar" aria-hidden="true">D</div>
+        <div class="testimonial-meta">
+          <p class="testimonial-name">Daniela &amp; Martín Cortés</p>
+          <p class="testimonial-detail">Guadalajara · Octubre 2024 · Espacio: Las Gaviotas</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- LEGAL REQUIREMENTS ACCORDION                              -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <section class="legal" id="requisitos" aria-labelledby="legal-heading">
+    <div class="container">
+      <div class="legal-header reveal-left">
+        <p class="section-eyebrow">Información importante</p>
+        <h2 class="section-heading" id="legal-heading">Requisitos legales para su boda</h2>
+        <p class="section-sub">Le ayudamos a gestionar toda la documentación necesaria para que su día sea perfecto.</p>
+      </div>
+
+      <div class="accordion reveal" style="max-width: 800px;" role="list">
+
+        <details class="accordion-item" role="listitem">
+          <summary>
+            Prueba de sangre
+            <span class="accordion-indicator" aria-hidden="true">+</span>
+          </summary>
+          <div class="accordion-body">
+            <p style="color:var(--text-muted);font-size:.93rem;line-height:1.7;">
+              Ambos contrayentes deben presentar prueba de sangre no mayor a 15 días antes de la ceremonia.
+            </p>
+          </div>
+        </details>
+
+        <details class="accordion-item" role="listitem">
+          <summary>
+            Documentos
+            <span class="accordion-indicator" aria-hidden="true">+</span>
+          </summary>
+          <div class="accordion-body">
+            <ul>
+              <li>Acta de nacimiento original</li>
+              <li>Identificación oficial vigente</li>
+              <li>CURP</li>
+              <li>Si aplicable: acta de divorcio o defunción</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="accordion-item" role="listitem">
+          <summary>
+            Testigos
+            <span class="accordion-indicator" aria-hidden="true">+</span>
+          </summary>
+          <div class="accordion-body">
+            <p style="color:var(--text-muted);font-size:.93rem;line-height:1.7;">
+              Se requieren 4 testigos mayores de edad con identificación oficial vigente.
+            </p>
+          </div>
+        </details>
+
+        <details class="accordion-item" role="listitem">
+          <summary>
+            Legalización de la boda
+            <span class="accordion-indicator" aria-hidden="true">+</span>
+          </summary>
+          <div class="accordion-body">
+            <p style="color:var(--text-muted);font-size:.93rem;line-height:1.7;">
+              La boda civil debe realizarse antes o el mismo día de la ceremonia religiosa. Ofrecemos coordinación completa para facilitar todos los trámites y hacer que su día transcurra sin contratiempos.
+            </p>
+          </div>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- QUOTE REQUEST FORM                                         -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <section class="quote-form-section" id="cotizacion" aria-labelledby="form-heading">
+    <div class="container">
+      <div class="form-wrap">
+        <div class="form-header reveal">
+          <p class="section-eyebrow">Contáctenos</p>
+          <h2 class="section-heading" id="form-heading">Solicite su cotización de boda</h2>
+          <p class="section-sub" style="margin:0 auto;">Hemos coordinado más de 500 bodas. Su información es privada y segura.</p>
+        </div>
+
+        <div id="formSuccess" class="form-success" role="alert" aria-live="polite">
+          <div class="form-success-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#C9A067" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <strong>¡Gracias por su solicitud!</strong>
+          <p>Nuestro equipo de bodas le contactará en menos de 24 horas hábiles.</p>
+        </div>
+
+        <form class="form reveal" id="weddingForm" novalidate aria-label="Formulario de cotización de boda">
+
+          <div class="form-group">
+            <label for="nombre">Nombre completo</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Su nombre completo" required autocomplete="name" />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Correo electrónico</label>
+            <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required autocomplete="email" />
+          </div>
+
+          <div class="form-group">
+            <label for="telefono">Teléfono</label>
+            <input type="tel" id="telefono" name="telefono" placeholder="+52 (668) 000-0000" autocomplete="tel" />
+          </div>
+
+          <div class="form-group">
+            <label for="fecha">Fecha estimada de la boda</label>
+            <input type="date" id="fecha" name="fecha" />
+          </div>
+
+          <div class="form-group">
+            <label for="invitados">Número de invitados</label>
+            <input type="number" id="invitados" name="invitados" placeholder="Ej. 150" min="1" max="400" />
+          </div>
+
+          <div class="form-group">
+            <label for="espacio">Espacio de interés</label>
+            <select id="espacio" name="espacio">
+              <option value="" disabled selected>Seleccione un espacio</option>
+              <option value="el-dorado">El Dorado</option>
+              <option value="las-gaviotas">Las Gaviotas</option>
+              <option value="la-veranda">La Veranda</option>
+              <option value="no-se">No sé todavía</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="mensaje">Mensaje (opcional)</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Cuéntenos sobre su boda ideal, fechas alternativas, necesidades especiales..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-submit">Enviar solicitud de boda</button>
+        </form>
+
+        <p class="form-trust">Hemos coordinado más de 500 bodas. Su información es privada y segura.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- CROSS LINKS                                                -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <section class="cross-links" aria-labelledby="cross-heading">
+    <div class="container">
+      <div class="cross-links-header reveal">
+        <p class="section-eyebrow">También puede interesarle</p>
+        <h2 class="section-heading" id="cross-heading">Explore más servicios del hotel</h2>
+      </div>
+      <div class="cross-grid">
+
+        <a href="habitaciones.html" class="cross-card reveal">
+          <span class="cross-card-label">Habitaciones</span>
+          <h3>Bloque de cuartos para invitados</h3>
+          <p style="font-size:.88rem;color:var(--text-muted);">Reserve un bloque de habitaciones con tarifas preferenciales para los asistentes a su boda.</p>
+          <span class="cross-card-arrow">Ver habitaciones &rarr;</span>
+        </a>
+
+        <a href="restaurantes.html" class="cross-card reveal" style="transition-delay:.1s">
+          <span class="cross-card-label">Restaurantes</span>
+          <h3>Opciones de banquete</h3>
+          <p style="font-size:.88rem;color:var(--text-muted);">Descubra nuestra oferta gastronómica y opciones de menú para su celebración.</p>
+          <span class="cross-card-arrow">Ver restaurantes &rarr;</span>
+        </a>
+
+        <a href="negocios.html" class="cross-card reveal" style="transition-delay:.2s">
+          <span class="cross-card-label">Negocios</span>
+          <h3>Eventos corporativos</h3>
+          <p style="font-size:.88rem;color:var(--text-muted);">Salas y servicios para conferencias, congresos y eventos empresariales.</p>
+          <span class="cross-card-arrow">Ver eventos &rarr;</span>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- NEWSLETTER                                                 -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <section class="newsletter" aria-label="Suscripción al boletín">
+    <h2>Reciba inspiración para su boda en Mazatlán</h2>
+    <p>Ideas, tendencias y ofertas exclusivas para parejas que sueñan con una boda frente al mar.</p>
+    <form class="newsletter-form" aria-label="Formulario de suscripción" onsubmit="return false;">
+      <input type="email" placeholder="Su correo electrónico" aria-label="Correo electrónico" />
+      <button type="submit">Suscribirse</button>
+    </form>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- FOOTER                                                     -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand & Contact -->
+        <div class="footer-brand">
+          <p class="footer-logo">Hotel Playa Mazatlán</p>
+          <p>El primer resort de Mazatlán, frente al Pacífico desde 1955. Tradición, lujo y la magia del mar sinaloense.</p>
+          <div class="footer-contact-item">
+            <span>📍</span>
+            <span>Playa Gaviotas 202, Zona Dorada, Mazatlán, Sin. 82110</span>
+          </div>
+          <div class="footer-contact-item">
+            <span>📞</span>
+            <a href="tel:+526699894455">+52 (669) 989-4455</a>
+          </div>
+          <div class="footer-contact-item">
+            <span>✉</span>
+            <a href="mailto:bodas@hotelplayamazatlan.com">bodas@hotelplayamazatlan.com</a>
+          </div>
+        </div>
+
+        <!-- El Hotel -->
+        <div class="footer-col">
+          <h4>El Hotel</h4>
+          <ul>
+            <li><a href="habitaciones.html">Habitaciones</a></li>
+            <li><a href="restaurantes.html">Restaurantes</a></li>
+            <li><a href="todo-incluido.html">Todo Incluido</a></li>
+            <li><a href="atracciones.html">Atracciones</a></li>
+            <li><a href="ofertas.html">Ofertas especiales</a></li>
+          </ul>
+        </div>
+
+        <!-- Eventos -->
+        <div class="footer-col">
+          <h4>Eventos</h4>
+          <ul>
+            <li><a href="bodas.html" class="active">Bodas</a></li>
+            <li><a href="negocios.html">Eventos corporativos</a></li>
+            <li><a href="grupos.html">Grupos y convenciones</a></li>
+            <li><a href="quinceañeras.html">Quinceañeras</a></li>
+          </ul>
+        </div>
+
+        <!-- Ayuda -->
+        <div class="footer-col">
+          <h4>Ayuda</h4>
+          <ul>
+            <li><a href="faq.html">Preguntas frecuentes</a></li>
+            <li><a href="politicas.html">Políticas del hotel</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+            <li><a href="mapa.html">Cómo llegar</a></li>
+            <li><a href="accesibilidad.html">Accesibilidad</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2025 Hotel Playa Mazatlán. Todos los derechos reservados.</p>
+        <p>
+          <a href="privacidad.html">Aviso de privacidad</a> &nbsp;·&nbsp;
+          <a href="terminos.html">Términos de uso</a> &nbsp;·&nbsp;
+          <a href="cookies.html">Cookies</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <!-- JAVASCRIPT                                                 -->
+  <!-- ══════════════════════════════════════════════════════════ -->
+  <script>
+    'use strict';
+
+    /* ── Nav scroll ──────────────────────────────────────────── */
+    (function () {
+      var nav = document.getElementById('mainNav');
+      function onScroll() {
+        if (window.scrollY > 50) {
+          nav.classList.add('scrolled');
+        } else {
+          nav.classList.remove('scrolled');
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
+
+    /* ── Hamburger (mobile) ──────────────────────────────────── */
+    (function () {
+      var btn = document.querySelector('.nav-hamburger');
+      var links = document.querySelector('.nav-links');
+      if (!btn || !links) return;
+      btn.addEventListener('click', function () {
+        var open = links.style.display === 'flex';
+        links.style.display = open ? '' : 'flex';
+        links.style.flexDirection = 'column';
+        links.style.position = 'absolute';
+        links.style.top = '100%';
+        links.style.left = '0';
+        links.style.right = '0';
+        links.style.background = 'var(--navy)';
+        links.style.padding = '16px 24px 24px';
+        links.style.gap = '4px';
+        btn.setAttribute('aria-expanded', String(!open));
+      });
+    })();
+
+    /* ── Intersection Observer reveal ───────────────────────── */
+    (function () {
+      var items = document.querySelectorAll('.reveal, .reveal-left');
+      if (!items.length) return;
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+      items.forEach(function (el) { observer.observe(el); });
+    })();
+
+    /* ── Accordion + / − indicator ──────────────────────────── */
+    (function () {
+      var details = document.querySelectorAll('.accordion-item');
+      details.forEach(function (detail) {
+        var summary = detail.querySelector('summary');
+        if (!summary) return;
+        summary.addEventListener('click', function () {
+          /* The browser toggles [open] after click — we update the indicator */
+          var indicator = summary.querySelector('.accordion-indicator');
+          if (!indicator) return;
+          /* Use a tiny delay so we read the updated [open] attribute */
+          setTimeout(function () {
+            indicator.textContent = detail.open ? '−' : '+';
+          }, 0);
+        });
+      });
+    })();
+
+    /* ── Wedding quote form ──────────────────────────────────── */
+    (function () {
+      var form = document.getElementById('weddingForm');
+      var success = document.getElementById('formSuccess');
+      if (!form || !success) return;
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var nombre = form.querySelector('#nombre');
+        var email  = form.querySelector('#email');
+        if (!nombre.value.trim() || !email.value.trim()) {
+          nombre.focus();
+          return;
+        }
+        form.style.display = 'none';
+        success.classList.add('visible');
+        success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    })();
+
+    /* ── Smooth scroll for hero CTA ─────────────────────────── */
+    (function () {
+      var cta = document.querySelector('.hero .btn-gold');
+      if (!cta) return;
+      cta.addEventListener('click', function (e) {
+        var target = document.querySelector('#cotizacion');
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      });
+    })();
+
+    /* ── Venue card "Solicitar precio" btns → scroll to form ── */
+    (function () {
+      var btns = document.querySelectorAll('.venue-card');
+      btns.forEach(function (card) {
+        card.addEventListener('click', function (e) {
+          e.preventDefault();
+          var espacio = card.querySelector('h3');
+          var select  = document.getElementById('espacio');
+          if (espacio && select) {
+            var name = espacio.textContent.trim();
+            var map  = {
+              'El Dorado':    'el-dorado',
+              'Las Gaviotas': 'las-gaviotas',
+              'La Veranda':   'la-veranda',
+            };
+            if (map[name]) select.value = map[name];
+          }
+          var form = document.getElementById('cotizacion');
+          if (form) form.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    })();
+  </script>
+
+</body>
+</html>

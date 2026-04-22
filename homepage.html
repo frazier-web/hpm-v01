@@ -1,0 +1,2241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hotel Playa Mazatlán — El primer resort frente al mar en la Zona Dorada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── TOKENS ─────────────────────────────────────── */
+    :root {
+      --navy:       #0B1F35;
+      --navy-dark:  #0D1E2E;
+      --navy-mid:   #1A3A5C;
+      --gold:       #C9A067;
+      --gold-light: #DDB87A;
+      --sand:       #F7F3EC;
+      --sand-dark:  #EDE7DC;
+      --white:      #FAF8F4;   /* warm white — logo tone */
+      --white-pure: #FFFFFF;
+      --text:       #1C1C1C;
+      --text-muted: #6B7A8A;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font:         'DM Sans', system-ui, sans-serif;
+    }
+
+    /* ── RESET ──────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font); color: var(--text); background: var(--white); overflow-x: hidden; }
+
+    /* Display font for all headings */
+    h1, h2, h3, h4, blockquote {
+      font-family: var(--font-display);
+      font-weight: 400;
+      font-style: normal;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    button { font-family: var(--font); cursor: pointer; border: none; background: none; letter-spacing: 0.02em; }
+
+    /* ── LAYOUT ─────────────────────────────────────── */
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 36px; }
+
+    /* ── TYPE UTILITIES ─────────────────────────────── */
+    .eyebrow {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .eyebrow.muted {
+      color: var(--text-muted);
+    }
+    .eyebrow.muted-white {
+      color: rgba(255,255,255,0.35);
+    }
+
+    /* ── KEYFRAMES ──────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+    @keyframes bounceCaret {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50%       { transform: translateX(-50%) translateY(-9px); }
+    }
+    @keyframes kenBurns {
+      from { transform: scale(1.06); }
+      to   { transform: scale(1.0); }
+    }
+    @keyframes pulsePop {
+      0%   { transform: scale(1); }
+      40%  { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    /* ── SCROLL REVEAL ──────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-22px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal-left.in {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    /* ════════════════════════════════════════════════
+       01  NAV
+    ════════════════════════════════════════════════ */
+    .nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 200;
+      padding: 22px 0;
+      transition: background 0.4s ease, padding 0.3s ease, box-shadow 0.3s ease;
+    }
+    .nav.scrolled {
+      background: var(--navy);
+      padding: 14px 0;
+      box-shadow: 0 2px 28px rgba(0,0,0,0.22);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    /* Logo */
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      opacity: 0;
+      animation: fadeUp 0.45s ease 0s forwards;
+      flex-shrink: 0;
+    }
+    .nav-logo img {
+      height: 36px;
+      width: auto;
+      filter: brightness(0) invert(1);
+    }
+    .nav-logo-text strong {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: white;
+      letter-spacing: 0.03em;
+      line-height: 1.15;
+    }
+    .nav-logo-text span {
+      font-size: 9px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    /* Links */
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      list-style: none;
+    }
+    .nav-links li { opacity: 0; }
+    .nav-links li:nth-child(1) { animation: fadeIn 0.4s ease 0.06s forwards; }
+    .nav-links li:nth-child(2) { animation: fadeIn 0.4s ease 0.12s forwards; }
+    .nav-links li:nth-child(3) { animation: fadeIn 0.4s ease 0.18s forwards; }
+    .nav-links li:nth-child(4) { animation: fadeIn 0.4s ease 0.24s forwards; }
+    .nav-links li:nth-child(5) { animation: fadeIn 0.4s ease 0.30s forwards; }
+    .nav-links li:nth-child(6) { animation: fadeIn 0.4s ease 0.36s forwards; }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.75);
+      padding: 7px 13px;
+      border-radius: 4px;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: white; }
+
+    /* Right side */
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      opacity: 0;
+      animation: fadeIn 0.4s ease 0.42s forwards;
+      flex-shrink: 0;
+    }
+    .nav-lang {
+      font-size: 11px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.05em;
+    }
+    .nav-lang span { color: rgba(255,255,255,0.2); margin: 0 4px; }
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--gold);
+      padding: 9px 22px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    /* ════════════════════════════════════════════════
+       02  HERO
+    ════════════════════════════════════════════════ */
+    .hero {
+      position: relative;
+      height: 100vh;
+      min-height: 640px;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 96px;
+      overflow: hidden;
+      background: var(--navy);
+    }
+
+    /* Background video */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+    .hero-bg video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(11,31,53,0.15) 0%,
+        rgba(11,31,53,0.05) 45%,
+        rgba(11,31,53,0.55) 100%
+      );
+    }
+
+    /* Rating badge */
+    .hero-rating {
+      position: absolute;
+      top: 108px;
+      right: 44px;
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 10px;
+      padding: 16px 20px;
+      text-align: center;
+      opacity: 0;
+      animation: fadeIn 0.6s ease 1.3s forwards;
+    }
+    .rating-score {
+      font-family: var(--font-display);
+      font-size: 34px;
+      font-weight: 300;
+      color: white;
+      line-height: 1;
+    }
+    .rating-stars { color: var(--gold); font-size: 13px; margin: 4px 0; }
+    .rating-label {
+      font-size: 9px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.45);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    /* Content */
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 740px;
+    }
+    .hero-eyebrow {
+      opacity: 0;
+      animation: fadeIn 0.5s ease 0.1s forwards;
+    }
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-size: clamp(44px, 6vw, 88px);
+      font-weight: 300;
+      font-style: italic;
+      color: white;
+      line-height: 1.04;
+      letter-spacing: -0.01em;
+      opacity: 0;
+      transform: translateY(22px);
+      animation: fadeUp 0.75s ease 0.32s forwards;
+      margin-bottom: 22px;
+    }
+    .hero-sub {
+      font-size: 17px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.68);
+      line-height: 1.65;
+      max-width: 560px;
+      opacity: 0;
+      animation: fadeIn 0.65s ease 0.65s forwards;
+      margin-bottom: 30px;
+    }
+    .hero-proof {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 0;
+      opacity: 0;
+      animation: fadeIn 0.65s ease 0.95s forwards;
+    }
+    .hero-proof-item {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.6);
+      padding: 0 18px;
+      border-right: 1px solid rgba(255,255,255,0.15);
+    }
+    .hero-proof-item:first-child { padding-left: 0; }
+    .hero-proof-item:last-child { border-right: none; }
+
+    /* Scroll caret */
+    .hero-scroll {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      color: rgba(255,255,255,0.35);
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: opacity 0.45s ease;
+      animation: bounceCaret 1.8s ease-in-out infinite;
+    }
+    .hero-scroll svg { width: 20px; height: 20px; }
+
+    /* ════════════════════════════════════════════════
+       03  BOOKING BAR
+    ════════════════════════════════════════════════ */
+    .booking-bar {
+      background: white;
+      position: relative;
+      z-index: 10;
+      box-shadow: 0 4px 36px rgba(0,0,0,0.1);
+    }
+    .booking-inner {
+      display: flex;
+      align-items: stretch;
+    }
+    .booking-field {
+      flex: 1;
+      padding: 20px 26px;
+      border-right: 1px solid rgba(0,0,0,0.06);
+      position: relative;
+      cursor: pointer;
+    }
+    .booking-field label {
+      display: block;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+    .booking-field input {
+      width: 100%;
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--navy);
+      background: transparent;
+      border: none;
+      outline: none;
+      cursor: pointer;
+    }
+    .booking-field input::placeholder { color: rgba(11,31,53,0.35); font-weight: 400; }
+    .booking-underline {
+      position: absolute;
+      bottom: 0; left: 26px; right: 26px;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s ease;
+    }
+    .booking-field:focus-within .booking-underline { transform: scaleX(1); }
+    .booking-field:focus-within label { color: var(--gold); }
+    .booking-actions {
+      padding: 14px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    .booking-actions .btn-gold { font-size: 13px; white-space: nowrap; }
+    .booking-trust {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ════════════════════════════════════════════════
+       04  SOCIAL PROOF STRIP
+    ════════════════════════════════════════════════ */
+    .proof-strip {
+      background: var(--navy-dark);
+      padding: 80px 0;
+      overflow: hidden;
+    }
+    .proof-strip-header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+    .proof-strip-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.5vw, 44px);
+      font-weight: 300;
+      color: white;
+      letter-spacing: -0.01em;
+    }
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .proof-card {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 8px;
+      padding: 28px;
+    }
+    .proof-open-quote {
+      font-size: 52px;
+      font-weight: 800;
+      color: var(--gold);
+      line-height: 0.7;
+      margin-bottom: 14px;
+      display: block;
+    }
+    .proof-text {
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.82);
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+    .proof-attr {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .proof-avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: var(--navy-mid);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 700;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .proof-name { font-size: 13px; font-weight: 600; color: white; line-height: 1.2; }
+    .proof-meta { font-size: 11px; color: rgba(255,255,255,0.35); margin-top: 2px; }
+    .proof-stars { margin-left: auto; color: var(--gold); font-size: 12px; }
+
+    /* ════════════════════════════════════════════════
+       05  HERITAGE
+    ════════════════════════════════════════════════ */
+    .heritage {
+      padding: 100px 0;
+      background: var(--sand);
+      position: relative;
+      overflow: hidden;
+    }
+    .heritage::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url('Untitled_design.png');
+      background-size: cover;
+      background-position: center;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .heritage-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+    }
+    .heritage-quote {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 3vw, 42px);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--navy);
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+      padding-left: 28px;
+      border-left: 2px solid var(--gold);
+    }
+    .heritage-body {
+      font-size: 16px;
+      color: var(--text-muted);
+      line-height: 1.8;
+      margin-bottom: 38px;
+    }
+    .heritage-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 300;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    .stat-unit {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--gold);
+    }
+    .stat-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-top: 5px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* ════════════════════════════════════════════════
+       06  ROOMS — IMAGE ACCORDION
+       (Same pattern as MazatlanGuideAccordion.tsx)
+    ════════════════════════════════════════════════ */
+    .rooms-section {
+      padding: 80px 0 0;
+    }
+    .rooms-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .rooms-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(32px, 4vw, 58px);
+      font-weight: 300;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+
+    /* ── Accordion wrapper ── */
+    .room-accordion {
+      position: relative;
+      width: 100%;
+      height: 82vh;
+      min-height: 520px;
+      overflow: hidden;
+      background: #0a1520;
+    }
+
+    /* Background layer — crossfade on active */
+    .accordion-bgs {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+    .accordion-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+    .accordion-bg.active { opacity: 1; }
+
+    /* Room photo backgrounds */
+    .room-bg-0 {
+      background-image: url('https://images.pexels.com/photos/271624/pexels-photo-271624.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop');
+      background-size: cover;
+      background-position: center;
+    }
+    .room-bg-1 {
+      background-image: url('https://images.pexels.com/photos/164595/pexels-photo-164595.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop');
+      background-size: cover;
+      background-position: center;
+    }
+    .room-bg-2 {
+      background-image: url('https://images.pexels.com/photos/1743229/pexels-photo-1743229.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop');
+      background-size: cover;
+      background-position: center;
+    }
+    .room-bg-3 {
+      background-image: url('https://images.pexels.com/photos/2869215/pexels-photo-2869215.jpeg?auto=compress&cs=tinysrgb&w=1920&h=1080&fit=crop');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* Dark overlay */
+    .accordion-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.46);
+      z-index: 2;
+    }
+
+    /* Column track */
+    .accordion-cols {
+      position: absolute;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+    }
+    .accordion-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-right: 1px solid rgba(255,255,255,0.06);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .accordion-col:last-child { border-right: none; }
+
+    /* Vertical line segments */
+    .col-line {
+      width: 1px;
+      flex: 1;
+      background: transparent;
+      transition: background 0.4s ease;
+    }
+    .accordion-col.active .col-line,
+    .accordion-col:hover .col-line {
+      background: rgba(201,160,103,0.55);
+    }
+
+    /* Center content */
+    .col-center {
+      padding: 18px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .col-room-name {
+      font-family: var(--font-display);
+      font-size: clamp(20px, 2.2vw, 32px);
+      font-weight: 300;
+      font-style: italic;
+      text-transform: none;
+      letter-spacing: 0.01em;
+      text-align: center;
+      color: rgba(255,255,255,0.38);
+      transition: color 0.35s ease, font-weight 0.35s ease;
+      line-height: 1.2;
+      white-space: pre-line;
+    }
+    .accordion-col.active .col-room-name,
+    .accordion-col:hover .col-room-name {
+      color: white;
+      font-weight: 400;
+    }
+
+    /* Details revealed on hover/active */
+    .col-details {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.3s ease 0.08s, transform 0.3s ease 0.08s;
+      pointer-events: none;
+    }
+    .accordion-col.active .col-details,
+    .accordion-col:hover .col-details {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .col-price {
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.03em;
+      text-align: center;
+    }
+    .col-price strong {
+      display: block;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0;
+    }
+    .col-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: center;
+    }
+    .col-btn-primary {
+      font-family: var(--font);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--gold);
+      padding: 10px 20px;
+      border-radius: 3px;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+    .col-btn-primary:hover { background: var(--gold-light); }
+    .col-btn-ghost {
+      font-family: var(--font);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 7px 16px;
+      border-radius: 3px;
+      white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .col-btn-ghost:hover { color: white; border-color: rgba(255,255,255,0.45); }
+
+    /* Mobile fallback */
+    .rooms-mobile-cards {
+      display: none;
+      padding: 0 0 48px;
+    }
+
+    /* ════════════════════════════════════════════════
+       07  AMENITIES
+    ════════════════════════════════════════════════ */
+    .amenities {
+      padding: 100px 0;
+      background: white;
+    }
+    .amenities-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .amenities-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3.5vw, 50px);
+      font-weight: 300;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+    .amenities-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .amenity-card {
+      border: 1px solid rgba(0,0,0,0.07);
+      border-radius: 8px;
+      padding: 28px 18px;
+      text-align: center;
+      transition:
+        background 0.28s ease,
+        border-color 0.28s ease,
+        transform 0.22s ease,
+        box-shadow 0.22s ease;
+    }
+    .amenity-card:hover {
+      background: var(--navy);
+      border-color: var(--navy);
+      transform: translateY(-4px);
+      box-shadow: 0 12px 32px rgba(11,31,53,0.2);
+    }
+    .amenity-icon {
+      width: 46px; height: 46px;
+      margin: 0 auto 14px;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .amenity-icon svg {
+      width: 34px; height: 34px;
+      stroke: var(--navy);
+      fill: none;
+      stroke-width: 1.5;
+      transition: stroke 0.28s ease;
+    }
+    .amenity-card:hover .amenity-icon svg { stroke: var(--gold); }
+    .amenity-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 5px;
+      transition: color 0.28s ease;
+    }
+    .amenity-card:hover .amenity-name { color: white; }
+    .amenity-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.55;
+      transition: color 0.28s ease;
+    }
+    .amenity-card:hover .amenity-desc { color: rgba(255,255,255,0.5); }
+
+    /* ════════════════════════════════════════════════
+       08  AUDIENCE SPLIT
+    ════════════════════════════════════════════════ */
+    .audience {
+      padding: 100px 0;
+      background: var(--sand);
+    }
+    .audience-header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+    .audience-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3.5vw, 50px);
+      font-weight: 300;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+    }
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .audience-card {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      cursor: pointer;
+    }
+    .audience-fill {
+      position: absolute;
+      inset: 0;
+      transition: transform 0.5s ease;
+    }
+    .audience-card:hover .audience-fill { transform: scale(1.04); }
+    .audience-fill-0 {
+      background-image: url('https://images.pexels.com/photos/1174732/pexels-photo-1174732.jpeg?auto=compress&cs=tinysrgb&w=800&h=1100&fit=crop');
+      background-size: cover;
+      background-position: center top;
+    }
+    .audience-fill-1 {
+      background-image: url('https://images.pexels.com/photos/1024993/pexels-photo-1024993.jpeg?auto=compress&cs=tinysrgb&w=800&h=1100&fit=crop');
+      background-size: cover;
+      background-position: center top;
+    }
+    .audience-fill-2 {
+      background-image: url('https://images.pexels.com/photos/1047282/pexels-photo-1047282.jpeg?auto=compress&cs=tinysrgb&w=800&h=1100&fit=crop');
+      background-size: cover;
+      background-position: center;
+    }
+    .audience-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.82) 0%, rgba(0,0,0,0.08) 58%);
+    }
+    .audience-content {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 28px 24px;
+    }
+    .audience-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 7px;
+    }
+    .audience-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 2.8vw, 38px);
+      font-weight: 300;
+      font-style: italic;
+      color: white;
+      line-height: 1.12;
+      margin-bottom: 9px;
+    }
+    .audience-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+    .audience-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .audience-arrow {
+      display: inline-block;
+      transition: transform 0.22s ease;
+    }
+    .audience-card:hover .audience-arrow { transform: translateX(4px); }
+
+    /* ════════════════════════════════════════════════
+       09  OFFERS
+    ════════════════════════════════════════════════ */
+    .offers {
+      padding: 100px 0;
+      background: var(--navy-dark);
+    }
+    .offers-header {
+      text-align: center;
+      margin-bottom: 52px;
+    }
+    .offers-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3.5vw, 50px);
+      font-weight: 300;
+      color: white;
+      letter-spacing: -0.01em;
+    }
+    .offers-grid {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 20px;
+    }
+    .offer-card {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+    }
+    .offer-fill {
+      position: absolute;
+      inset: 0;
+    }
+    .offer-fill-0 {
+      background-image: url('https://images.pexels.com/photos/261102/pexels-photo-261102.jpeg?auto=compress&cs=tinysrgb&w=1200&h=700&fit=crop');
+      background-size: cover;
+      background-position: center;
+    }
+    .offer-fill-1 {
+      background-image: url('https://images.pexels.com/photos/338504/pexels-photo-338504.jpeg?auto=compress&cs=tinysrgb&w=800&h=700&fit=crop');
+      background-size: cover;
+      background-position: center;
+    }
+    .offer-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.75) 0%, transparent 60%);
+    }
+    .offer-content {
+      position: relative;
+      z-index: 2;
+      padding: 28px 30px;
+    }
+    .offer-badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--gold);
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    .offer-pct {
+      font-family: var(--font-display);
+      font-size: clamp(60px, 8vw, 96px);
+      font-weight: 300;
+      color: white;
+      line-height: 1;
+      letter-spacing: -0.02em;
+    }
+    .offer-off {
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 300;
+      font-style: italic;
+      color: rgba(255,255,255,0.6);
+      letter-spacing: 0;
+    }
+    .offer-title {
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 300;
+      font-style: italic;
+      color: white;
+      margin-bottom: 7px;
+    }
+    .offer-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 22px;
+      line-height: 1.55;
+    }
+    .offer-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--gold);
+      padding: 11px 24px;
+      border-radius: 4px;
+      letter-spacing: 0.03em;
+      transition: background 0.2s;
+    }
+    .offer-cta:hover { background: var(--gold-light); }
+
+    /* ════════════════════════════════════════════════
+       10  TESTIMONIALS
+    ════════════════════════════════════════════════ */
+    .testimonials {
+      padding: 100px 0;
+      background: var(--navy);
+    }
+    .testimonials-header {
+      text-align: center;
+      margin-bottom: 60px;
+    }
+    .testimonials-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3.5vw, 50px);
+      font-weight: 300;
+      color: white;
+      letter-spacing: -0.01em;
+    }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+    .testimonial-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 8px;
+      padding: 36px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* Decorative quote mark — fades in after card */
+    .testimonial-card::before {
+      content: '\201C';
+      position: absolute;
+      top: -8px; left: 18px;
+      font-size: 130px;
+      font-weight: 800;
+      color: rgba(201,160,103,0);
+      line-height: 1;
+      transition: color 0.5s ease 0.25s;
+      pointer-events: none;
+    }
+    .testimonial-card.in::before {
+      color: rgba(201,160,103,0.055);
+    }
+    .testimonial-stars {
+      color: var(--gold);
+      font-size: 13px;
+      margin-bottom: 16px;
+      letter-spacing: 2px;
+    }
+    .testimonial-text {
+      font-size: 14px;
+      font-weight: 400;
+      color: rgba(255,255,255,0.78);
+      line-height: 1.75;
+      margin-bottom: 26px;
+      position: relative;
+      z-index: 1;
+    }
+    .testimonial-attr {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+    .testimonial-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--navy-mid);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; font-weight: 700;
+      color: var(--gold);
+      flex-shrink: 0;
+    }
+    .testimonial-name { font-size: 13px; font-weight: 600; color: white; }
+    .testimonial-meta { font-size: 11px; color: rgba(255,255,255,0.32); margin-top: 2px; }
+
+    /* ════════════════════════════════════════════════
+       11  DESTINO
+    ════════════════════════════════════════════════ */
+    .destino {
+      padding: 100px 0;
+      background: var(--sand);
+    }
+    .destino-header {
+      margin-bottom: 52px;
+    }
+    .destino-header h2 {
+      font-family: var(--font-display);
+      font-size: clamp(30px, 3.5vw, 50px);
+      font-weight: 300;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+    .destino-header p {
+      font-size: 16px;
+      color: var(--text-muted);
+    }
+    .destino-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .destino-card {
+      border-radius: 8px;
+      overflow: hidden;
+      background: white;
+      box-shadow: 0 2px 14px rgba(0,0,0,0.06);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+    .destino-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 32px rgba(0,0,0,0.12);
+    }
+    .destino-img {
+      height: 172px;
+      transition: transform 0.45s ease;
+    }
+    .destino-card:hover .destino-img { transform: scale(1.07); }
+    .destino-img-wrap { height: 172px; overflow: hidden; }
+    .destino-img-0 {
+      background-image: url('https://images.pexels.com/photos/1001682/pexels-photo-1001682.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop');
+      background-size: cover; background-position: center;
+    }
+    .destino-img-1 {
+      background-image: url('https://images.pexels.com/photos/2082103/pexels-photo-2082103.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop');
+      background-size: cover; background-position: center;
+    }
+    .destino-img-2 {
+      background-image: url('https://images.pexels.com/photos/1705254/pexels-photo-1705254.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop');
+      background-size: cover; background-position: center;
+    }
+    .destino-img-3 {
+      background-image: url('https://images.pexels.com/photos/2422461/pexels-photo-2422461.jpeg?auto=compress&cs=tinysrgb&w=600&h=400&fit=crop');
+      background-size: cover; background-position: center;
+    }
+    .destino-body { padding: 16px 18px 18px; }
+    .destino-distance {
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+    .destino-name { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 4px; }
+    .destino-desc { font-size: 12px; color: var(--text-muted); line-height: 1.55; }
+
+    /* ════════════════════════════════════════════════
+       12  NEWSLETTER
+    ════════════════════════════════════════════════ */
+    .newsletter {
+      padding: 84px 0;
+      background: white;
+      border-top: 1px solid rgba(0,0,0,0.06);
+    }
+    .newsletter-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .newsletter h2 {
+      font-family: var(--font-display);
+      font-size: clamp(28px, 3.5vw, 46px);
+      font-weight: 300;
+      color: var(--navy);
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+    .newsletter-sub {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 32px;
+    }
+    .newsletter-row {
+      display: flex;
+      position: relative;
+    }
+    .newsletter-field {
+      flex: 1;
+      position: relative;
+    }
+    .newsletter-field input {
+      width: 100%;
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--navy);
+      background: var(--sand);
+      border: none;
+      outline: none;
+      padding: 16px 22px;
+      border-radius: 4px 0 0 4px;
+    }
+    .newsletter-field input::placeholder { color: rgba(11,31,53,0.35); }
+    .newsletter-underline {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s ease;
+    }
+    .newsletter-field:focus-within .newsletter-underline { transform: scaleX(1); }
+    .newsletter-btn {
+      font-family: var(--font);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--navy);
+      background: var(--gold);
+      padding: 16px 28px;
+      border-radius: 0 4px 4px 0;
+      white-space: nowrap;
+      letter-spacing: 0.04em;
+      transition: background 0.2s;
+    }
+    .newsletter-btn:hover { background: var(--gold-light); }
+    .newsletter-privacy {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 12px;
+    }
+
+    /* ════════════════════════════════════════════════
+       13  FOOTER
+    ════════════════════════════════════════════════ */
+    .footer {
+      background: var(--navy);
+      padding: 68px 0 0;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr;
+      gap: 52px;
+      padding-bottom: 52px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .footer-logo {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 16px;
+    }
+    .footer-logo img {
+      height: 30px;
+      filter: brightness(0) invert(1);
+    }
+    .footer-logo-name strong {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: white;
+      letter-spacing: 0.02em;
+    }
+    .footer-logo-name span {
+      font-size: 9px;
+      color: rgba(255,255,255,0.3);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+    .footer-brand-copy {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.7;
+      margin-bottom: 22px;
+    }
+    .footer-contact-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.42);
+      margin-bottom: 7px;
+      line-height: 1.5;
+    }
+    .footer-contact-row svg {
+      width: 14px; height: 14px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      opacity: 0.55;
+    }
+    .footer-col-title {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+    .footer-links a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: white; }
+    .footer-bottom {
+      padding: 20px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-copy { font-size: 12px; color: rgba(255,255,255,0.22); }
+    .footer-legal { display: flex; gap: 22px; }
+    .footer-legal a {
+      font-size: 12px;
+      color: rgba(255,255,255,0.22);
+      transition: color 0.2s;
+    }
+    .footer-legal a:hover { color: rgba(255,255,255,0.5); }
+
+    /* ════════════════════════════════════════════════
+       RESPONSIVE  (tablet & mobile essentials)
+    ════════════════════════════════════════════════ */
+    @media (max-width: 1024px) {
+      .amenities-grid { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+      .testimonials-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 860px) {
+      .proof-grid { grid-template-columns: 1fr; }
+      .heritage-grid { grid-template-columns: 1fr; gap: 40px; }
+      .room-accordion { display: none; }
+      .rooms-mobile-cards { display: block; }
+      .amenities-grid { grid-template-columns: repeat(2, 1fr); }
+      .audience-grid { grid-template-columns: 1fr; }
+      .offers-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .destino-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .nav-links { display: none; }
+    }
+  </style>
+  <link rel="stylesheet" href="styles/brand.css">
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════════
+       01  STICKY NAV
+  ════════════════════════════════════════════ -->
+  <nav class="nav" id="mainNav">
+    <div class="container">
+      <div class="nav-inner">
+
+        <a href="/" class="nav-logo">
+          <img src="Logo.png" alt="Hotel Playa Mazatlán">
+          <div class="nav-logo-text">
+            <strong>Hotel Playa Mazatlán</strong>
+            <span>Zona Dorada · Desde 1955</span>
+          </div>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="/habitaciones">Habitaciones</a></li>
+          <li><a href="/restaurantes">Restaurantes</a></li>
+          <li><a href="/amenidades">Amenidades</a></li>
+          <li><a href="/eventos">Eventos</a></li>
+          <li><a href="/ofertas">Ofertas</a></li>
+          <li><a href="/nosotros">Nosotros</a></li>
+        </ul>
+
+        <div class="nav-right">
+          <div class="nav-lang">ES <span>|</span> EN</div>
+          <a href="/reservar" class="btn-gold">Reservar ahora</a>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════════════════
+       02  HERO — 100vh (with title-slider + floating booking card)
+  ════════════════════════════════════════════ -->
+  <section class="hero hero--split">
+    <div class="hero-bg">
+      <video autoplay muted loop playsinline preload="auto">
+        <source src="0420.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="hero-overlay"></div>
+
+    <!-- Rating badge -->
+    <div class="hero-rating">
+      <div class="rating-score">9.2</div>
+      <div class="rating-stars">★★★★★</div>
+      <div class="rating-label">Booking.com</div>
+    </div>
+
+    <div class="container">
+      <div class="hero-content hero-content--band">
+
+        <div class="hero-eyebrow">
+          <span class="eyebrow">El Original · Mazatlán · Desde 1955</span>
+        </div>
+
+        <!-- Rotating testimonial headline (crossfade, 10s, no controls) -->
+        <div class="hero-slider" id="heroSlider" data-interval="10000" aria-live="polite">
+          <figure class="hero-slide is-active">
+            <blockquote class="hero-h1">
+              &ldquo;He viajado por todo el mundo y Hotel Playa fue la mejor experiencia que he tenido — y ni siquiera cerca.&rdquo;
+            </blockquote>
+            <figcaption class="hero-slide-attr">
+              <span class="hsa-who">María González · Ciudad de México</span>
+              <span class="hsa-source"><span class="hsa-stars">★★★★★</span> Google</span>
+            </figcaption>
+          </figure>
+
+          <figure class="hero-slide">
+            <blockquote class="hero-h1">
+              &ldquo;Llevamos doce diciembres volviendo al mismo lugar. Ningún otro hotel nos hace sentir así de en casa.&rdquo;
+            </blockquote>
+            <figcaption class="hero-slide-attr">
+              <span class="hsa-who">Carlos &amp; Sofía Ruiz · Guadalajara</span>
+              <span class="hsa-source"><span class="hsa-stars">★★★★★</span> TripAdvisor</span>
+            </figcaption>
+          </figure>
+
+          <figure class="hero-slide">
+            <blockquote class="hero-h1">
+              &ldquo;La playa privada, los desayunos, las noches en la terraza — todo está cuidado con un detalle que ya casi no existe.&rdquo;
+            </blockquote>
+            <figcaption class="hero-slide-attr">
+              <span class="hsa-who">Ana Martínez · Monterrey</span>
+              <span class="hsa-source"><span class="hsa-stars">★★★★★</span> Booking.com</span>
+            </figcaption>
+          </figure>
+
+          <figure class="hero-slide">
+            <blockquote class="hero-h1">
+              &ldquo;Si tuviera que elegir un solo hotel en México para volver con mi familia, sería éste. Sin pensarlo.&rdquo;
+            </blockquote>
+            <figcaption class="hero-slide-attr">
+              <span class="hsa-who">Luis Herrera · San Diego, CA</span>
+              <span class="hsa-source"><span class="hsa-stars">★★★★★</span> Google</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <p class="hero-sub">
+          El primer hotel frente al mar en la Zona Dorada. <strong>400 habitaciones</strong> totalmente modernizadas sobre <strong>1,200 ft de playa privada</strong>. Recibiendo al mundo desde 1955.
+        </p>
+
+      </div>
+    </div>
+
+    <!-- Booking card — straddles the hero / heritage boundary (50/50 between sections) -->
+    <aside class="hero-booking hero-booking--straddle" data-testid="hero-booking-card">
+      <div class="hero-booking-heading">
+        <span class="eyebrow hero-booking-eyebrow">Mejor precio garantizado</span>
+        <h3 class="hero-booking-title">Verifique disponibilidad</h3>
+      </div>
+      <form class="hero-booking-form" onsubmit="event.preventDefault(); window.location.href='/reservar';">
+        <div class="hb-field">
+          <label>Llegada</label>
+          <input type="text" inputmode="numeric" placeholder="dd / mm / aaaa" data-testid="hb-checkin">
+        </div>
+        <div class="hb-field">
+          <label>Salida</label>
+          <input type="text" inputmode="numeric" placeholder="dd / mm / aaaa" data-testid="hb-checkout">
+        </div>
+        <div class="hb-field">
+          <label>Adultos</label>
+          <select data-testid="hb-adults">
+            <option>1</option>
+            <option selected>2</option>
+            <option>3</option>
+            <option>4</option>
+          </select>
+        </div>
+        <div class="hb-field">
+          <label>Niños</label>
+          <select data-testid="hb-kids">
+            <option selected>0</option>
+            <option>1</option>
+            <option>2</option>
+            <option>3</option>
+          </select>
+        </div>
+        <button type="submit" class="hb-submit" data-testid="hb-submit">
+          <span>Verificar disponibilidad</span>
+        </button>
+      </form>
+    </aside>
+
+    <!-- Scroll caret -->
+    <div class="hero-scroll" id="scrollCaret">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+      </svg>
+    </div>
+  </section>
+
+
+
+  <!-- ════════════════════════════════════════════
+       05  HERITAGE / ORIGIN STORY
+  ════════════════════════════════════════════ -->
+  <section class="heritage">
+    <div class="container">
+      <div class="heritage-grid">
+
+        <div class="reveal">
+          <blockquote class="heritage-quote">
+            "Fuimos los primeros en ver el potencial de Mazatlán. Hoy, 70 años después, seguimos siendo su corazón."
+          </blockquote>
+        </div>
+
+        <div>
+          <span class="eyebrow muted reveal" style="transition-delay:0.1s">Nuestra historia</span>
+          <p class="heritage-body reveal" style="transition-delay:0.2s">
+            Fundado en 1955 por Ulysses Solomon George, Hotel Playa Mazatlán fue el primer hotel en establecerse en lo que hoy es la Zona Dorada. Pioneros del turismo de playa en Mazatlán, hemos recibido a generaciones de familias, parejas y viajeros de todo el mundo.
+          </p>
+          <div class="heritage-stats">
+            <div class="reveal" style="transition-delay:0.3s">
+              <div class="stat-number">
+                <span class="counter" data-target="70">0</span><span class="stat-unit"> años</span>
+              </div>
+              <div class="stat-label">De historia</div>
+            </div>
+            <div class="reveal" style="transition-delay:0.42s">
+              <div class="stat-number">
+                <span class="counter" data-target="400">0</span><span class="stat-unit"> hab.</span>
+              </div>
+              <div class="stat-label">Todas modernas · agua potable de la llave</div>
+            </div>
+            <div class="reveal" style="transition-delay:0.54s">
+              <div class="stat-number">
+                <span class="counter" data-target="1200">0</span><span class="stat-unit"> ft</span>
+              </div>
+              <div class="stat-label">Playa privada</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- ════════════════════════════════════════════
+       04  SOCIAL PROOF STRIP
+  ════════════════════════════════════════════ -->
+  <section class="proof-strip">
+    <div class="container">
+
+      <div class="proof-strip-header reveal">
+        <span class="eyebrow muted-white">Opiniones recientes</span>
+        <h2>Lo que dicen nuestros huéspedes</h2>
+      </div>
+
+      <div class="proof-grid">
+
+        <div class="proof-card reveal-left" style="transition-delay:0s">
+          <span class="proof-open-quote">"</span>
+          <p class="proof-text">Una experiencia incomparable. La playa privada y la calidez del personal hacen de este lugar un destino que uno recuerda por años.</p>
+          <div class="proof-attr">
+            <div class="proof-avatar">M</div>
+            <div>
+              <div class="proof-name">María González</div>
+              <div class="proof-meta">Ciudad de México · Luna de miel · Ago 2024</div>
+            </div>
+            <div class="proof-stars">★★★★★</div>
+          </div>
+        </div>
+
+        <div class="proof-card reveal-left" style="transition-delay:0.12s">
+          <span class="proof-open-quote">"</span>
+          <p class="proof-text">El desayuno buffet es espectacular y la habitación con vista al mar superó todas nuestras expectativas. Volvemos sin duda el próximo año.</p>
+          <div class="proof-attr">
+            <div class="proof-avatar">C</div>
+            <div>
+              <div class="proof-name">Carlos & Sofía Ruiz</div>
+              <div class="proof-meta">Guadalajara · Aniversario · Jul 2024</div>
+            </div>
+            <div class="proof-stars">★★★★★</div>
+          </div>
+        </div>
+
+        <div class="proof-card reveal-left" style="transition-delay:0.24s">
+          <span class="proof-open-quote">"</span>
+          <p class="proof-text">Fuimos con 4 adultos y 3 niños. Las actividades para los niños son increíbles y los adultos disfrutamos la piscina adultos en total paz.</p>
+          <div class="proof-attr">
+            <div class="proof-avatar">A</div>
+            <div>
+              <div class="proof-name">Ana Martínez</div>
+              <div class="proof-meta">Monterrey · Vacaciones familiares · Jun 2024</div>
+            </div>
+            <div class="proof-stars">★★★★★</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- ════════════════════════════════════════════
+       06  ROOMS — IMAGE ACCORDION
+       Same interaction as MazatlanGuideAccordion.tsx:
+       hover column → crossfade background image
+  ════════════════════════════════════════════ -->
+  <section class="rooms-section">
+    <div class="container">
+      <div class="rooms-header">
+        <span class="eyebrow muted">Hospedaje</span>
+        <h2>Habitaciones con vista al Pacífico</h2>
+      </div>
+    </div>
+
+    <!-- ACCORDION (desktop / tablet) -->
+    <div class="room-accordion" id="roomAccordion">
+
+      <!-- Crossfade background panels -->
+      <div class="accordion-bgs">
+        <div class="accordion-bg room-bg-0 active" id="roomBg0"></div>
+        <div class="accordion-bg room-bg-1"        id="roomBg1"></div>
+        <div class="accordion-bg room-bg-2"        id="roomBg2"></div>
+        <div class="accordion-bg room-bg-3"        id="roomBg3"></div>
+      </div>
+
+      <!-- Dark overlay -->
+      <div class="accordion-overlay"></div>
+
+      <!-- 4 columns -->
+      <div class="accordion-cols">
+
+        <!-- Col 1 -->
+        <div class="accordion-col active" data-room="0">
+          <div class="col-line"></div>
+          <div class="col-center">
+            <div class="col-room-name">Suite&#10;Vista al Mar</div>
+            <div class="col-details">
+              <div class="col-price">
+                Desde<strong>$4,800 MXN / noche</strong>
+              </div>
+              <div class="col-btns">
+                <button class="col-btn-primary">Reservar ahora</button>
+                <button class="col-btn-ghost">Ver tipo →</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-line"></div>
+        </div>
+
+        <!-- Col 2 -->
+        <div class="accordion-col" data-room="1">
+          <div class="col-line"></div>
+          <div class="col-center">
+            <div class="col-room-name">Estándar&#10;Parcial Mar</div>
+            <div class="col-details">
+              <div class="col-price">
+                Desde<strong>$2,900 MXN / noche</strong>
+              </div>
+              <div class="col-btns">
+                <button class="col-btn-primary">Reservar ahora</button>
+                <button class="col-btn-ghost">Ver tipo →</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-line"></div>
+        </div>
+
+        <!-- Col 3 -->
+        <div class="accordion-col" data-room="2">
+          <div class="col-line"></div>
+          <div class="col-center">
+            <div class="col-room-name">Superior&#10;Familiar</div>
+            <div class="col-details">
+              <div class="col-price">
+                Desde<strong>$3,600 MXN / noche</strong>
+              </div>
+              <div class="col-btns">
+                <button class="col-btn-primary">Reservar ahora</button>
+                <button class="col-btn-ghost">Ver tipo →</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-line"></div>
+        </div>
+
+        <!-- Col 4 -->
+        <div class="accordion-col" data-room="3">
+          <div class="col-line"></div>
+          <div class="col-center">
+            <div class="col-room-name">Junior&#10;Suite</div>
+            <div class="col-details">
+              <div class="col-price">
+                Desde<strong>$3,200 MXN / noche</strong>
+              </div>
+              <div class="col-btns">
+                <button class="col-btn-primary">Reservar ahora</button>
+                <button class="col-btn-ghost">Ver tipo →</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-line"></div>
+        </div>
+
+      </div><!-- /accordion-cols -->
+    </div><!-- /room-accordion -->
+
+    <!-- MOBILE FALLBACK -->
+    <div class="rooms-mobile-cards container">
+      <!-- mobile cards can be built out if needed -->
+    </div>
+
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       07  AMENITIES
+  ════════════════════════════════════════════ -->
+  <section class="amenities">
+    <div class="container">
+      <div class="amenities-header">
+        <span class="eyebrow muted">Todo incluido en una sola dirección</span>
+        <h2>Todo lo que necesita, aquí mismo</h2>
+      </div>
+
+      <div class="amenities-grid">
+
+        <div class="amenity-card reveal" style="transition-delay:0s">
+          <div class="amenity-icon">
+            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 6c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125"/></svg>
+          </div>
+          <div class="amenity-name">Playa Privada</div>
+          <div class="amenity-desc">1,200 ft en la Zona Dorada, solo para huéspedes</div>
+        </div>
+
+        <div class="amenity-card reveal" style="transition-delay:0.08s">
+          <div class="amenity-icon">
+            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386-1.591 1.591M21 12h-2.25m-.386 6.364-1.591-1.591M12 18.75V21m-4.773-4.227-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0z"/></svg>
+          </div>
+          <div class="amenity-name">4 Albercas</div>
+          <div class="amenity-desc">Adultos, familiar, infantil y con vista al Pacífico</div>
+        </div>
+
+        <div class="amenity-card reveal" style="transition-delay:0.16s">
+          <div class="amenity-icon">
+            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5"/></svg>
+          </div>
+          <div class="amenity-name">Restaurantes & Bar</div>
+          <div class="amenity-desc">Terraza Playa, buffet all-day y bar frente al mar</div>
+        </div>
+
+        <div class="amenity-card reveal" style="transition-delay:0.24s">
+          <div class="amenity-icon">
+            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.813 15.904 9 18.75l-.813-2.846a4.5 4.5 0 0 0-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 0 0 3.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 0 0 3.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 0 0-3.09 3.09z"/></svg>
+          </div>
+          <div class="amenity-name">Shows Nocturnos</div>
+          <div class="amenity-desc">Entretenimiento en vivo todas las noches</div>
+        </div>
+
+        <div class="amenity-card reveal" style="transition-delay:0.32s">
+          <div class="amenity-icon">
+            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.845 8.51 6 9.473 6 10.608v2.513m6-4.87c1.355 0 2.697.055 4.024.165C17.155 8.51 18 9.473 18 10.608v2.513m-3-4.87v-1.5m-6 1.5v-1.5m12 9.75-1.5.75a3.354 3.354 0 0 1-3 0 3.354 3.354 0 0 0-3 0 3.354 3.354 0 0 1-3 0 3.354 3.354 0 0 0-3 0L3 16.5"/></svg>
+          </div>
+          <div class="amenity-name">Todo Incluido</div>
+          <div class="amenity-desc">Paquetes con alimentos, bebidas premium y actividades</div>
+        </div>
+
+        <div class="amenity-card reveal" style="transition-delay:0.40s">
+          <div class="amenity-icon">
+            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 0 1 15 0z"/></svg>
+          </div>
+          <div class="amenity-name">Ubicación Clave</div>
+          <div class="amenity-desc">A pasos del Malecón y el corazón de la Zona Dorada</div>
+        </div>
+
+        <div class="amenity-card reveal" style="transition-delay:0.48s">
+          <div class="amenity-icon">
+            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.182 15.182a4.5 4.5 0 0 1-6.364 0M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0zM9.75 9.75c0 .414-.168.75-.375.75S9 10.164 9 9.75 9.168 9 9.375 9s.375.336.375.75zm-.375 0h.008v.015h-.008V9.75zm5.625 0c0 .414-.168.75-.375.75s-.375-.336-.375-.75.168-.75.375-.75.375.336.375.75zm-.375 0h.008v.015h-.008V9.75z"/></svg>
+          </div>
+          <div class="amenity-name">Actividades</div>
+          <div class="amenity-desc">Deportes acuáticos, gym, yoga y spa</div>
+        </div>
+
+        <div class="amenity-card reveal" style="transition-delay:0.56s">
+          <div class="amenity-icon">
+            <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.375 12.739l-7.693 7.693a4.5 4.5 0 0 1-6.364-6.364l10.94-10.94A3 3 0 1 1 19.5 7.372L8.552 18.32m.009-.01-.01.01m5.699-9.941-7.81 7.81a1.5 1.5 0 0 0 2.112 2.13"/></svg>
+          </div>
+          <div class="amenity-name">Bodas & Eventos</div>
+          <div class="amenity-desc">Salones frente al mar para cualquier celebración</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       08  AUDIENCE SPLIT
+  ════════════════════════════════════════════ -->
+  <section class="audience">
+    <div class="container">
+      <div class="audience-header reveal">
+        <span class="eyebrow muted">Experiencias a la medida</span>
+        <h2>Un resort para cada viajero</h2>
+      </div>
+
+      <div class="audience-grid">
+
+        <div class="audience-card reveal" style="transition-delay:0s">
+          <div class="audience-fill audience-fill-0"></div>
+          <div class="audience-overlay"></div>
+          <div class="audience-content">
+            <div class="audience-label">Para familias</div>
+            <div class="audience-title">Familia<br>feliz</div>
+            <div class="audience-desc">Kids club, alberca infantil, habitaciones familiares y actividades pensadas para que todos descansen de verdad.</div>
+            <a href="/familias" class="audience-link">Explorar paquetes <span class="audience-arrow">→</span></a>
+          </div>
+        </div>
+
+        <div class="audience-card reveal" style="transition-delay:0.14s">
+          <div class="audience-fill audience-fill-1"></div>
+          <div class="audience-overlay"></div>
+          <div class="audience-content">
+            <div class="audience-label">Para parejas</div>
+            <div class="audience-title">Momentos<br>únicos</div>
+            <div class="audience-desc">Luna de miel, aniversario o escapada. Puesta de sol en la terraza frente al Pacífico — un momento que se guarda para siempre.</div>
+            <a href="/parejas" class="audience-link">Explorar paquetes <span class="audience-arrow">→</span></a>
+          </div>
+        </div>
+
+        <div class="audience-card reveal" style="transition-delay:0.28s">
+          <div class="audience-fill audience-fill-2"></div>
+          <div class="audience-overlay"></div>
+          <div class="audience-content">
+            <div class="audience-label">Grupos & Bodas</div>
+            <div class="audience-title">Celebra<br>en grande</div>
+            <div class="audience-desc">Salones frente al mar, paquetes de boda completos y coordinación personalizada para grupos de cualquier tamaño.</div>
+            <a href="/eventos" class="audience-link">Explorar paquetes <span class="audience-arrow">→</span></a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       09  OFFERS STRIP
+  ════════════════════════════════════════════ -->
+  <section class="offers">
+    <div class="container">
+      <div class="offers-header reveal">
+        <span class="eyebrow" style="color:rgba(255,255,255,0.35)">Promociones vigentes</span>
+        <h2>Ofertas exclusivas para reserva directa</h2>
+      </div>
+
+      <div class="offers-grid">
+
+        <div class="offer-card reveal" style="transition-delay:0s">
+          <div class="offer-fill offer-fill-0"></div>
+          <div class="offer-gradient"></div>
+          <div class="offer-content">
+            <div class="offer-badge">Reserva directa</div>
+            <div>
+              <span class="offer-pct counter-pulse" data-pulse>40%</span>
+              <span class="offer-off"> de descuento</span>
+            </div>
+            <div class="offer-title">Paquete Todo Incluido</div>
+            <div class="offer-desc">Habitación, alimentos, bebidas premium y actividades. Válido para estancias de 3+ noches reservadas antes del 30 de junio.</div>
+            <a href="/ofertas/todo-incluido" class="offer-cta">Ver oferta →</a>
+          </div>
+        </div>
+
+        <div class="offer-card reveal" style="transition-delay:0.14s">
+          <div class="offer-fill offer-fill-1"></div>
+          <div class="offer-gradient"></div>
+          <div class="offer-content">
+            <div class="offer-badge">Temporada de verano</div>
+            <div>
+              <span class="offer-pct">25%</span>
+              <span class="offer-off"> de descuento</span>
+            </div>
+            <div class="offer-title">Early Bird Verano</div>
+            <div class="offer-desc">Reserve con anticipación y ahorre. Estancias julio–agosto 2025. Incluye desayuno para dos.</div>
+            <a href="/ofertas/verano" class="offer-cta">Ver oferta →</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ════════════════════════════════════════════
+       10  FULL TESTIMONIALS
+  ════════════════════════════════════════════ -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="testimonials-header reveal">
+        <span class="eyebrow" style="color:rgba(255,255,255,0.3)">Opiniones verificadas</span>
+        <h2>Lo que nos dicen quienes regresan</h2>
+      </div>
+
+      <div class="testimonials-grid">
+
+        <div class="testimonial-card reveal" style="transition-delay:0s">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">Desde la primera vez que vine en los 90s, cada regreso se siente como volver a casa. El personal recuerda sus preferencias. Eso no tiene precio.</p>
+          <div class="testimonial-attr">
+            <div class="testimonial-avatar">R</div>
+            <div>
+              <div class="testimonial-name">Roberto Altamirano</div>
+              <div class="testimonial-meta">CDMX · 12 visitas · TripAdvisor</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal" style="transition-delay:0.16s">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">La terraza frente al mar al atardecer es uno de esos momentos que uno guarda para siempre. Nos casamos aquí y no pudo ser más perfecto.</p>
+          <div class="testimonial-attr">
+            <div class="testimonial-avatar">L</div>
+            <div>
+              <div class="testimonial-name">Lucía & Emilio Vargas</div>
+              <div class="testimonial-meta">Guadalajara · Boda + Luna de miel · Google</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal" style="transition-delay:0.32s">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">Vine a trabajar una semana y terminé prolongando mi estancia tres días más. La habitación con vista al Pacífico y el silencio de las mañanas son adictivos.</p>
+          <div class="testimonial-attr">
+            <div class="testimonial-avatar">P</div>
+            <div>
+              <div class="testimonial-name">Patricia Solís</div>
+              <div class="testimonial-meta">Monterrey · Viaje de trabajo · Booking.com</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- ════════════════════════════════════════════
+       11  DESTINO — LOCATION TEASER
+       (No animation — intentional rest between
+        animated sections per wireframe spec)
+  ════════════════════════════════════════════ -->
+  <section class="destino">
+    <div class="container">
+
+      <div class="destino-header">
+        <span class="eyebrow muted">Su base en la Zona Dorada</span>
+        <h2>Todo Mazatlán, a pasos del hotel</h2>
+        <p>Explore la ciudad sin perder su paraíso de playa</p>
+      </div>
+
+      <div class="destino-grid">
+
+        <div class="destino-card">
+          <div class="destino-img-wrap">
+            <div class="destino-img destino-img-0"></div>
+          </div>
+          <div class="destino-body">
+            <div class="destino-distance">A 5 min caminando</div>
+            <div class="destino-name">Malecón de Mazatlán</div>
+            <div class="destino-desc">El paseo marítimo más largo de México. Ideal para correr, caminar y ver el atardecer.</div>
+          </div>
+        </div>
+
+        <div class="destino-card">
+          <div class="destino-img-wrap">
+            <div class="destino-img destino-img-1"></div>
+          </div>
+          <div class="destino-body">
+            <div class="destino-distance">A 15 min en taxi</div>
+            <div class="destino-name">Centro Histórico</div>
+            <div class="destino-desc">Arquitectura colonial, mercados locales y la mejor gastronomía sinaloense.</div>
+          </div>
+        </div>
+
+        <div class="destino-card">
+          <div class="destino-img-wrap">
+            <div class="destino-img destino-img-2"></div>
+          </div>
+          <div class="destino-body">
+            <div class="destino-distance">A 20 min en lancha</div>
+            <div class="destino-name">Isla de la Piedra</div>
+            <div class="destino-desc">Playa virgen, cocoteros y la tranquilidad que contrasta con la ciudad.</div>
+          </div>
+        </div>
+
+        <div class="destino-card">
+          <div class="destino-img-wrap">
+            <div class="destino-img destino-img-3"></div>
+          </div>
+          <div class="destino-body">
+            <div class="destino-distance">A 30 min en auto</div>
+            <div class="destino-name">Mazatlán Acuario</div>
+            <div class="destino-desc">Uno de los acuarios más grandes de América Latina. Perfecto para familias.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       12  NEWSLETTER CAPTURE
+  ════════════════════════════════════════════ -->
+  <section class="newsletter">
+    <div class="container">
+      <div class="newsletter-inner reveal">
+        <span class="eyebrow muted" style="text-align:center">Ofertas exclusivas</span>
+        <h2>Ofertas antes que nadie</h2>
+        <p class="newsletter-sub">Reciba promociones exclusivas, paquetes de temporada y descuentos solo para suscriptores. Sin spam — solo valor real.</p>
+        <div class="newsletter-row">
+          <div class="newsletter-field">
+            <input type="email" placeholder="Su correo electrónico">
+            <div class="newsletter-underline"></div>
+          </div>
+          <button class="newsletter-btn">Suscribirme</button>
+        </div>
+        <p class="newsletter-privacy">Sin spam. Solo ofertas reales. Se puede dar de baja cuando quiera.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════
+       13  FAT FOOTER
+  ════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+
+        <!-- Brand + contact -->
+        <div>
+          <div class="footer-logo">
+            <img src="Logo.png" alt="Hotel Playa Mazatlán">
+            <div class="footer-logo-name">
+              <strong>Hotel Playa Mazatlán</strong>
+              <span>Zona Dorada · Desde 1955</span>
+            </div>
+          </div>
+          <p class="footer-brand-copy">El primer resort frente al mar en la Zona Dorada de Mazatlán. 70 años recibiendo al mundo con calidez sinaloense.</p>
+          <div class="footer-contact-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 0 1 15 0z"/></svg>
+            Av. Camarón Sábalo 2526, Zona Dorada, Mazatlán, Sinaloa
+          </div>
+          <div class="footer-contact-row">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 0 0 2.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 0 1-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 0 0-1.091-.852H4.5A2.25 2.25 0 0 0 2.25 6.75z"/></svg>
+            +52 (669) 989-0555
+          </div>
+        </div>
+
+        <!-- El Hotel -->
+        <div>
+          <div class="footer-col-title">El Hotel</div>
+          <ul class="footer-links">
+            <li><a href="/habitaciones">Habitaciones</a></li>
+            <li><a href="/restaurantes">Restaurantes & Bar</a></li>
+            <li><a href="/amenidades">Amenidades</a></li>
+            <li><a href="/spa">Spa & Bienestar</a></li>
+            <li><a href="/nosotros">Nuestra historia</a></li>
+          </ul>
+        </div>
+
+        <!-- Eventos -->
+        <div>
+          <div class="footer-col-title">Eventos</div>
+          <ul class="footer-links">
+            <li><a href="/bodas">Bodas</a></li>
+            <li><a href="/grupos">Grupos & Congresos</a></li>
+            <li><a href="/celebraciones">Celebraciones</a></li>
+            <li><a href="/salones">Salones & Espacios</a></li>
+          </ul>
+        </div>
+
+        <!-- Ayuda -->
+        <div>
+          <div class="footer-col-title">Ayuda</div>
+          <ul class="footer-links">
+            <li><a href="/faq">Preguntas frecuentes</a></li>
+            <li><a href="/politicas">Políticas del hotel</a></li>
+            <li><a href="/contacto">Contacto directo</a></li>
+            <li><a href="/ofertas">Ofertas vigentes</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2025 Hotel Playa Mazatlán. Todos los derechos reservados.</div>
+        <div class="footer-legal">
+          <a href="/privacidad">Privacidad</a>
+          <a href="/terminos">Términos</a>
+          <a href="/cookies">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════════════════════════
+       JAVASCRIPT
+  ════════════════════════════════════════════ -->
+  <script>
+    'use strict';
+
+    /* ── Nav: transparent → solid on scroll ── */
+    const nav = document.getElementById('mainNav');
+    const scrollCaret = document.getElementById('scrollCaret');
+
+    window.addEventListener('scroll', () => {
+      const y = window.scrollY;
+      nav.classList.toggle('scrolled', y > 50);
+      if (scrollCaret) scrollCaret.style.opacity = y > 80 ? '0' : '1';
+    }, { passive: true });
+
+    /* ── Scroll reveal (IntersectionObserver) ── */
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .testimonial-card');
+    const revealObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => revealObs.observe(el));
+
+    /* ── Counter animation (runs once on viewport entry) ── */
+    const counters = document.querySelectorAll('.counter');
+    const counterObs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !entry.target.dataset.done) {
+          entry.target.dataset.done = '1';
+          const target = +entry.target.dataset.target;
+          const duration = 1250;
+          const start = performance.now();
+          const easeOut = t => 1 - Math.pow(1 - t, 3);
+          const tick = now => {
+            const p = Math.min((now - start) / duration, 1);
+            entry.target.textContent = Math.floor(easeOut(p) * target).toLocaleString('es-MX');
+            if (p < 1) requestAnimationFrame(tick);
+            else entry.target.textContent = target.toLocaleString('es-MX');
+          };
+          requestAnimationFrame(tick);
+          counterObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(el => counterObs.observe(el));
+
+    /* ── Offer discount single pulse on entry ── */
+    const pulseTrigger = document.querySelector('[data-pulse]');
+    if (pulseTrigger) {
+      const pulseObs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.style.animation = 'pulsePop 0.65s ease-out';
+            pulseObs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.6 });
+      pulseObs.observe(pulseTrigger);
+    }
+
+    /* ── Room accordion (exact same interaction as MazatlanGuideAccordion.tsx) ── */
+    const accordionCols = document.querySelectorAll('.accordion-col');
+    const accordionBgs  = document.querySelectorAll('.accordion-bg');
+
+    function setActiveRoom(idx) {
+      accordionCols.forEach((col, i) => col.classList.toggle('active', i === idx));
+      accordionBgs.forEach((bg,  i) => bg.classList.toggle('active',  i === idx));
+    }
+
+    accordionCols.forEach((col, idx) => {
+      col.addEventListener('mouseenter', () => setActiveRoom(idx));
+    });
+
+    /* ── Hero testimonial slider — crossfade, 10s interval, no controls ── */
+    const heroSlider = document.getElementById('heroSlider');
+    if (heroSlider) {
+      const slides = heroSlider.querySelectorAll('.hero-slide');
+      const interval = parseInt(heroSlider.dataset.interval, 10) || 10000;
+      let idx = 0;
+      if (slides.length > 1) {
+        setInterval(() => {
+          slides[idx].classList.remove('is-active');
+          idx = (idx + 1) % slides.length;
+          slides[idx].classList.add('is-active');
+        }, interval);
+      }
+    }
+  </script>
+
+  <elevenlabs-convai agent-id="agent_3201kppw1hrqev0s4zxedyjrmhph"></elevenlabs-convai>
+  <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
+
+</body>
+</html>

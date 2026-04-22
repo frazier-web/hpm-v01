@@ -1,0 +1,10 @@
+{
+  "name": "hotel-playa-mazatlan",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npx serve . --listen 3000",
+    "build": "echo 'Static site — no build step required'",
+    "start": "npx serve . --listen 3000"
+  }
+}

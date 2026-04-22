@@ -1,0 +1,335 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+.wf{padding:1rem 0 2rem;max-width:660px;font-family:var(--font-sans)}
+
+.page-label{font-size:10px;font-weight:500;letter-spacing:0.14em;color:var(--color-text-secondary);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.page-label::before{content:'';display:block;width:20px;height:1.5px;background:var(--color-text-secondary)}
+
+.block{border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);margin-bottom:8px;overflow:hidden}
+.block-header{padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bh-navy{background:#0B1F35}
+.bh-white{background:var(--color-background-primary)}
+.bh-sand{background:var(--color-background-secondary)}
+.bh-dark{background:#142840}
+.bh-accent{background:#1A3A5C}
+.bh-new{background:#083020}
+
+.block-name{font-size:12px;font-weight:500}
+.block-name.light{color:#fff}
+.block-name.dark{color:var(--color-text-primary)}
+
+.tags{display:flex;gap:5px;flex-wrap:wrap}
+.block-tag{font-size:9px;font-weight:500;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.tag-new{background:#EAF3DE;color:#3B6D11}
+.tag-fix{background:#FAEEDA;color:#854F0B}
+.tag-keep{background:#E6F1FB;color:#185FA5}
+.tag-brand{background:#EEEDFE;color:#3C3489}
+.tag-anim{background:#1D9E75;color:#fff}
+.tag-accord{background:#BA7517;color:#fff}
+
+.block-body{padding:9px 14px;background:var(--color-background-primary);border-top:0.5px solid var(--color-border-tertiary)}
+.block-body.alt{background:var(--color-background-secondary)}
+
+.elements{display:flex;flex-direction:column;gap:5px;margin-bottom:8px}
+.el{display:flex;align-items:flex-start;gap:7px;font-size:11px;color:var(--color-text-primary);line-height:1.5}
+.el-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.dot-blue{background:#185FA5}
+.dot-green{background:#1D9E75}
+.dot-amber{background:#BA7517}
+.dot-purple{background:#534AB7}
+.dot-anim{background:#1D9E75}
+.dot-accord{background:#BA7517}
+
+.note-box{background:var(--color-background-secondary);border-left:2px solid var(--color-border-info);padding:6px 10px;font-size:10px;color:var(--color-text-secondary);line-height:1.5;margin-top:4px}
+.note-label{font-size:9px;font-weight:500;color:var(--color-text-info);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:2px}
+
+.anim-box{background:#E1F5EE;border-left:2px solid #1D9E75;padding:6px 10px;font-size:10px;color:#085041;line-height:1.5;margin-top:4px}
+.anim-label{font-size:9px;font-weight:500;color:#0F6E56;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:2px}
+
+.accord-box{background:#FAEEDA;border-left:2px solid #BA7517;padding:6px 10px;font-size:10px;color:#633806;line-height:1.5;margin-top:4px}
+.accord-label{font-size:9px;font-weight:500;color:#854F0B;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:2px}
+
+.sub-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:7px}
+.sub-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:7px}
+.sub-block{border:0.5px dashed var(--color-border-secondary);border-radius:var(--border-radius-md);padding:7px 9px;font-size:10px;color:var(--color-text-secondary);line-height:1.4}
+.sub-block strong{display:block;font-size:11px;color:var(--color-text-primary);margin-bottom:2px}
+
+.section-divider{display:flex;align-items:center;gap:10px;margin:14px 0 10px;font-size:10px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-text-secondary)}
+.section-divider::before,.section-divider::after{content:'';flex:1;height:0.5px;background:var(--color-border-secondary)}
+
+.why-box{border-top:2px solid #0B1F35;background:var(--color-background-primary);padding:12px;margin-top:10px;border-radius:var(--border-radius-lg)}
+.why-title{font-size:10px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:7px}
+.why-row{display:flex;align-items:flex-start;gap:7px;font-size:11px;color:var(--color-text-primary);line-height:1.5;margin-bottom:4px}
+.why-dot{width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:500;flex-shrink:0;margin-top:2px}
+.wd-new{background:#EAF3DE;color:#3B6D11}
+.wd-fix{background:#FAEEDA;color:#854F0B}
+.wd-brand{background:#EEEDFE;color:#3C3489}
+.wd-anim{background:#1D9E75;color:#fff}
+.wd-accord{background:#BA7517;color:#fff}
+
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.2rem;padding:9px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--color-text-secondary)}
+
+.new-badge{display:inline-flex;align-items:center;gap:4px;background:#EAF3DE;color:#3B6D11;font-size:9px;font-weight:600;padding:2px 7px;border-radius:10px;margin-left:6px;vertical-align:middle}
+</style>
+  <link rel="stylesheet" href="styles/brand.css">
+
+<div class="wf">
+<h2 class="sr-only">Hotel Playa Mazatlan homepage wireframe v2 with accordion and animations</h2>
+
+<div class="page-label">Homepage wireframe v2 — with accordion + animations</div>
+
+<div class="legend">
+  <div class="legend-item"><span class="block-tag tag-new">new</span>New section</div>
+  <div class="legend-item"><span class="block-tag tag-fix">fix</span>Replaces weak element</div>
+  <div class="legend-item"><span class="block-tag tag-brand">brand</span>Brand anchor</div>
+  <div class="legend-item"><span class="block-tag tag-keep">keep</span>Retain + refine</div>
+  <div class="legend-item"><span class="block-tag tag-anim">anim</span>Animation moment</div>
+  <div class="legend-item"><span class="block-tag tag-accord">accordion</span>Image accordion</div>
+</div>
+
+<!-- 01 NAV -->
+<div class="block">
+  <div class="block-header bh-navy">
+    <span class="block-name light">01 — Sticky nav</span>
+    <div class="tags"><span class="block-tag tag-keep">keep + refine</span><span class="block-tag tag-anim">anim</span></div>
+  </div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>Logo left · Nav items (max 6) · ES|EN · "Reservar ahora" CTA right</span></div>
+      <div class="el"><span class="el-dot dot-anim"></span><span>Transparent on load → solid navy on scroll (crossfade, not a jump). Logo fades in 0.3s on page load with a subtle upward drift.</span></div>
+    </div>
+    <div class="anim-box"><div class="anim-label">Animation</div>Nav crossfade on scroll threshold. Entry: logo + links stagger-fade in on load (50ms delay between each item). CSS transition only — no JS library needed.</div>
+  </div>
+</div>
+
+<!-- 02 HERO -->
+<div class="block">
+  <div class="block-header bh-navy">
+    <span class="block-name light">02 — Hero (100vh video)</span>
+    <div class="tags"><span class="block-tag tag-fix">fix</span><span class="block-tag tag-anim">anim</span></div>
+  </div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-purple"></span><span>Eyebrow · H1 "El primer resort frente al mar en la Zona Dorada de Mazatlán" · Sub · Social proof micro-row · Rating badge top-right</span></div>
+      <div class="el"><span class="el-dot dot-anim"></span><span>Text entry sequence: eyebrow fades first (0s) → H1 slides up from 20px below (0.3s delay) → sub fades in (0.6s) → proof row (0.9s). One orchestrated reveal, not scattered.</span></div>
+      <div class="el"><span class="el-dot dot-anim"></span><span>Video: subtle slow zoom-out (Ken Burns, 12s loop). Creates life without distraction.</span></div>
+      <div class="el"><span class="el-dot dot-blue"></span><span>Scroll indicator: animated chevron bounce at bottom of hero — fades out after first scroll</span></div>
+    </div>
+    <div class="anim-box"><div class="anim-label">Animation</div>Staggered text reveal on load. Ken Burns on video (CSS transform scale 1.05 → 1.0 over 12s). Bouncing scroll chevron (CSS keyframe). All CSS-only, no layout shift.</div>
+  </div>
+</div>
+
+<!-- 03 BOOKING BAR -->
+<div class="block">
+  <div class="block-header bh-white">
+    <span class="block-name dark">03 — Booking bar</span>
+    <div class="tags"><span class="block-tag tag-fix">fix</span><span class="block-tag tag-anim">anim</span></div>
+  </div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>Date fields · Guests stepper · Promo code · Trust micro-copy · "Verificar disponibilidad" CTA</span></div>
+      <div class="el"><span class="el-dot dot-anim"></span><span>On field focus: gold bottom-border underline animates in left-to-right (0.2s). Active field label scales up slightly. Subtle, purposeful.</span></div>
+    </div>
+    <div class="anim-box"><div class="anim-label">Animation</div>Field focus state: animated underline via CSS clip-path or scaleX transform. Not a glow or shadow — clean and on-brand.</div>
+  </div>
+</div>
+
+<!-- 04 SOCIAL PROOF STRIP -->
+<div class="block">
+  <div class="block-header bh-dark">
+    <span class="block-name light">04 — Social proof strip</span>
+    <div class="tags"><span class="block-tag tag-new">new</span><span class="block-tag tag-anim">anim</span></div>
+  </div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-green"></span><span>3 attributed reviews horizontal — Name · City · Occasion · Platform · Month/Year</span></div>
+      <div class="el"><span class="el-dot dot-anim"></span><span>On scroll-into-view: review cards slide in from left with 100ms stagger between each. One pass — doesn't repeat.</span></div>
+    </div>
+    <div class="anim-box"><div class="anim-label">Animation</div>Intersection Observer triggers translateX(-20px) → 0 + opacity 0 → 1 per card. Staggered. CSS only after the class is toggled by a tiny IntersectionObserver snippet.</div>
+  </div>
+</div>
+
+<!-- 05 HERITAGE -->
+<div class="block">
+  <div class="block-header bh-white">
+    <span class="block-name dark">05 — Heritage / origin story</span>
+    <div class="tags"><span class="block-tag tag-brand">brand</span><span class="block-tag tag-anim">anim</span></div>
+  </div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-purple"></span><span>2-col: pull-quote left · origin copy + milestone stats right · historic photo</span></div>
+      <div class="el"><span class="el-dot dot-anim"></span><span>Stat counters: "70 años" · "400 habitaciones" · "1,200 ft de playa" — numbers count up from 0 when section enters viewport. Stops once reached. Does not loop.</span></div>
+    </div>
+    <div class="anim-box"><div class="anim-label">Animation</div>Counter animation via requestAnimationFrame — runs once on first IntersectionObserver trigger. Duration ~1.2s with ease-out. Uncommon enough to feel deliberate, not gimmicky.</div>
+  </div>
+</div>
+
+<!-- 06 ROOMS — IMAGE ACCORDION -->
+<div class="block">
+  <div class="block-header bh-accent">
+    <span class="block-name light">06 — Rooms: Image Accordion <span class="new-badge">replaces grid</span></span>
+    <div class="tags"><span class="block-tag tag-accord">accordion</span><span class="block-tag tag-anim">anim</span></div>
+  </div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-accord"></span><span>Section label + H2: "Habitaciones con vista al Pacífico"</span></div>
+      <div class="el"><span class="el-dot dot-accord"></span><span>Horizontal image accordion — 4 panels side by side, each collapsed to ~120px wide. On hover/click: active panel expands to ~60% of total width, others compress. Dark overlay lifts on active panel.</span></div>
+      <div class="el"><span class="el-dot dot-accord"></span><span>Panels: Suite Vista al Mar · Estándar Parcial Mar · Superior Familiar · Junior Suite</span></div>
+      <div class="el"><span class="el-dot dot-blue"></span><span>Active panel reveals: room name (large serif) · "Desde $X MXN / noche" · "Reservar ahora" CTA · "Ver tipo" ghost link</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>Default state: all panels show room name vertically oriented (rotated 90°) in collapsed view — always legible, always inviting interaction</span></div>
+      <div class="el"><span class="el-dot dot-amber"></span><span>Mobile fallback: accordion becomes a vertical scroll stack (standard cards) — accordion is desktop/tablet only</span></div>
+    </div>
+    <div class="accord-box"><div class="accord-label">Image accordion — reference your screenshots</div>Exact same interaction pattern as the real estate site screenshots. Works perfectly here because rooms are visual decisions — users want to see the space, not read a description first. The accordion invites exploration naturally. Panel transition: CSS flex + width transition, 0.4s ease-in-out.</div>
+    <div class="anim-box"><div class="anim-label">Animation</div>Width transition on flex panels (CSS only). Active panel: overlay opacity 0.7 → 0.3 (content becomes readable). Room name rotates from vertical to horizontal as panel expands. Smooth, satisfying, matches the luxury real estate aesthetic perfectly.</div>
+    <div class="note-box"><div class="note-label">Why it fits here</div>A flat grid of 4 room cards at equal size gives every option the same weight — no hierarchy. The accordion naturally draws the eye to one room at a time, making each feel premium. It also works as a subtle CTA — users have to engage to see prices, which increases dwell time.</div>
+  </div>
+</div>
+
+<!-- 07 AMENITIES -->
+<div class="block">
+  <div class="block-header bh-white">
+    <span class="block-name dark">07 — Amenities block</span>
+    <div class="tags"><span class="block-tag tag-fix">fix</span><span class="block-tag tag-anim">anim</span></div>
+  </div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>4-col card grid — all icons linked. Guest-language copy. Hover: card flips to navy.</span></div>
+      <div class="el"><span class="el-dot dot-anim"></span><span>On scroll-in: cards appear with a very slight upward drift + fade, 80ms stagger per card. Subtle — not a bounce, not a spin. Just a gentle materialize.</span></div>
+    </div>
+    <div class="anim-box"><div class="anim-label">Animation</div>translateY(12px) → 0 + opacity 0 → 1, staggered 80ms per card. CSS classes toggled by IntersectionObserver. Hover: background-color transition 0.2s (no 3D flip — that's overused).</div>
+  </div>
+</div>
+
+<!-- 08 AUDIENCE SPLIT -->
+<div class="block">
+  <div class="block-header bh-sand">
+    <span class="block-name dark">08 — Audience split (3 panels)</span>
+    <div class="tags"><span class="block-tag tag-new">new</span><span class="block-tag tag-accord">accordion — optional</span></div>
+  </div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>Familias · Parejas · Grupos & Bodas — 3-panel routing block</span></div>
+      <div class="el"><span class="el-dot dot-accord"></span><span>Secondary accordion opportunity: these 3 panels could also use a vertical image accordion (portrait orientation, expands downward on click) — revealing a short description + CTA per audience. Less committal than the rooms accordion since the content is lighter.</span></div>
+      <div class="el"><span class="el-dot dot-amber"></span><span>Alternative: simple 3-col cards with full-bleed lifestyle photos and overlaid text — simpler and still effective if accordion feels like too much on one page.</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">Accordion fit assessment</div>Two accordions on one page works if they serve different purposes — rooms (horizontal, wide) vs. audience (vertical, compact). Keep them visually distinct so they don't read as the same component repeated.</div>
+  </div>
+</div>
+
+<!-- 09 OFFERS -->
+<div class="block">
+  <div class="block-header bh-dark">
+    <span class="block-name light">09 — Current offers strip</span>
+    <div class="tags"><span class="block-tag tag-fix">fix</span><span class="block-tag tag-anim">anim</span></div>
+  </div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>2-card layout: featured offer full-width left · secondary offer right</span></div>
+      <div class="el"><span class="el-dot dot-anim"></span><span>Featured offer: discount percentage ("40%") fades in with a very slight scale-up (1.0 → 1.05 → 1.0, single pulse) when it enters viewport. Draws the eye to the headline number without being distracting.</span></div>
+    </div>
+    <div class="anim-box"><div class="anim-label">Animation</div>Single pulse on the percentage number: scale keyframe, 0.6s, ease-out. Fires once on IntersectionObserver. Not a loop — looping price animations feel desperate, not premium.</div>
+  </div>
+</div>
+
+<!-- 10 TESTIMONIALS -->
+<div class="block">
+  <div class="block-header bh-navy">
+    <span class="block-name light">10 — Full testimonials section</span>
+    <div class="tags"><span class="block-tag tag-new">new</span><span class="block-tag tag-anim">anim</span></div>
+  </div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-green"></span><span>3-col attributed review cards on navy bg</span></div>
+      <div class="el"><span class="el-dot dot-anim"></span><span>Quote mark typography: large decorative " character behind each card fades in slightly after the card — creates depth without a shadow.</span></div>
+    </div>
+    <div class="anim-box"><div class="anim-label">Animation</div>Decorative quote mark: opacity 0 → 0.06, delayed 0.2s after card entry. Barely visible — texture, not decoration. Cards themselves: same stagger-fade as review strip.</div>
+  </div>
+</div>
+
+<!-- 11 DESTINO -->
+<div class="block">
+  <div class="block-header bh-sand">
+    <span class="block-name dark">11 — Destino / location teaser</span>
+    <div class="tags"><span class="block-tag tag-brand">brand</span></div>
+  </div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-purple"></span><span>"Su base en la Zona Dorada" — attraction thumbnail cards with distance labels</span></div>
+      <div class="el"><span class="el-dot dot-blue"></span><span>No additional animation here — this section sits between two animated sections (testimonials above, newsletter below). Letting it breathe is intentional.</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">Animation discipline</div>Not every section needs motion. Overusing scroll animations makes them meaningless. Destino is a content-led section — the photography carries it. Rest is part of the rhythm.</div>
+  </div>
+</div>
+
+<!-- 12 NEWSLETTER -->
+<div class="block">
+  <div class="block-header bh-white">
+    <span class="block-name dark">12 — Newsletter capture</span>
+    <div class="tags"><span class="block-tag tag-keep">keep + improve</span></div>
+  </div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>"Ofertas antes que nadie" · email input · benefit sub-line · privacy microcopy</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>Input focus: same gold underline animation as booking bar fields. Consistent micro-interaction language across the page.</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- 13 FOOTER -->
+<div class="block">
+  <div class="block-header bh-navy">
+    <span class="block-name light">13 — Footer (fat footer)</span>
+    <div class="tags"><span class="block-tag tag-fix">fix</span></div>
+  </div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>4-col: Brand + contact · El Hotel · Eventos · Ayuda · Legal bar</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="section-divider">About page note</div>
+
+<!-- ABOUT HERO NOTE -->
+<div class="block">
+  <div class="block-header bh-new">
+    <span class="block-name light">About page — scroll time lapse hero</span>
+    <div class="tags"><span class="block-tag tag-new">new page</span><span class="block-tag tag-anim">anim</span></div>
+  </div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-anim"></span><span>Hero is pinned (position: sticky) while the user scrolls through a sequence of time-stamped images: 1955 (founding) → 1960s (early guests) → 1970s (Golden Zone growth) → 1990s (expansion) → 2000s (renovation) → Today</span></div>
+      <div class="el"><span class="el-dot dot-anim"></span><span>Scroll progress drives image crossfade — each 16vh of scroll advances one era. Year label animates in from bottom as image transitions. Text overlay updates per era with a 1-line milestone.</span></div>
+      <div class="el"><span class="el-dot dot-purple"></span><span>After the timeline completes, the hero unpins and the page scrolls normally into the brand story content below</span></div>
+      <div class="el"><span class="el-dot dot-blue"></span><span>Copy per era: "1955 — El primer hotel en la Zona Dorada" · "1960s — Mazatlán descubre el turismo de playa" · "Hoy — 70 años recibiendo al mundo"</span></div>
+    </div>
+    <div class="anim-box"><div class="anim-label">Technical approach</div>Scroll-driven animation via CSS scroll-timeline (native, no library) or a lightweight IntersectionObserver approach if browser support needed. Images preloaded. Pinned section uses position:sticky on a tall scroll container. Era year uses clip-path wipe to reveal. This is where the "animated websites skill" applies directly.</div>
+    <div class="note-box"><div class="note-label">Why it works here specifically</div>The brand doc gives us a real timeline with real milestones — Ulysses Solomon George, 1955 founding, pioneer of Mazatlán tourism. Most hotels have a generic "About" page. A scroll-driven visual history makes their 70-year story feel earned, not just claimed.</div>
+  </div>
+</div>
+
+<div class="section-divider">Accordion placement map — full site</div>
+
+<div style="background:var(--color-background-secondary);border-radius:var(--border-radius-lg);padding:12px;font-size:11px;color:var(--color-text-primary);line-height:1.7">
+  <div style="font-size:10px;font-weight:500;letter-spacing:0.1em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:8px">Where the image accordion fits naturally across the site</div>
+  <div style="display:flex;flex-direction:column;gap:6px">
+    <div style="display:flex;gap:8px;align-items:flex-start"><span class="block-tag tag-accord" style="flex-shrink:0;margin-top:2px">primary</span><span>Homepage — Rooms section (06 above). Horizontal accordion, 4 room types. Best use: visual decision-making for a product people choose emotionally.</span></div>
+    <div style="display:flex;gap:8px;align-items:flex-start"><span class="block-tag tag-accord" style="flex-shrink:0;margin-top:2px">strong fit</span><span>Bodas — Venue selection (El Dorado · Gaviotas · La Veranda). 3-panel horizontal accordion instead of the current carousel. Same interaction, but venue selection is exactly the kind of side-by-side visual comparison the accordion was built for.</span></div>
+    <div style="display:flex;gap:8px;align-items:flex-start"><span class="block-tag tag-accord" style="flex-shrink:0;margin-top:2px">good fit</span><span>Restaurantes — Featured restaurant section. 3–4 panel accordion (Terraza Playa · Buffet · Show Nocturno · Bar). Lets guests browse dining options the same way they'd browse a menu — one at a time, visually led.</span></div>
+    <div style="display:flex;gap:8px;align-items:flex-start"><span class="block-tag tag-accord" style="flex-shrink:0;margin-top:2px">optional</span><span>Destino — Attraction cards. Could work as a vertical accordion (portrait panels, each attraction expands to show distance + description). Lighter use — the content is thinner so it doesn't need to be the full visual treatment.</span></div>
+    <div style="display:flex;gap:8px;align-items:flex-start"><span class="block-tag tag-keep" style="flex-shrink:0;margin-top:2px">skip</span><span>Habitaciones page, Ofertas page, Negocios page — these already have their own strong layout logic (filter + grid, featured card, form). Adding accordion would compete with existing hierarchy.</span></div>
+  </div>
+</div>
+
+<div class="why-box">
+  <div class="why-title">What's new in v2 vs v1 homepage wireframe</div>
+  <div class="why-row"><div class="why-dot wd-accord">A</div><span>Rooms section (06) now uses the horizontal image accordion from your real estate reference — replaces the flat 3-card grid. More premium, more interactive, better suited to a visual product like hotel rooms.</span></div>
+  <div class="why-row"><div class="why-dot wd-anim">~</div><span>8 specific animation moments mapped — all subtle, all purposeful, none forced. Stagger-fade on entry, counter animation on heritage stats, Ken Burns on video, field focus underline, single pulse on offer percentage.</span></div>
+  <div class="why-row"><div class="why-dot wd-new">N</div><span>About page scroll time lapse documented as a separate component — scroll-driven image crossfade with era labels, built for the real HPM founding timeline from the brand docs.</span></div>
+  <div class="why-row"><div class="why-dot wd-anim">~</div><span>Animation discipline noted: Destino section intentionally has no animation — rest between motion moments is part of the rhythm, not an oversight.</span></div>
+  <div class="why-row"><div class="why-dot wd-accord">A</div><span>Accordion placement map added — primary (homepage rooms), strong fit (Bodas venues), good fit (Restaurantes), optional (Destino), skip (Habitaciones/Ofertas/Negocios).</span></div>
+</div>
+
+</div>

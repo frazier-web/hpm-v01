@@ -1,0 +1,1174 @@
+/* ═══════════════════════════════════════════════════════════════
+   HOTEL PLAYA MAZATLÁN — v0 RESTYLE
+   Override stylesheet. Loaded AFTER each page's inline <style>.
+   Changes: palette (stone + charcoal + subtle sea),
+            typography (hero keeps Playfair, body = Manrope,
+            section heads & accents = Bricolage Grotesque),
+            whitespace, glassmorphic cards, modern buttons.
+   Preserves: hero sections, rooms image accordion, galleries.
+═══════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&display=swap');
+
+/* ── GRIFT (local) — the client-preferred geometric display face ── */
+@font-face {
+  font-family: 'Grift';
+  src: url('../grift-geometric-typeface/grift-thin.otf') format('opentype');
+  font-weight: 100; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Grift';
+  src: url('../grift-geometric-typeface/grift-extralight.otf') format('opentype');
+  font-weight: 200; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Grift';
+  src: url('../grift-geometric-typeface/grift-light.otf') format('opentype');
+  font-weight: 300; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Grift';
+  src: url('../grift-geometric-typeface/grift-regular.otf') format('opentype');
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Grift';
+  src: url('../grift-geometric-typeface/grift-medium.otf') format('opentype');
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Grift';
+  src: url('../grift-geometric-typeface/grift-semibold.otf') format('opentype');
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Grift';
+  src: url('../grift-geometric-typeface/grift-bold.otf') format('opentype');
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: 'Grift';
+  src: url('../grift-geometric-typeface/grift-lightitalic.otf') format('opentype');
+  font-weight: 300; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: 'Grift';
+  src: url('../grift-geometric-typeface/grift-italic.otf') format('opentype');
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+
+/* ── TOKENS: STONE · CHARCOAL · SUBTLE SEA ─────────────────────── */
+:root {
+  /* Darks (hero/overlays stay navy token, but we gently cool it) */
+  --navy:       #0F1821;
+  --navy-dark:  #0B1015;
+  --navy-mid:   #253038;
+
+  /* Accent — replaces the 2000s gold with a muted sea tint */
+  --gold:        #7A9AA6;
+  --gold-light:  #A7BEC7;
+
+  /* Neutrals — replaces the cream/sand with cool alabaster */
+  --sand:        #F2EFE9;
+  --sand-dark:   #E6E2D9;
+  --white:       #FBFAF7;
+  --white-pure:  #FFFFFF;
+
+  /* Text */
+  --text:        #141719;
+  --text-muted:  #6C6E71;
+
+  /* New roles */
+  --ink:         #121518;
+  --ink-soft:    #1D2328;
+  --stone-50:    #F6F4EE;
+  --stone-100:   #EFECE4;
+  --stone-200:   #E3DED3;
+  --stone-400:   #BBB6AB;
+  --sea:         #7A9AA6;
+  --sea-deep:    #4E6E7B;
+
+  /* Typography */
+  --font-body:    'Manrope', ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-head:    'Grift', 'Manrope', ui-sans-serif, system-ui, sans-serif;
+  /* Hero keeps the existing --font-display (Playfair Display) — untouched */
+
+  /* Easing */
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ── BASE ──────────────────────────────────────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--text);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "ss01", "cv11";
+}
+
+/* All non-hero headings pick up the grotesque display face.
+   Hero sections opt-out via `.hero *` scoping below. */
+h1, h2, h3, h4, h5, blockquote {
+  font-family: var(--font-head);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+
+/* HERO opt-out — hero keeps its Playfair serif exactly as it was */
+.hero, .hero * {
+  font-family: initial;
+}
+.hero h1, .hero .hero-h1, .hero blockquote,
+.hero .rating-score {
+  font-family: var(--font-display), Georgia, serif !important;
+  letter-spacing: -0.01em;
+}
+.hero, .hero p, .hero span, .hero a, .hero button,
+.hero .hero-sub, .hero .hero-proof-item, .hero .hero-eyebrow,
+.hero .rating-label, .hero .rating-stars, .hero .hero-scroll {
+  font-family: var(--font-display), Georgia, serif;
+}
+.hero .hero-sub, .hero .hero-proof-item, .hero .hero-scroll,
+.hero .rating-label, .hero .nav-logo-text * {
+  font-family: var(--font-body);
+}
+
+/* Rooms image accordion also opt-out (per brief) */
+.room-accordion, .room-accordion * { font-family: initial; }
+.col-room-name {
+  font-family: var(--font-display), Georgia, serif !important;
+}
+.col-price, .col-price strong, .col-btn-primary, .col-btn-ghost {
+  font-family: var(--font-body);
+}
+
+/* ── EYEBROWS / LABELS ─────────────────────────────────────────── */
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--sea-deep);
+  margin-bottom: 22px;
+}
+.eyebrow.muted { color: var(--text-muted); }
+.eyebrow.muted-white { color: rgba(255,255,255,0.45); }
+/* Eyebrows inside dark sections */
+.proof-strip .eyebrow, .offers .eyebrow, .testimonials .eyebrow,
+.amenities .eyebrow, .destino .eyebrow {
+  color: rgba(255,255,255,0.55);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   02  NAV — keep structure, tweak colors toward charcoal ink
+═══════════════════════════════════════════════════════════════ */
+.nav.scrolled { background: var(--ink); }
+.nav-logo-text strong { letter-spacing: 0.04em; font-weight: 600; }
+.nav-logo-text span { letter-spacing: 0.22em; }
+.nav-links a { font-family: var(--font-body); font-weight: 500; letter-spacing: 0.02em; }
+.nav-links a.active { color: #fff; }
+.nav-links a.active::after {
+  content: '';
+  display: block;
+  height: 1px;
+  margin-top: 4px;
+  background: var(--sea);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   03  BUTTONS — 2026 pill, shine sweep, magnetic lift
+═══════════════════════════════════════════════════════════════ */
+
+/* Shared base reset for all major CTAs */
+.btn-gold,
+.btn-primary,
+.btn-ghost,
+.btn-outline,
+.btn-outline-gold,
+.btn-submit,
+.newsletter-btn,
+.offer-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 11.5px;
+  padding: 14px 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  line-height: 1;
+  transition:
+    color 0.4s var(--ease-out-soft),
+    background 0.4s var(--ease-out-soft),
+    border-color 0.4s var(--ease-out-soft),
+    transform 0.35s var(--ease-out-soft),
+    box-shadow 0.4s var(--ease-out-soft);
+  border: 1px solid transparent;
+}
+.btn-gold::before,
+.btn-primary::before,
+.btn-outline::before,
+.btn-outline-gold::before,
+.btn-submit::before,
+.newsletter-btn::before,
+.offer-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg,
+    transparent 30%, rgba(255,255,255,0.22) 50%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform 1s var(--ease-out-soft);
+  pointer-events: none;
+  z-index: 0;
+}
+.btn-gold:hover::before,
+.btn-primary:hover::before,
+.btn-outline:hover::before,
+.btn-outline-gold:hover::before,
+.btn-submit:hover::before,
+.newsletter-btn:hover::before,
+.offer-cta:hover::before {
+  transform: translateX(130%);
+}
+
+/* Primary (solid ink) */
+.btn-gold,
+.btn-submit,
+.newsletter-btn,
+.offer-cta {
+  background: var(--ink);
+  color: var(--white);
+  border-color: var(--ink);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset,
+              0 12px 28px -14px rgba(0,0,0,0.45);
+}
+.btn-gold:hover,
+.btn-submit:hover,
+.newsletter-btn:hover,
+.offer-cta:hover {
+  background: var(--sea-deep);
+  border-color: var(--sea-deep);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 18px 44px -16px rgba(78,110,123,0.55),
+              0 2px 6px rgba(0,0,0,0.12);
+}
+
+/* Primary on light page surfaces (rooms grid) */
+.btn-primary {
+  background: var(--ink);
+  color: var(--white);
+  border-color: var(--ink);
+}
+.btn-primary:hover {
+  background: var(--sea-deep);
+  border-color: var(--sea-deep);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px -18px rgba(78,110,123,0.5);
+}
+
+/* Ghost (hairline) */
+.btn-ghost,
+.btn-outline,
+.btn-outline-gold {
+  background: transparent;
+  color: var(--ink);
+  border-color: rgba(18,21,24,0.22);
+}
+.btn-outline-gold { color: var(--sea-deep); border-color: rgba(122,154,166,0.55); }
+.btn-ghost:hover,
+.btn-outline:hover,
+.btn-outline-gold:hover {
+  color: #fff;
+  background: var(--ink);
+  border-color: var(--ink);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px -18px rgba(18,21,24,0.45);
+}
+
+/* Ghost on dark backgrounds */
+.offers .btn-ghost,
+.testimonials .btn-ghost,
+.amenities-dark .btn-ghost {
+  color: rgba(255,255,255,0.85);
+  border-color: rgba(255,255,255,0.25);
+}
+.offers .btn-ghost:hover,
+.testimonials .btn-ghost:hover,
+.amenities-dark .btn-ghost:hover {
+  background: rgba(255,255,255,0.95);
+  border-color: #fff;
+  color: var(--ink);
+}
+
+/* Booking bar actions — tighter + pill */
+.booking-actions .btn-gold { font-size: 11px; padding: 13px 22px; }
+
+/* Nav button — stays compact */
+.nav .btn-gold {
+  font-size: 11px;
+  padding: 11px 22px;
+  letter-spacing: 0.16em;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.22);
+  color: #fff;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+.nav .btn-gold:hover {
+  background: #fff;
+  color: var(--ink);
+  border-color: #fff;
+}
+
+/* Ensure the shine layer doesn't clip the button's text */
+.btn-gold > *, .btn-primary > *, .btn-ghost > *,
+.btn-outline > *, .btn-outline-gold > *, .btn-submit > *,
+.newsletter-btn > *, .offer-cta > * { position: relative; z-index: 1; }
+
+/* Hero/rooms accordion buttons — user asked to leave the accordion alone.
+   Keep col-btn-* unchanged from each page's inline styles. */
+.col-btn-primary, .col-btn-ghost {
+  border-radius: 3px !important;
+  text-transform: uppercase;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   04  SOCIAL PROOF STRIP — darker, glassier, big headline
+═══════════════════════════════════════════════════════════════ */
+.proof-strip {
+  background: var(--ink);
+  padding: 140px 0;
+}
+.proof-strip-header { margin-bottom: 80px; }
+.proof-strip-header h2 {
+  font-family: var(--font-head);
+  font-size: clamp(44px, 6.2vw, 96px);
+  font-weight: 300;
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: #fff;
+  max-width: 16ch;
+  margin: 0 auto;
+}
+.proof-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 18px;
+  padding: 36px 32px;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  transition: transform .45s var(--ease-out-soft), border-color .4s ease, background .4s ease;
+}
+.proof-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.06);
+}
+.proof-open-quote { color: var(--sea); font-weight: 300; font-family: var(--font-head); font-size: 72px; }
+.proof-text { font-family: var(--font-body); font-size: 15px; font-weight: 300; line-height: 1.75; }
+.proof-avatar { background: rgba(255,255,255,0.08); color: var(--sea-light, #A7BEC7); }
+.proof-stars { color: var(--sea); }
+
+/* ═══════════════════════════════════════════════════════════════
+   05  HERITAGE — stone bg, big pull-quote, sea accent line
+═══════════════════════════════════════════════════════════════ */
+.heritage {
+  padding: 160px 0;
+  background: var(--stone-50);
+}
+.heritage::before { opacity: 0.18; filter: grayscale(100%) contrast(0.9); }
+.heritage-grid { gap: 100px; align-items: center; }
+.heritage-quote {
+  font-family: var(--font-head);
+  font-weight: 300;
+  font-style: normal;
+  font-size: clamp(34px, 4.6vw, 68px);
+  letter-spacing: -0.03em;
+  line-height: 1.04;
+  color: var(--ink);
+  border-left: 0;
+  padding-left: 0;
+  position: relative;
+}
+.heritage-quote::before {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 1px;
+  background: var(--sea);
+  margin-bottom: 32px;
+}
+.heritage-body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text-muted);
+  line-height: 1.85;
+  margin-bottom: 56px;
+  max-width: 48ch;
+}
+.heritage-stats { gap: 24px; }
+.stat-number {
+  font-family: var(--font-head);
+  font-size: 56px;
+  font-weight: 300;
+  color: var(--ink);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+.stat-unit {
+  color: var(--sea);
+  font-style: normal;
+  font-family: var(--font-head);
+  font-weight: 300;
+  font-size: 0.42em;                    /* relative to the number for consistent scaling */
+  margin-left: 4px;
+  white-space: nowrap;
+}
+.stat-label { font-family: var(--font-body); letter-spacing: 0.16em; color: var(--text-muted); }
+
+/* ═══════════════════════════════════════════════════════════════
+   06  ROOMS HEADER (accordion itself untouched)
+═══════════════════════════════════════════════════════════════ */
+.rooms-section { padding: 140px 0 0; background: var(--white); }
+.rooms-header { margin-bottom: 80px; }
+.rooms-header h2 {
+  font-family: var(--font-head);
+  font-weight: 300;
+  font-size: clamp(48px, 6.4vw, 104px);
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  color: var(--ink);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   07  AMENITIES — GLASS CARDS on a soft dark atmosphere
+   (Kills the 2000s-style outlined icons)
+═══════════════════════════════════════════════════════════════ */
+.amenities {
+  padding: 160px 0;
+  background:
+    radial-gradient(1200px 600px at 80% -10%, rgba(122,154,166,0.10), transparent 60%),
+    radial-gradient(900px 500px at 10% 110%, rgba(122,154,166,0.08), transparent 55%),
+    var(--ink);
+  position: relative;
+  overflow: hidden;
+}
+.amenities::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.015) 0 1px, transparent 1px 3px);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+.amenities-header {
+  text-align: left;
+  max-width: 1220px;
+  margin: 0 auto 72px;
+  padding: 0 36px;
+}
+.amenities-header .eyebrow { color: rgba(255,255,255,0.5); }
+.amenities-header h2 {
+  font-family: var(--font-head);
+  font-weight: 300;
+  font-size: clamp(44px, 6.4vw, 112px);
+  line-height: 0.96;
+  letter-spacing: -0.035em;
+  color: #fff;
+  max-width: 16ch;
+}
+
+.amenities-grid {
+  counter-reset: amen;
+  gap: 18px !important;
+  max-width: 1220px;
+  margin: 0 auto;
+  padding: 0 36px;
+}
+.amenity-card {
+  counter-increment: amen;
+  position: relative;
+  border-radius: 20px !important;
+  border: 1px solid rgba(255,255,255,0.10) !important;
+  background: rgba(255,255,255,0.04) !important;
+  padding: 38px 26px 30px !important;
+  text-align: left !important;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  transition:
+    transform 0.45s var(--ease-out-soft),
+    background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.45s ease !important;
+  box-shadow: 0 1px 0 rgba(255,255,255,0.04) inset;
+  min-height: 200px;
+  overflow: hidden;
+}
+.amenity-card::before {
+  content: counter(amen, decimal-leading-zero);
+  display: block;
+  font-family: var(--font-head);
+  font-weight: 300;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--sea-light, #A7BEC7);
+  margin-bottom: 28px;
+  opacity: 0.75;
+}
+/* subtle corner glow that activates on hover */
+.amenity-card::after {
+  content: '';
+  position: absolute;
+  inset: auto -30% -40% auto;
+  width: 220px; height: 220px;
+  background: radial-gradient(closest-side, rgba(122,154,166,0.35), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+.amenity-card:hover {
+  transform: translateY(-6px) !important;
+  background: rgba(255,255,255,0.07) !important;
+  border-color: rgba(255,255,255,0.22) !important;
+  box-shadow: 0 28px 60px -30px rgba(0,0,0,0.6) !important;
+}
+.amenity-card:hover::after { opacity: 1; }
+/* Hide legacy SVG icon (visually retired, accessible name lives in .amenity-name) */
+.amenity-icon { display: none !important; }
+
+.amenity-name {
+  font-family: var(--font-head) !important;
+  font-weight: 400 !important;
+  font-size: 20px !important;
+  color: #fff !important;
+  letter-spacing: -0.01em !important;
+  margin-bottom: 8px !important;
+  line-height: 1.15 !important;
+}
+.amenity-desc {
+  font-family: var(--font-body) !important;
+  font-size: 13px !important;
+  color: rgba(255,255,255,0.55) !important;
+  line-height: 1.6 !important;
+}
+.amenity-card:hover .amenity-name { color: #fff !important; }
+.amenity-card:hover .amenity-desc { color: rgba(255,255,255,0.75) !important; }
+
+/* ═══════════════════════════════════════════════════════════════
+   08  AUDIENCE SPLIT — kept as image gallery per brief.
+   Just refresh typography on the headline + eyebrow.
+═══════════════════════════════════════════════════════════════ */
+.audience { padding: 160px 0; background: var(--stone-50); }
+.audience-header { margin-bottom: 80px; text-align: left; max-width: 900px; }
+.audience-header h2 {
+  font-family: var(--font-head);
+  font-weight: 300;
+  font-size: clamp(42px, 5.6vw, 92px);
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  color: var(--ink);
+}
+.audience-label { color: rgba(255,255,255,0.85); font-family: var(--font-body); }
+.audience-title { font-family: var(--font-head); font-weight: 300; font-style: normal; letter-spacing: -0.02em; }
+.audience-desc { font-family: var(--font-body); }
+.audience-link { color: #fff; font-family: var(--font-body); }
+
+/* ═══════════════════════════════════════════════════════════════
+   09  OFFERS — charcoal + big type
+═══════════════════════════════════════════════════════════════ */
+.offers { padding: 160px 0; background: var(--ink); }
+.offers-header { margin-bottom: 80px; text-align: left; max-width: 1220px; margin-left: auto; margin-right: auto; padding: 0 36px;}
+.offers-header h2 {
+  font-family: var(--font-head);
+  font-weight: 300;
+  font-size: clamp(42px, 5.6vw, 92px);
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  color: #fff;
+}
+.offer-badge {
+  background: rgba(255,255,255,0.92);
+  color: var(--ink);
+  font-family: var(--font-body);
+  border-radius: 999px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+.offer-pct { font-family: var(--font-head); font-weight: 200; letter-spacing: -0.06em; }
+.offer-off { font-family: var(--font-head); font-weight: 300; font-style: normal; color: rgba(255,255,255,0.55); }
+.offer-title { font-family: var(--font-head); font-weight: 400; font-style: normal; letter-spacing: -0.02em; font-size: 30px; }
+.offer-desc { font-family: var(--font-body); }
+
+/* ═══════════════════════════════════════════════════════════════
+   10  TESTIMONIALS — same glass treatment as proof strip
+═══════════════════════════════════════════════════════════════ */
+.testimonials { padding: 160px 0; background: var(--ink); }
+.testimonials-header { margin-bottom: 80px; }
+.testimonials-header h2 {
+  font-family: var(--font-head);
+  font-weight: 300;
+  font-size: clamp(44px, 6vw, 96px);
+  letter-spacing: -0.035em;
+  line-height: 1;
+  color: #fff;
+}
+.testimonial-card {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 20px;
+  padding: 40px 32px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: transform .45s var(--ease-out-soft), border-color .4s ease, background .4s ease;
+}
+.testimonial-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(255,255,255,0.18);
+  background: rgba(255,255,255,0.06);
+}
+.testimonial-card::before { color: rgba(122,154,166,0.10) !important; }
+.testimonial-text { font-family: var(--font-body); font-weight: 300; line-height: 1.8; font-size: 15px; }
+.testimonial-stars { color: var(--sea); }
+.testimonial-avatar { background: rgba(255,255,255,0.08); color: var(--sea-light, #A7BEC7); }
+
+/* ═══════════════════════════════════════════════════════════════
+   11  DESTINO — stone bg, big head, keep cards
+═══════════════════════════════════════════════════════════════ */
+.destino { padding: 160px 0; background: var(--stone-50); }
+.destino-header { margin-bottom: 80px; }
+.destino-header h2 {
+  font-family: var(--font-head);
+  font-weight: 300;
+  font-size: clamp(42px, 5.6vw, 92px);
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+.destino-header p { font-family: var(--font-body); font-size: 17px; color: var(--text-muted); max-width: 60ch; }
+.destino-card { border-radius: 16px; box-shadow: 0 2px 24px rgba(18,21,24,0.05); }
+.destino-card:hover { box-shadow: 0 20px 48px -20px rgba(18,21,24,0.18); }
+.destino-distance { color: var(--sea-deep); font-family: var(--font-body); letter-spacing: 0.22em; }
+.destino-name { font-family: var(--font-head); font-weight: 400; font-size: 18px; letter-spacing: -0.01em; color: var(--ink); }
+.destino-desc { font-family: var(--font-body); }
+
+/* ═══════════════════════════════════════════════════════════════
+   12  NEWSLETTER — airy
+═══════════════════════════════════════════════════════════════ */
+.newsletter { padding: 140px 0; background: var(--white); border-top: 1px solid var(--stone-200); }
+.newsletter-inner { max-width: 640px; }
+.newsletter h2 {
+  font-family: var(--font-head);
+  font-weight: 300;
+  font-size: clamp(40px, 5.6vw, 84px);
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  color: var(--ink);
+  margin-bottom: 20px;
+}
+.newsletter-sub { font-family: var(--font-body); font-size: 16px; color: var(--text-muted); line-height: 1.75; margin-bottom: 44px; }
+.newsletter-row {
+  background: var(--stone-50);
+  border-radius: 999px;
+  padding: 6px;
+  border: 1px solid var(--stone-200);
+  gap: 6px;
+}
+.newsletter-field input {
+  background: transparent !important;
+  border-radius: 999px !important;
+  padding: 14px 22px !important;
+  font-family: var(--font-body) !important;
+  color: var(--ink) !important;
+  font-weight: 500 !important;
+}
+.newsletter-underline { display: none; }
+.newsletter-btn {
+  border-radius: 999px !important;
+  padding: 14px 28px !important;
+}
+.newsletter-privacy { font-family: var(--font-body); font-size: 11px; color: var(--text-muted); margin-top: 18px; letter-spacing: 0.02em; }
+
+/* ═══════════════════════════════════════════════════════════════
+   13  FOOTER — deeper charcoal + sea accent
+═══════════════════════════════════════════════════════════════ */
+.footer { background: var(--ink); padding: 96px 0 0; }
+.footer-grid { gap: 64px; padding-bottom: 64px; }
+.footer-col-title {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.28em;
+  color: var(--sea-light, #A7BEC7);
+}
+.footer-links a { font-family: var(--font-body); }
+.footer-brand-copy { font-family: var(--font-body); }
+
+/* ═══════════════════════════════════════════════════════════════
+   BOOKING BAR — cleaner, sea-tint focus
+═══════════════════════════════════════════════════════════════ */
+.booking-bar { box-shadow: 0 10px 40px -20px rgba(18,21,24,0.18); }
+.booking-field label {
+  font-family: var(--font-body);
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  color: var(--text-muted);
+}
+.booking-field input {
+  font-family: var(--font-body);
+  color: var(--ink);
+}
+.booking-underline { background: var(--sea); }
+.booking-field:focus-within label { color: var(--sea-deep); }
+.booking-trust { font-family: var(--font-body); color: var(--text-muted); }
+
+/* ═══════════════════════════════════════════════════════════════
+   ROOM CARDS GRID (habitaciones page) — soft borders, sea hover
+═══════════════════════════════════════════════════════════════ */
+.room-card {
+  border: 1px solid var(--stone-200) !important;
+  border-radius: 16px !important;
+  transition: transform .45s var(--ease-out-soft), box-shadow .45s ease, border-color .35s ease !important;
+}
+.room-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--sea-light);
+  box-shadow: 0 26px 60px -28px rgba(18,21,24,0.18);
+}
+.room-badge { background: var(--ink); color: var(--white); border-radius: 999px; font-family: var(--font-body); letter-spacing: 0.18em; }
+.room-name { font-family: var(--font-head); font-weight: 400; color: var(--ink); letter-spacing: -0.015em; }
+.room-amenity svg { stroke: var(--sea-deep); }
+.room-price strong { font-family: var(--font-head); color: var(--ink); font-weight: 400; }
+
+.filter-bar { background: var(--stone-50); border-bottom: 1px solid var(--stone-200); }
+.filter-pill {
+  font-family: var(--font-body);
+  border-radius: 999px !important;
+  border: 1px solid var(--stone-200) !important;
+  color: var(--ink);
+  letter-spacing: 0.04em;
+  transition: all .25s var(--ease-out-soft) !important;
+}
+.filter-pill:hover, .filter-pill.active {
+  background: var(--ink) !important;
+  color: #fff !important;
+  border-color: var(--ink) !important;
+}
+.filter-sort select {
+  font-family: var(--font-body);
+  border-radius: 999px;
+  border-color: var(--stone-200);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MISC — ensure any stray gold text turns into sea accent
+═══════════════════════════════════════════════════════════════ */
+.rating-stars, .audience-label { color: var(--sea) !important; }
+
+/* Bigger body-section containers for breathing room */
+.container { max-width: 1260px; padding: 0 48px; }
+
+/* Scroll reveal slightly faster so big headlines feel punchy */
+.reveal { transition: opacity .7s var(--ease-out-soft), transform .7s var(--ease-out-soft); }
+
+/* Section dividers — hairline between non-hero sections (optional, subtle) */
+.heritage + .rooms-section,
+.rooms-section + .amenities { border-top: 0; }
+
+/* Selection */
+::selection { background: var(--sea); color: #fff; }
+
+/* Responsive adjustments to keep generous spacing on smaller screens */
+@media (max-width: 960px) {
+  .heritage, .audience, .offers, .testimonials, .destino, .amenities { padding: 110px 0; }
+  .proof-strip { padding: 100px 0; }
+  .newsletter { padding: 100px 0; }
+  .amenities-grid { gap: 14px !important; }
+  .container { padding: 0 28px; }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   HERO — centered title band + straddling booking bar
+   The testimonial/title/subheader sit in a narrow horizontal band
+   matching the nav's Habitaciones→Nosotros span. The booking bar
+   is a separate element that straddles the hero/heritage boundary.
+═══════════════════════════════════════════════════════════════ */
+.hero--split {
+  align-items: center !important;
+  padding-bottom: 0 !important;
+  padding-top: 0 !important;
+  position: relative;
+  overflow: visible !important;   /* allow the booking card to straddle */
+}
+.hero--split > .container {
+  position: relative;
+  z-index: 2;
+  padding-top: 120px;
+  padding-bottom: 140px;           /* breathing room above the bar */
+  width: 100%;
+}
+
+/* Content band — matches the nav's Habitaciones→Nosotros horizontal span */
+.hero-content--band {
+  max-width: 640px !important;
+  width: 100%;
+  margin: 0 auto !important;
+  text-align: left;
+  min-width: 0;
+}
+
+/* Slider — stacked cells, same grid slot */
+.hero-slider {
+  display: grid;
+  grid-template-areas: "slide";
+  margin: 24px 0 28px;
+}
+.hero-slide {
+  grid-area: slide;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 1.1s var(--ease-out-soft), transform 1.1s var(--ease-out-soft);
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+.hero-slide.is-active {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+.hero--split .hero-h1 {
+  font-family: var(--font-display), Georgia, serif !important;
+  font-style: italic !important;
+  font-weight: 300 !important;
+  font-size: clamp(36px, 3.7vw, 52px) !important;    /* +2px again */
+  line-height: 1.18 !important;                       /* unchanged */
+  letter-spacing: -0.005em !important;
+  color: #fff !important;
+  margin: 0 0 22px !important;
+  text-wrap: balance;
+  animation: none !important;
+  opacity: inherit !important;
+  transform: none !important;
+}
+.hero-slide-attr {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 14px;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.hsa-who { color: rgba(255,255,255,0.88); }           /* brighter */
+.hsa-source {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: rgba(255,255,255,0.82);
+  padding: 5px 12px;
+  border: 1px solid rgba(255,255,255,0.18);
+  border-radius: 999px;
+  background: rgba(255,255,255,0.04);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  letter-spacing: 0.14em;
+  font-size: 12px;
+}
+.hsa-stars { color: var(--sea); letter-spacing: 1px; }
+
+.hero--split .hero-sub {
+  max-width: none !important;
+  width: 100%;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: rgba(255,255,255,0.90) !important;          /* whiter */
+  line-height: 1.75 !important;
+  letter-spacing: 0.18em !important;
+  text-transform: uppercase !important;              /* ALL UPPERCASE */
+  margin-top: 14px !important;                        /* tighter gap under attribution */
+  margin-bottom: 0 !important;
+}
+.hero--split .hero-sub strong { color: #fff; font-weight: 700; letter-spacing: 0.14em; }
+
+/* ── Straddling booking bar ─────────────────────────────────────
+   Sits at the hero's bottom edge, centered horizontally, with half
+   of its height overlapping into the next section (heritage). */
+.hero-booking.hero-booking--straddle {
+  --hero-widget-safe: 200px;
+  --hero-bar-lshift: 150px;           /* bar's left-shift from viewport center (was 100 → 150, +50) */
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translate(calc(-50% - var(--hero-bar-lshift)), 50%);
+  z-index: 10;
+  width: calc(100% - 96px - var(--hero-widget-safe));
+  max-width: 1040px;
+  display: grid;
+  grid-template-columns: minmax(240px, 0.9fr) minmax(0, 1.4fr);
+  align-items: stretch;
+  gap: 0;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  border: 1px solid rgba(255,255,255,0.7);
+  border-radius: 22px;
+  padding: 0;
+  box-shadow:
+    0 1px 0 rgba(255,255,255,0.6) inset,
+    0 36px 90px -30px rgba(10,18,24,0.65),
+    0 6px 20px rgba(10,18,24,0.18);
+  overflow: hidden;
+  opacity: 0;
+  animation: heroBookingIn 0.8s var(--ease-out-soft) 0.5s forwards;
+}
+@keyframes heroBookingIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+.hero-booking--straddle .hero-booking-heading {
+  padding: 26px 30px;
+  border-right: 1px solid rgba(18,21,24,0.14);   /* more visible divider */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;                            /* center content in the box */
+  text-align: center;
+  gap: 10px;
+}
+.hero-booking--straddle .hero-booking-heading .hero-booking-eyebrow {
+  color: var(--sea-deep) !important;
+  margin: 0;
+  font-size: 12px;                                /* +2px */
+  font-weight: 700;                               /* bold */
+  letter-spacing: 0.22em;
+}
+.hero-booking--straddle .hero-booking-title {
+  font-family: var(--font-head) !important;
+  font-weight: 300 !important;                    /* unbold */
+  font-size: 22px !important;                     /* -2px */
+  line-height: 1.05 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--ink) !important;
+  text-align: center;
+  margin: 0;
+}
+.hero-booking--straddle .hero-booking-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: stretch;
+  gap: 0;
+  padding: 10px 30px 10px 0;            /* right padding now matches the heading's left padding */
+}
+.hero-booking--straddle .hb-field {
+  padding: 14px 14px;
+  border-right: 1px solid rgba(18,21,24,0.14);     /* more visible divider */
+  background: transparent;
+  border-top: 0; border-bottom: 0; border-left: 0;
+  border-radius: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.hero-booking--straddle .hb-field:last-of-type { border-right: 0; }
+.hero-booking--straddle .hb-field:focus-within {
+  background: rgba(122,154,166,0.06);
+  box-shadow: inset 0 -2px 0 var(--sea);
+}
+.hero-booking--straddle .hb-field label {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--sea-deep);
+  margin-bottom: 4px;
+  font-family: var(--font-body);
+}
+.hero-booking--straddle .hb-field input,
+.hero-booking--straddle .hb-field select {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  outline: 0;
+  width: 100%;
+  font-family: var(--font-body);
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  min-width: 0;
+}
+.hero-booking--straddle .hb-field input::placeholder { color: rgba(18,21,24,0.35); font-weight: 500; }
+.hero-booking--straddle .hb-field select {
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--sea-deep) 50%),
+    linear-gradient(135deg, var(--sea-deep) 50%, transparent 50%);
+  background-position: calc(100% - 6px) 55%, calc(100% - 2px) 55%;
+  background-size: 4px 4px, 4px 4px;
+  background-repeat: no-repeat;
+  padding-right: 14px;
+  font-size: 13.5px;
+}
+.hero-booking--straddle .hb-submit {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin-left: 10px;
+  align-self: center;                              /* detach from stretch so vertical padding actually governs size */
+  border: 0;
+  background: var(--ink);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: 13px;                                 /* +2px */
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 14px 22px;                              /* -2px top/bottom vs the prior stretch height */
+  border-radius: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 210px;
+  transition:
+    background 0.4s var(--ease-out-soft),
+    transform 0.35s var(--ease-out-soft),
+    box-shadow 0.4s var(--ease-out-soft);
+  box-shadow: 0 10px 28px -12px rgba(10,18,24,0.55);
+}
+.hero-booking--straddle .hb-submit::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255,255,255,0.28) 50%, transparent 70%);
+  transform: translateX(-130%);
+  transition: transform 1s var(--ease-out-soft);
+  pointer-events: none;
+}
+.hero-booking--straddle .hb-submit:hover {
+  background: var(--sea-deep);
+  transform: translateY(-2px);
+  box-shadow: 0 20px 44px -16px rgba(78,110,123,0.6);
+}
+.hero-booking--straddle .hb-submit:hover::before { transform: translateX(130%); }
+.hero-booking--straddle .hb-submit > * { position: relative; z-index: 1; }
+
+/* Heritage gets extra top padding so the overlapping card has air */
+.hero--split + .heritage { padding-top: 220px !important; }
+
+/* Responsive */
+@media (max-width: 1080px) {
+  .hero-booking.hero-booking--straddle {
+    grid-template-columns: 1fr;
+    width: calc(100% - 48px);
+  }
+  .hero-booking--straddle .hero-booking-heading {
+    border-right: 0;
+    border-bottom: 1px solid rgba(18,21,24,0.08);
+    padding: 20px 22px;
+  }
+  .hero-booking--straddle .hero-booking-form {
+    grid-template-columns: 1fr 1fr;
+    padding: 10px;
+    gap: 0;
+  }
+  .hero-booking--straddle .hb-field:nth-of-type(2) { border-right: 0; }
+  .hero-booking--straddle .hb-field:nth-of-type(3),
+  .hero-booking--straddle .hb-field:nth-of-type(4) {
+    border-top: 1px solid rgba(18,21,24,0.06);
+  }
+  .hero-booking--straddle .hb-submit {
+    grid-column: 1 / -1;
+    margin: 10px 0 0;
+    padding: 14px 22px;
+    min-width: 0;
+    width: 100%;
+    border-radius: 12px;
+  }
+  .hero--split + .heritage { padding-top: 300px !important; }
+}
+@media (max-width: 640px) {
+  .hero--split > .container { padding-top: 110px; padding-bottom: 100px; }
+  .hero-booking--straddle .hero-booking-form { grid-template-columns: 1fr; }
+  .hero-booking--straddle .hb-field { border-right: 0 !important; border-bottom: 1px solid rgba(18,21,24,0.06); }
+  .hero--split + .heritage { padding-top: 420px !important; }
+}
+
+/* Hide any legacy standalone booking bar or hero-proof strip */
+.hero--split + .booking-bar { display: none; }
+.hero--split .hero-proof { display: none; }
+
+
+/* ═══════════════════════════════════════════════════════════════
+   EDITORIAL ITALIC — Grift italic for the heritage pull-quote
+   and the testimonial section header (no Playfair leakage)
+═══════════════════════════════════════════════════════════════ */
+.heritage-quote {
+  font-family: var(--font-head) !important;
+  font-style: italic !important;
+  font-weight: 300 !important;
+}
+.testimonials-header h2 {
+  font-style: italic;
+  font-weight: 300;
+}
+.testimonials-header h2::after {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 1px;
+  background: var(--sea);
+  margin-top: 28px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TESTIMONIALS — prominent sea-to-charcoal gradient + grain
+═══════════════════════════════════════════════════════════════ */
+.testimonials {
+  background:
+    radial-gradient(1100px 620px at 8% 0%, rgba(122,154,166,0.32), transparent 55%),
+    radial-gradient(900px 520px at 100% 100%, rgba(78,110,123,0.28), transparent 55%),
+    linear-gradient(165deg, #14242E 0%, #0F1821 48%, #070B10 100%) !important;
+  position: relative;
+  overflow: hidden;
+}
+.testimonials::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, rgba(255,255,255,0.018) 0 1px, transparent 1px 3px);
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+.testimonials::after {
+  content: '';
+  position: absolute;
+  inset: -40% 40% auto -40%;
+  height: 140%;
+  background: radial-gradient(closest-side, rgba(122,154,166,0.14), transparent 70%);
+  filter: blur(18px);
+  pointer-events: none;
+  opacity: 0.7;
+}
+.testimonials .container { position: relative; z-index: 1; }

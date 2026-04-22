@@ -1,0 +1,850 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans);background:transparent}
+.wf{padding:1rem 0 3rem;max-width:660px}
+
+.page-section{margin-bottom:2.5rem}
+.page-title{font-size:15px;font-weight:500;color:var(--color-text-primary);margin-bottom:4px;display:flex;align-items:center;gap:10px}
+.page-url{font-size:10px;color:var(--color-text-secondary);letter-spacing:0.1em;margin-bottom:12px}
+.page-divider{height:2px;background:var(--color-border-secondary);margin-bottom:14px}
+
+.page-label{font-size:10px;font-weight:500;letter-spacing:0.14em;color:var(--color-text-secondary);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.page-label::before{content:'';display:block;width:20px;height:1.5px;background:var(--color-text-secondary)}
+
+.block{border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-lg);margin-bottom:8px;overflow:hidden}
+.block-header{padding:9px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bh-navy{background:#0B1F35}
+.bh-white{background:var(--color-background-primary)}
+.bh-sand{background:var(--color-background-secondary)}
+.bh-dark{background:#142840}
+.bh-mid{background:#1A3A5C}
+
+.block-name{font-size:12px;font-weight:500}
+.block-name.light{color:#fff}
+.block-name.dark{color:var(--color-text-primary)}
+.block-tag{font-size:9px;font-weight:500;padding:2px 8px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+.tag-new{background:#EAF3DE;color:#3B6D11}
+.tag-fix{background:#FAEEDA;color:#854F0B}
+.tag-keep{background:#E6F1FB;color:#185FA5}
+.tag-brand{background:#EEEDFE;color:#3C3489}
+
+.block-body{padding:9px 14px;background:var(--color-background-primary);border-top:0.5px solid var(--color-border-tertiary)}
+.block-body.alt{background:var(--color-background-secondary)}
+
+.elements{display:flex;flex-direction:column;gap:5px;margin-bottom:8px}
+.el{display:flex;align-items:flex-start;gap:7px;font-size:11px;color:var(--color-text-primary);line-height:1.5}
+.el-dot{width:5px;height:5px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.dot-blue{background:#185FA5}
+.dot-green{background:#1D9E75}
+.dot-amber{background:#BA7517}
+.dot-purple{background:#534AB7}
+
+.note-box{background:var(--color-background-secondary);border-left:2px solid var(--color-border-info);padding:6px 10px;font-size:10px;color:var(--color-text-secondary);line-height:1.5}
+.note-label{font-size:9px;font-weight:500;color:var(--color-text-info);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:2px}
+
+.sub-grid{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:7px}
+.sub-grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;margin-bottom:7px}
+.sub-block{border:0.5px dashed var(--color-border-secondary);border-radius:var(--border-radius-md);padding:7px 9px;font-size:10px;color:var(--color-text-secondary);line-height:1.4}
+.sub-block strong{display:block;font-size:11px;color:var(--color-text-primary);margin-bottom:2px}
+
+.why-box{border-top:2px solid #0B1F35;background:var(--color-background-primary);padding:12px;margin-top:10px;border-radius:var(--border-radius-lg)}
+.why-title{font-size:10px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-text-secondary);margin-bottom:7px}
+.why-row{display:flex;align-items:flex-start;gap:7px;font-size:11px;color:var(--color-text-primary);line-height:1.5;margin-bottom:4px}
+.why-dot{width:14px;height:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:8px;font-weight:500;flex-shrink:0;margin-top:2px}
+.wd-new{background:#EAF3DE;color:#3B6D11}
+.wd-fix{background:#FAEEDA;color:#854F0B}
+.wd-brand{background:#EEEDFE;color:#3C3489}
+
+.legend{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:1.5rem;padding:9px 12px;background:var(--color-background-secondary);border-radius:var(--border-radius-md)}
+.legend-item{display:flex;align-items:center;gap:5px;font-size:10px;color:var(--color-text-secondary)}
+</style>
+  <link rel="stylesheet" href="styles/brand.css">
+
+<div class="wf">
+<h2 class="sr-only">Hotel Playa Mazatlan full site wireframes — all 9 pages with annotations</h2>
+
+<div class="legend">
+  <div class="legend-item"><span class="block-tag tag-new">new</span>Net-new section</div>
+  <div class="legend-item"><span class="block-tag tag-fix">fix</span>Replaces broken/weak element</div>
+  <div class="legend-item"><span class="block-tag tag-brand">brand</span>Brand story anchor</div>
+  <div class="legend-item"><span class="block-tag tag-keep">keep</span>Retain + refine</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 1 — HABITACIONES
+════════════════════════════════════════════════════ -->
+<div class="page-section">
+<div class="page-label">Page 1 of 9</div>
+<div class="page-title">Habitaciones <span class="block-tag tag-fix">full rebuild</span></div>
+<div class="page-url">/es/habitaciones/</div>
+<div class="page-divider"></div>
+
+<div class="block">
+  <div class="block-header bh-navy"><span class="block-name light">01 — Hero (60vh, room panoramic video/image)</span><span class="block-tag tag-fix">fix</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-purple"></span><span>Eyebrow: "Hospedaje · Hotel Playa Mazatlán"</span></div>
+      <div class="el"><span class="el-dot dot-purple"></span><span>H1: "Habitaciones con vista al Pacífico — desde el jardín hasta el mar"</span></div>
+      <div class="el"><span class="el-dot dot-blue"></span><span>Sub: "Cada habitación tiene terraza o balcón privado, vista al jardín, alberca o al Pacífico. Elige la tuya."</span></div>
+      <div class="el"><span class="el-dot dot-blue"></span><span>Booking bar pinned to hero bottom (same component as homepage, prefilled dates carried over)</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">Brand doc</div>Brand doc: "emphasize variety of room types, balconies/terraces, easy beach/pool access." Colonial coastal décor — honest, not pretending to be a hyper-lux tower.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">02 — Filter/sort bar</span><span class="block-tag tag-new">new</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>Filter pills: Todas · Vista al Mar · Vista al Jardín · Vista a la Alberca · Familiar · Suite — single-select horizontal scroll on mobile</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>Sort: "Precio: menor a mayor" dropdown — inline, not a modal</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">SOP Phase 2</div>Reduces cognitive overload. Users self-select their priority (view vs. price vs. size) before scrolling through 8 room types.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-sand"><span class="block-name dark">03 — Room listing cards (8 room types)</span><span class="block-tag tag-fix">fix</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>2-col grid (desktop) → 1-col (mobile). Each card: full-bleed image with mini carousel (3 photos, arrow nav) · Room name · 2-line benefit description · key amenity icons row · "Desde $X MXN / noche" · TWO CTAs: "Reservar ahora" (primary) + "Ver tipo" (ghost)</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>Entire card is clickable, not just buttons (Fitts's Law — audit fix)</span></div>
+      <div class="el"><span class="el-dot dot-amber"></span><span>Copy angle per brand doc: views, balconies, comfort, cleanliness — authentic colonial coastal style framed as charm</span></div>
+      <div class="el"><span class="el-dot dot-purple"></span><span>Room types: Estándar Jardín · Estándar Alberca · Estándar Mar · Estándar Parcial Mar · Familiar · Superior Familiar · Vista Mar de Lujo · Junior Suite</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">Audit fix + SOP Phase 4</div>Current cards have button-only links. Full card linkage + mini carousel addresses two audit findings. Directional cues (whitespace + CTA placement) guide eye downward per SOP Phase 4.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-dark"><span class="block-name light">04 — Social proof pullout</span><span class="block-tag tag-new">new</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-green"></span><span>1 full-width testimonial specifically about rooms/comfort/views — attributed (name, city, room type, date, platform)</span></div>
+      <div class="el"><span class="el-dot dot-blue"></span><span>Stat row: "400 habitaciones · Todas con balcón o terraza · Limpieza verificada por huéspedes ★4.8"</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">SOP Phase 3</div>Social proof placed near high-friction decision (choosing room type). Not isolated on a testimonials page — it lives inside the product decision zone.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">05 — Cross-links / next steps</span><span class="block-tag tag-new">new</span></div>
+  <div class="block-body">
+    <div class="sub-grid-3">
+      <div class="sub-block"><strong>Ver Ofertas</strong>Paquetes y descuentos para su estancia</div>
+      <div class="sub-block"><strong>Todo Incluido</strong>Incluya alimentos, bebidas y shows</div>
+      <div class="sub-block"><strong>Bodas & Grupos</strong>Reservas de bloque para eventos</div>
+    </div>
+    <div class="note-box"><div class="note-label">Audit fix #8</div>Prevents dead-end journey. Every page now offers 3 logical next destinations instead of ending at the newsletter.</div>
+  </div>
+</div>
+
+<div class="why-box">
+  <div class="why-title">Why this page improves on the current design</div>
+  <div class="why-row"><div class="why-dot wd-fix">F</div><span>Filter bar eliminates scroll fatigue through 8 room types — users immediately narrow to what matters to them (view type, family vs. couple).</span></div>
+  <div class="why-row"><div class="why-dot wd-fix">F</div><span>Full-card linking replaces button-only interaction — fixes the Fitts's Law audit failure and removes a frustrating mobile UX pattern.</span></div>
+  <div class="why-row"><div class="why-dot wd-brand">B</div><span>Room copy honestly frames colonial style as charm and character — per brand doc, this is the differentiator, not a weakness to hide.</span></div>
+  <div class="why-row"><div class="why-dot wd-new">N</div><span>Social proof inside the product decision zone (not on a separate page) follows SOP Phase 3 exactly — proof near friction.</span></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 2 — OFERTAS
+════════════════════════════════════════════════════ -->
+<div class="page-section">
+<div class="page-label">Page 2 of 9</div>
+<div class="page-title">Ofertas <span class="block-tag tag-fix">full rebuild</span></div>
+<div class="page-url">/es/ofertas/</div>
+<div class="page-divider"></div>
+
+<div class="block">
+  <div class="block-header bh-navy"><span class="block-name light">01 — Hero (50vh, beach/pool lifestyle)</span><span class="block-tag tag-fix">fix</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-purple"></span><span>H1: "Ofertas exclusivas para quienes reservan directo"</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>Sub + trust line: "Reservar en nuestra web siempre te da el mejor precio. Sin intermediarios, sin comisiones."</span></div>
+      <div class="el"><span class="el-dot dot-blue"></span><span>Booking bar pinned to bottom</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">Brand doc + SOP Phase 3</div>H1 reinforces direct-booking value proposition. Brand doc: "best-rate guarantees" and "direct-booking perks" should be the primary pitch on this page.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">02 — Offer filter bar</span><span class="block-tag tag-new">new</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>Filter pills: Todas · Todo Incluido · Familias · Parejas · Grupos · Temporada</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">SOP Phase 2</div>Audience-first filtering — a family looking for kids-free deals doesn't need to scroll past honeymoon packages.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-sand"><span class="block-name dark">03 — Featured offer (full-width hero card)</span><span class="block-tag tag-fix">fix</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-amber"></span><span>Large card (full width, 380px tall): promo tag · offer name · 3-bullet benefit list · price "Desde $X MXN / noche inc." · two CTAs: "Reservar ahora" + "Ver detalles"</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>Offer details use scannable bullets per SOP Phase 3: "✓ Todo incluido · ✓ Niños gratis hasta 12 años · ✓ 10% adicional para miembros"</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">SOP Phase 3</div>Current layout has image left, text right — small and unbalanced. Feature card makes the best offer unmissable. Bullet format replaces prose walls per SOP Phase 4.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">04 — Offer grid (remaining offers)</span><span class="block-tag tag-keep">keep + improve</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>2-col card grid. Each card: offer image · promo tag badge · offer name · 2-line description · price · "Reservar ahora" primary CTA · "Ver más" ghost CTA (visually deprioritized)</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>Price always shown as "Desde $X MXN / noche inc." — transparency per SOP Phase 3</span></div>
+      <div class="el"><span class="el-dot dot-amber"></span><span>Expired offers auto-hidden or tagged "Agotado" — no stale dates visible (current site risk)</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">Audit fix</div>Current offer images are tiny and misaligned. Ghost CTA hierarchy ensures "Reservar ahora" dominates — SOP Phase 4 CTA hierarchy rule.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-dark"><span class="block-name light">05 — Membership CTA block</span><span class="block-tag tag-new">new</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-gold"></span><span>H2: "Miembros obtienen 10% adicional en todas las ofertas" — email capture CTA: "Únete gratis" with benefit bullets</span></div>
+      <div class="el"><span class="el-dot dot-blue"></span><span>3 benefit bullets: Descuentos exclusivos · Acceso anticipado a ofertas · Noticias de Mazatlán</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">Brand doc + SOP Phase 5</div>Builds loyalty list. Gives users a reason to share email beyond newsletter — tied to a concrete financial benefit.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">06 — Cross-links</span><span class="block-tag tag-new">new</span></div>
+  <div class="block-body">
+    <div class="sub-grid-3">
+      <div class="sub-block"><strong>Habitaciones</strong>Explorar los tipos de cuarto</div>
+      <div class="sub-block"><strong>Todo Incluido</strong>Ver qué está incluido</div>
+      <div class="sub-block"><strong>Contacto</strong>Solicitar cotización grupal</div>
+    </div>
+  </div>
+</div>
+
+<div class="why-box">
+  <div class="why-title">Why this page improves on the current design</div>
+  <div class="why-row"><div class="why-dot wd-fix">F</div><span>Featured hero card makes the best current offer impossible to miss — current layout buries all offers at equal visual weight in a list.</span></div>
+  <div class="why-row"><div class="why-dot wd-fix">F</div><span>Scannable bullet format replaces prose descriptions — users can evaluate an offer in 3 seconds instead of reading 4 sentences.</span></div>
+  <div class="why-row"><div class="why-dot wd-new">N</div><span>Audience filter bar prevents the wrong offer from being the first thing each visitor segment sees.</span></div>
+  <div class="why-row"><div class="why-dot wd-brand">B</div><span>Direct-booking value prop in H1 reinforces the "best rate guaranteed" brand claim — builds a reason to bypass OTAs.</span></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 3 — TODO INCLUIDO
+════════════════════════════════════════════════════ -->
+<div class="page-section">
+<div class="page-label">Page 3 of 9</div>
+<div class="page-title">Todo Incluido <span class="block-tag tag-fix">full rebuild</span></div>
+<div class="page-url">/es/todo-incluido/</div>
+<div class="page-divider"></div>
+
+<div class="block">
+  <div class="block-header bh-navy"><span class="block-name light">01 — Hero (60vh, pool/beach lifestyle video)</span><span class="block-tag tag-fix">fix</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-purple"></span><span>H1: "Todo incluido: sin sorpresas, sin límites, directo en la playa"</span></div>
+      <div class="el"><span class="el-dot dot-blue"></span><span>Sub: "Desde las 13:00 de su llegada hasta las 11:00 del día de salida — alimentos, bebidas, shows y actividades para toda la familia."</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>Booking bar at bottom</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">Brand doc section 4</div>Brand doc: "emphasize ease ('no surprises, no leaving the resort if you don't want to') plus flexibility (you can still walk to local spots in the Golden Zone)."</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">02 — What's included / What's not (two-col)</span><span class="block-tag tag-fix">fix</span></div>
+  <div class="block-body">
+    <div class="sub-grid">
+      <div class="sub-block"><strong>✓ Incluido</strong>Alimentos (20 restaurantes) · Bebidas ilimitadas · Shows nocturnos · Mini Club · Actividades acuáticas · Wi-Fi · Estacionamiento · Canchas deportivas</div>
+      <div class="sub-block"><strong>+ Opcionales</strong>Spa & tratamientos · Tours externos · Renta de autos · Suplemento Cena Navidad/Año Nuevo · Room service premium</div>
+    </div>
+    <div class="note-box"><div class="note-label">Brand doc + SOP Phase 3</div>Brand doc: "simple breakdowns: What's included vs Optional extras, in bullet form." Current page uses an accordion that hides critical info. Two-col format is fully scannable.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-sand"><span class="block-name dark">03 — Plan comparison (Todo Incluido vs. Europeo)</span><span class="block-tag tag-fix">fix</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>Side-by-side comparison cards: Plan Todo Incluido vs Plan Europeo — clear feature matrix with checkmarks and prices per adult/child</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>"Más popular" badge on Todo Incluido card (2px accent border per design system)</span></div>
+      <div class="el"><span class="el-dot dot-blue"></span><span>Primary CTA on each: "Reservar Plan Todo Incluido" / "Reservar Plan Europeo"</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">SOP Phase 3 + Phase 4</div>Current page has plans in sequential accordions — users can't compare side by side. Comparison cards eliminate this friction and direct to the booking engine immediately.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-dark"><span class="block-name light">04 — Day-in-the-life timeline</span><span class="block-tag tag-new">new</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-purple"></span><span>Horizontal timeline (vertical on mobile): 7am Desayuno buffet · 10am Actividades acuáticas · 13:00 Check-in · 14:00 Almuerzo a la carta · 18:00 Show temático · 20:00 Cena · 22:00 Show nocturno</span></div>
+      <div class="el"><span class="el-dot dot-blue"></span><span>Each node: icon + time + 1-line description. Illustrates value of all-inclusive without a word of marketing copy.</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">SOP Phase 4 + brand doc</div>Brand doc: "live music, themed dinners, fireworks shows, dining under the stars." Timeline format shows the full day of value — visceral, not abstract.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">05 — Property map teaser</span><span class="block-tag tag-fix">fix</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>Illustrated resort map image with labeled zones: 5 pools, restaurants, beach, spa, show stage, Mini Club — single image, not a broken embed</span></div>
+      <div class="el"><span class="el-dot dot-amber"></span><span>Alt text: full description of map for screen readers. Click opens full-page map view.</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">Audit fix</div>Current page has a broken/blank map section. Illustrated resort map communicates scale of property — 400 rooms across multiple buildings — and shows guests everything is within walking distance.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">06 — Restaurant program link + cross-links</span><span class="block-tag tag-new">new</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>CTA block: "Ver el programa completo de restaurantes →" — routes to Restaurantes page (was a broken/grey section on current site)</span></div>
+    </div>
+    <div class="sub-grid-3">
+      <div class="sub-block"><strong>Habitaciones</strong>Elegir tu cuarto</div>
+      <div class="sub-block"><strong>Ofertas</strong>Paquetes con descuento</div>
+      <div class="sub-block"><strong>Restaurantes</strong>Ver menús y horarios</div>
+    </div>
+    <div class="note-box"><div class="note-label">Audit fix #5</div>The current restaurant program CTA leads to a blank gray section. This routes cleanly to the Restaurantes page instead.</div>
+  </div>
+</div>
+
+<div class="why-box">
+  <div class="why-title">Why this page improves on the current design</div>
+  <div class="why-row"><div class="why-dot wd-fix">F</div><span>What's included / What's not two-column replaces a confusing accordion that hides critical info. Users know exactly what they're paying for in 10 seconds.</span></div>
+  <div class="why-row"><div class="why-dot wd-fix">F</div><span>Side-by-side plan comparison eliminates the need to bounce between accordions to compare Todo Incluido vs. Europeo.</span></div>
+  <div class="why-row"><div class="why-dot wd-new">N</div><span>Day-in-the-life timeline makes the value of all-inclusive tangible — shows an entire day of included activities without a single marketing claim.</span></div>
+  <div class="why-row"><div class="why-dot wd-fix">F</div><span>Broken gray map section replaced with actual illustrated property map — removes a trust-damaging "unfinished" signal.</span></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 4 — RESTAURANTES
+════════════════════════════════════════════════════ -->
+<div class="page-section">
+<div class="page-label">Page 4 of 9</div>
+<div class="page-title">Restaurantes <span class="block-tag tag-fix">full rebuild</span></div>
+<div class="page-url">/es/restaurantes/</div>
+<div class="page-divider"></div>
+
+<div class="block">
+  <div class="block-header bh-navy"><span class="block-name light">01 — Hero (60vh, oceanfront dining at sunset)</span><span class="block-tag tag-fix">fix</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-purple"></span><span>H1: "Cene frente al mar — el camarón de Mazatlán, cocina Sinaloense y shows bajo las estrellas"</span></div>
+      <div class="el"><span class="el-dot dot-blue"></span><span>Sub: "20 establecimientos gastronómicos. Desde buffet internacional hasta cenas show a la italiana. Todo incluido en su plan."</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">Brand doc section 4</div>Brand doc: "Strong seafood program with Sinaloan seasoning, ceviches, and Mazatlán's shrimp reputation ('capital of shrimp in Mexico'). Highlight as a differentiating local angle."</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">02 — Restaurant filter bar</span><span class="block-tag tag-new">new</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>Filter pills: Todos · Buffet · A la Carta · Snacks & Bar · Shows Nocturnos · Terraza al Mar</span></div>
+      <div class="el"><span class="el-dot dot-amber"></span><span>Sort: "Por horario" toggle for breakfast/lunch/dinner planning</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-sand"><span class="block-name dark">03 — Featured restaurant (Terraza Playa / signature)</span><span class="block-tag tag-brand">brand anchor</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-purple"></span><span>Full-width feature card: Terraza Playa — oceanfront dining, live music, panoramic Pacific view</span></div>
+      <div class="el"><span class="el-dot dot-blue"></span><span>Copy angle: "Mariscos al estilo Sinaloense, camarones de la bahía, ceviches tradicionales — con la mejor vista del Pacífico"</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>Hours · Dress code · Included in plan: Yes/No badge · "Reservar mesa" CTA (where applicable)</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">Brand doc</div>Mazatlán's shrimp/Sinaloan cuisine identity is a genuine differentiator. No other resort in the zone leads with this as strongly as the brand story suggests they should.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">04 — Restaurant grid (remaining venues)</span><span class="block-tag tag-fix">fix</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>3-col card grid. Each card: photo · Restaurant name · Cuisine type tag · Hours · "Incluido en plan: Sí / Costo adicional" badge · 1-line description</span></div>
+      <div class="el"><span class="el-dot dot-amber"></span><span>Show/themed dinner cards visually distinct — gold border, "Show nocturno" badge</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">SOP Phase 4</div>Current Servicios page lists restaurants as tiny icons with no hours, photos, or plan inclusion info. Cards with this detail reduce "what's for dinner?" anxiety — a top guest concern in reviews.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-dark"><span class="block-name light">05 — "Taste Sinaloa" storytelling block</span><span class="block-tag tag-brand">brand anchor</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-purple"></span><span>Editorial 2-col: left = large food photography, right = H2 "Saborea Sinaloa" + copy about local ingredients, traditional recipes, shrimp from the bay</span></div>
+      <div class="el"><span class="el-dot dot-blue"></span><span>3 dish highlights with names: Aguachile Mazatleco · Camarón Empanizado · Chilorio Sinaloense</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">Brand doc section 4</div>"Dine like a local / Taste Sinaloa storytelling block referencing local ingredients and traditional recipes" — brand doc calls this out explicitly as a website requirement.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">06 — Cross-links</span><span class="block-tag tag-new">new</span></div>
+  <div class="block-body">
+    <div class="sub-grid-3">
+      <div class="sub-block"><strong>Todo Incluido</strong>Ver qué está incluido</div>
+      <div class="sub-block"><strong>Bodas & Eventos</strong>Banquetes y menús</div>
+      <div class="sub-block"><strong>Habitaciones</strong>Reservar su estancia</div>
+    </div>
+  </div>
+</div>
+
+<div class="why-box">
+  <div class="why-title">Why this page improves on the current design</div>
+  <div class="why-row"><div class="why-dot wd-brand">B</div><span>Sinaloan cuisine and Mazatlán shrimp identity is completely absent from the current site — brand doc identifies this as a primary differentiator. Now the lead story on the page.</span></div>
+  <div class="why-row"><div class="why-dot wd-fix">F</div><span>Restaurant cards include hours, cuisine type, and plan inclusion status — the three questions every guest has that the current icon list doesn't answer.</span></div>
+  <div class="why-row"><div class="why-dot wd-new">N</div><span>Filter bar (buffet / à la carte / shows / terraza) lets guests plan their dining before arrival — reduces check-in friction.</span></div>
+  <div class="why-row"><div class="why-dot wd-fix">F</div><span>Mushroom stock photo fully eliminated — replaced with actual oceanfront dining photography and local dish imagery.</span></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 5 — BODAS
+════════════════════════════════════════════════════ -->
+<div class="page-section">
+<div class="page-label">Page 5 of 9</div>
+<div class="page-title">Bodas <span class="block-tag tag-fix">full rebuild</span></div>
+<div class="page-url">/es/bodas/</div>
+<div class="page-divider"></div>
+
+<div class="block">
+  <div class="block-header bh-navy"><span class="block-name light">01 — Hero (70vh, beachfront ceremony video/photo)</span><span class="block-tag tag-fix">fix</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-purple"></span><span>H1: "Su boda frente al Pacífico — en el jardín colonial de Mazatlán's primer resort"</span></div>
+      <div class="el"><span class="el-dot dot-blue"></span><span>Sub: "Tres espacios únicos. Banquetes de hasta 400 invitados. Coordinación completa incluida. En el hotel que fundó el turismo de Mazatlán."</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>Single CTA: "Solicitar cotización de boda" (no booking bar on this page — leads to quote form instead)</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">Brand doc section 4 + SOP Phase 3</div>Brand doc: "Beachfront ceremonies, tropical gardens, historic character." Heritage angle ("hotel que fundó el turismo de Mazatlán") adds exclusivity — no other venue in the Golden Zone can claim this.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">02 — Venue cards (3 spaces)</span><span class="block-tag tag-fix">fix</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>3-col grid: El Dorado · Las Gaviotas · La Veranda — each with: full venue photo, capacity, style description, indoor/outdoor tag, "Solicitar precio" CTA</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>Entire card linked, not just button (Fitts's Law fix)</span></div>
+      <div class="el"><span class="el-dot dot-amber"></span><span>Each card copy per brand doc: "modern and sunny" / "beachfront, elegant, formal" / "rural, natural, face to the sea"</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">Audit fix</div>Current venue cards have carousel navigation that hides El Dorado on slide 2+. All 3 visible simultaneously in a grid — no critical info buried.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-sand"><span class="block-name dark">03 — Packages (Amor Eterno & Luna de Miel)</span><span class="block-tag tag-keep">keep + improve</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>2-col side-by-side cards (not a carousel) — each with full benefit list in scannable bullets, not prose</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>Each package: "¿Qué incluye?" section with checklist · "¿Para quién es?" 1-line description · "Explorar información" CTA</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">SOP Phase 4</div>Current packages are hidden in a carousel — most users never see both. Side-by-side cards with bullet lists replace prose descriptions — scannable in under 10 seconds.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">04 — Banquet menu preview</span><span class="block-tag tag-fix">fix</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>Accordion: Primer Tiempo · Segundo Tiempo · Postre — expandable, with actual food names and descriptions</span></div>
+      <div class="el"><span class="el-dot dot-amber"></span><span>Background image: actual banquet photography from hotel (NOT the mushroom stock photo)</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>"Tarifas grupales" block: "Los banquetes tienen un precio especial para un número determinado de personas. Infórmenos..." + "Ver más" CTA</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">Audit priority #2</div>Mushroom soup stock photo completely removed. Replaced with actual hotel event photography. This was the most trust-damaging visual on the entire site.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-dark"><span class="block-name light">05 — Attributed wedding testimonial</span><span class="block-tag tag-fix">fix</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-green"></span><span>Full-width testimonial: actual couple name + city + wedding date + venue used + "quote about specific experience (coordinator, food, view)" — no anonymous praise</span></div>
+      <div class="el"><span class="el-dot dot-blue"></span><span>Couple photo or avatar initials if no photo available</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">Audit priority #7 + SOP Phase 3</div>Current Bodas testimonial is completely anonymous. Full attribution (name, city, date, venue) turns a generic quote into verifiable social proof — adjacent to the quote form, the highest-friction moment on this page.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">06 — Legal requirements accordion</span><span class="block-tag tag-keep">keep + improve</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>Accordion with clear +/- indicators: Prueba de sangre · Documentos · Testigos · Legalizar la boda — already exists, just needs proper chevron indicators and visible focus states</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">SOP Phase 5</div>Good structure, weak implementation. Chevron indicators replace the current ambiguous arrow. Focus states added per accessibility requirements.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-sand"><span class="block-name dark">07 — Quote request form</span><span class="block-tag tag-fix">fix</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>Single-column form: Nombre · Email (type="email") · Teléfono (type="tel") · Fecha estimada · Número de invitados · Espacio de interés (select) · Mensaje</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>Inline validation on each field. CTA: "Enviar solicitud de boda" (not "Submit")</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>Success message: "¡Gracias! Nuestro equipo de bodas le contactará en menos de 24 horas hábiles."</span></div>
+      <div class="el"><span class="el-dot dot-amber"></span><span>Trust micro-copy: "Hemos coordinado más de 500 bodas. Su información es privada y segura."</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">SOP Phase 3 + Phase 5</div>Action verb CTA + success message with timeline + inline validation — all three SOP Phase 3/5 requirements applied. Trust copy adjacent to form (highest-friction zone on page).</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">08 — Cross-links</span><span class="block-tag tag-new">new</span></div>
+  <div class="block-body">
+    <div class="sub-grid-3">
+      <div class="sub-block"><strong>Habitaciones</strong>Bloque de cuartos para invitados</div>
+      <div class="sub-block"><strong>Restaurantes</strong>Opciones de banquete</div>
+      <div class="sub-block"><strong>Negocios</strong>Eventos corporativos</div>
+    </div>
+  </div>
+</div>
+
+<div class="why-box">
+  <div class="why-title">Why this page improves on the current design</div>
+  <div class="why-row"><div class="why-dot wd-fix">F</div><span>All three venues visible simultaneously in a grid — no critical venue info hidden on carousel slide 2 or 3.</span></div>
+  <div class="why-row"><div class="why-dot wd-fix">F</div><span>Mushroom stock photo completely removed — the single most trust-damaging element on the current site, replaced with actual hotel event photography.</span></div>
+  <div class="why-row"><div class="why-dot wd-fix">F</div><span>Anonymous testimonial replaced with full attribution — name, city, date, venue — adjacent to the quote form where trust matters most.</span></div>
+  <div class="why-row"><div class="why-dot wd-brand">B</div><span>Heritage angle ("hotel que fundó el turismo de Mazatlán") makes Bodas at HPM uniquely historic — no competitor can claim this.</span></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 6 — NEGOCIOS
+════════════════════════════════════════════════════ -->
+<div class="page-section">
+<div class="page-label">Page 6 of 9</div>
+<div class="page-title">Negocios <span class="block-tag tag-fix">full rebuild</span></div>
+<div class="page-url">/es/negocios/</div>
+<div class="page-divider"></div>
+
+<div class="block">
+  <div class="block-header bh-navy"><span class="block-name light">01 — Hero (60vh, event space / meeting room)</span><span class="block-tag tag-fix">fix</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-purple"></span><span>H1: "Eventos corporativos frente al mar — donde el trabajo y el Pacífico se encuentran"</span></div>
+      <div class="el"><span class="el-dot dot-blue"></span><span>Sub: "3 espacios privados. Capacidad hasta 150 personas. Tecnología AV completa. A pasos de la playa."</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>Single CTA: "Solicitar presupuesto corporativo"</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">Brand doc section 4</div>Brand doc: "Oceanfront setting for retreats, multiple room blocks, informal networking spaces (terraces, bars, lounges)." H1 sells the beachfront advantage as a corporate differentiator — no bland conference room language.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">02 — Event space cards (3 spaces)</span><span class="block-tag tag-keep">keep + improve</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>3-col grid: Bugambilias (150 pax) · Ejecutivo (25 pax) · Las Garzas (48 pax) — visible simultaneously, not carousel</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>Each card: venue photo · name · capacity badge · indoor/outdoor · key feature (natural light, projector, AV) · "Solicitar presupuesto" CTA</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">SOP Phase 4</div>Current carousel hides spaces 2 and 3. Grid makes all options comparable at a glance — a corporate event planner needs to see all options simultaneously to make a decision.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-sand"><span class="block-name dark">03 — Services checklist (Corporativos + Equipo)</span><span class="block-tag tag-keep">keep + improve</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>Two-column: Corporativos (café, bufetes ligeros, banquetes, Wi-Fi, computadoras, fax, fotocopias, artículos de oficina, internet) | Equipo AV (cañones 5000 lúmenes, pantallas 3x3m, audio y micrófonos cableados e inalámbricos, pódium)</span></div>
+      <div class="el"><span class="el-dot dot-amber"></span><span>Checklist format with icons — already has good structure, just needs visual polish and mobile layout fix</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-dark"><span class="block-name light">04 — Banquet menu (same accordion component as Bodas)</span><span class="block-tag tag-fix">fix</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-amber"></span><span>Reuses the Restaurantes banquet accordion component — consistent UI. Background is actual hotel catering photo, NOT the mushroom stock image.</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">Audit priority #2</div>Same fix as Bodas page — mushroom photo out, real hotel catering in. Shared component means one fix updates both pages.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">05 — Corporate quote form</span><span class="block-tag tag-fix">fix</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>Single-column: Nombre · Empresa · Email · Teléfono (type="tel") · Tipo de evento · Fecha estimada · Número de asistentes · Espacio de interés · Mensaje</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>Tooltip on Teléfono: "Necesitamos su teléfono para confirmar los detalles de su evento" — justifies data request per SOP Phase 3</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>Success: "Gracias. Nuestro equipo de negocios le contactará en 24 horas hábiles." — timeline explicit</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">SOP Phase 3 + Phase 5</div>Tooltip justifying phone number request — one of the few places on the current site where this is needed and currently absent. Inline validation + success message with timeline closes the loop.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">06 — Cross-links</span><span class="block-tag tag-new">new</span></div>
+  <div class="block-body">
+    <div class="sub-grid-3">
+      <div class="sub-block"><strong>Bodas</strong>Eventos sociales y bodas</div>
+      <div class="sub-block"><strong>Habitaciones</strong>Bloque de cuartos</div>
+      <div class="sub-block"><strong>Todo Incluido</strong>Plan para grupos</div>
+    </div>
+  </div>
+</div>
+
+<div class="why-box">
+  <div class="why-title">Why this page improves on the current design</div>
+  <div class="why-row"><div class="why-dot wd-fix">F</div><span>All three event spaces visible in a grid — corporate planners can compare capacity and features without carousel navigation.</span></div>
+  <div class="why-row"><div class="why-dot wd-fix">F</div><span>Mushroom photo removed from banquet section — same fix as Bodas, applied consistently via shared component.</span></div>
+  <div class="why-row"><div class="why-dot wd-brand">B</div><span>H1 sells the beachfront location as a corporate retreat differentiator — "where work and the Pacific meet" — not just a generic conference room pitch.</span></div>
+  <div class="why-row"><div class="why-dot wd-new">N</div><span>Phone field tooltip justifies why the hotel needs that data — reduces form abandonment at a specific friction point identified in the SOP.</span></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 7 — DESTINO
+════════════════════════════════════════════════════ -->
+<div class="page-section">
+<div class="page-label">Page 7 of 9</div>
+<div class="page-title">Destino <span class="block-tag tag-fix">full rebuild</span></div>
+<div class="page-url">/es/destino/</div>
+<div class="page-divider"></div>
+
+<div class="block">
+  <div class="block-header bh-navy"><span class="block-name light">01 — Hero (70vh, Mazatlán cityscape/beach panorama)</span><span class="block-tag tag-fix">fix</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-purple"></span><span>H1: "Mazatlán: su casa en el Pacífico — a 15 minutos del aeropuerto, a pasos de todo"</span></div>
+      <div class="el"><span class="el-dot dot-blue"></span><span>Sub: "La Zona Dorada de Mazatlán: playas largas y suaves, clavadistas, centro histórico y la mejor gastronomía de Sinaloa — todo desde su hotel."</span></div>
+      <div class="el"><span class="el-dot dot-blue"></span><span>Booking bar at bottom — user can book directly after being inspired by the destination content</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">Brand doc section 1</div>"Cerca del Trópico de Cáncer · 15 minutos del aeropuerto · a pasos del centro." These specific facts are in the brand doc and should lead the destination pitch.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">02 — Fixed broken video section → Editorial video block</span><span class="block-tag tag-fix">fix</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-amber"></span><span>H2: "Videos de una Mazatlán sutil" — replaced black broken embed with properly embedded video player: poster image visible, play button centered, lazy-loaded iframe</span></div>
+      <div class="el"><span class="el-dot dot-blue"></span><span>3 video thumbnail cards below: each with poster image, title, and play icon — no black boxes</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">Audit priority #3</div>The broken black video box is the most immediately visible trust-damager on the entire current site. Fixed by using a proper lazy-loaded embed with poster image — renders correctly even on slow connections.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-sand"><span class="block-name dark">03 — "Your Golden Zone home base" attraction grid</span><span class="block-tag tag-brand">brand anchor</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-purple"></span><span>H2: "Su base de exploración en la Zona Dorada" — 4-col attraction card grid</span></div>
+      <div class="el"><span class="el-dot dot-blue"></span><span>Cards per brand doc: Clavadistas ("a 10 min") · Centro Histórico ("a 15 min") · Isla de la Piedra ("a 20 min") · Tours de pesca ("desde el muelle") · Acuario Mazatlán · Mercado Pino Suárez</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>Each card: photo · attraction name · distance from hotel ("a pocos minutos en taxi") · 2-line description</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">Brand doc section 4</div>"Anchor around 'Your Golden Zone home base' for exploring cliff divers, old town, islands, and Sinaloan culture. Include distance/time from hotel." — brand doc is explicit about this structure.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">04 — Photo gallery (full grid)</span><span class="block-tag tag-keep">keep + improve</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>H2: "Fotos de Mazatlán" — masonry grid, filter tabs: Todo · Playa · Ciudad · Gastronomía · Atardeceres</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>All images: WebP format, lazy-loaded, proper alt text describing scene (not "image1.jpg")</span></div>
+      <div class="el"><span class="el-dot dot-amber"></span><span>Lightbox on click — keyboard navigable, closes on Escape key</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">SOP Phase 1</div>Image optimization is the highest-impact performance fix sitewide. All images WebP + lazy-load cuts LCP time significantly — especially important on this photo-heavy page.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-dark"><span class="block-name light">05 — FAQ accordion</span><span class="block-tag tag-keep">keep + improve</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>H2: "Preguntas frecuentes sobre Mazatlán" — keeps existing 11 FAQs, adds 2 new: "¿Cómo llego desde el aeropuerto?" and "¿Es Mazatlán seguro para turistas?"</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>Proper +/- indicators (currently uses ambiguous chevrons with no visible state change)</span></div>
+      <div class="el"><span class="el-dot dot-amber"></span><span>Semantic HTML: each FAQ uses details/summary tags for native keyboard and screen reader support</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">SOP Phase 1</div>FAQ content is good. Implementation needs semantic HTML (details/summary) for accessibility + clear open/closed state indicators.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">06 — Cross-links</span><span class="block-tag tag-new">new</span></div>
+  <div class="block-body">
+    <div class="sub-grid-3">
+      <div class="sub-block"><strong>Atracciones</strong>Shows y actividades del hotel</div>
+      <div class="sub-block"><strong>Habitaciones</strong>Reservar su estancia</div>
+      <div class="sub-block"><strong>Ofertas</strong>Promociones vigentes</div>
+    </div>
+  </div>
+</div>
+
+<div class="why-box">
+  <div class="why-title">Why this page improves on the current design</div>
+  <div class="why-row"><div class="why-dot wd-fix">F</div><span>Broken black video box replaced with proper lazy-loaded embed with poster image — the most immediately visible bug on the entire current site, fixed.</span></div>
+  <div class="why-row"><div class="why-dot wd-brand">B</div><span>"Golden Zone home base" positioning — with distance labels — makes the hotel the launch pad for Mazatlán exploration. Unique advantage over isolated mega-resorts outside the city.</span></div>
+  <div class="why-row"><div class="why-dot wd-fix">F</div><span>All gallery images converted to WebP + lazy-loaded — biggest single performance improvement possible on this photo-heavy page.</span></div>
+  <div class="why-row"><div class="why-dot wd-new">N</div><span>Two new FAQ entries ("How to get from the airport?" and "Is Mazatlán safe?") address the two top search queries from first-time Mazatlán visitors.</span></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 8 — ATRACCIONES
+════════════════════════════════════════════════════ -->
+<div class="page-section">
+<div class="page-label">Page 8 of 9</div>
+<div class="page-title">Atracciones <span class="block-tag tag-fix">full rebuild</span></div>
+<div class="page-url">/es/atracciones/</div>
+<div class="page-divider"></div>
+
+<div class="block">
+  <div class="block-header bh-navy"><span class="block-name light">01 — Hero (60vh, show/entertainment photography)</span><span class="block-tag tag-fix">fix</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-purple"></span><span>H1: "Entretenimiento sin parar — shows nocturnos, actividades para niños y deportes acuáticos"</span></div>
+      <div class="el"><span class="el-dot dot-blue"></span><span>Sub: "En Hotel Playa Mazatlán nunca se conocerá el aburrimiento. Cada noche un show diferente. Cada día nuevas actividades."</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">02 — Shows nocturnos section</span><span class="block-tag tag-fix">fix</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>H2: "Temática del entretenimiento nocturno" — 3-col grid: Show Lip Sync · Show Fiesta Mexicana · Show Paraíso Caribeño — all visible simultaneously (no carousel)</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>Each card: photo · show name · day of week · brief description · "Incluido en plan todo incluido" badge</span></div>
+      <div class="el"><span class="el-dot dot-amber"></span><span>Weekly show schedule below grid — simple table: Lun/Mar/Mié/Jue/Vie/Sáb/Dom vs. Show name</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">Audit fix</div>Current carousel hides shows 2 and 3. Grid + weekly schedule lets guests plan their stay around shows before arriving — reduces "what's on tonight?" anxiety at check-in.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-sand"><span class="block-name dark">03 — Actividades para niños</span><span class="block-tag tag-keep">keep + improve</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>2-col: photo left (actual kids activity photo) · right = H2 "Actividades para niños" + bullet list: Mini Club · Albercas y toboganes · Juegos acuáticos · Área de juegos · Animación infantil diaria</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>Ages served: "Mini Club: 4–12 años. Personal altamente responsable." — reassures parents directly</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">Brand doc</div>Brand doc explicitly calls out "family-friendly atmosphere, kids inclusion in all-inclusive plans, shows, and activities" as a key homepage/attraction block requirement.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">04 — Programa recreativo de actividades</span><span class="block-tag tag-fix">fix</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>Icon grid (LINKED, not decorative): Fútbol · Voleibol · Aeróbics · Torneos · Yoga matutino — each icon links to activity detail or schedule</span></div>
+      <div class="el"><span class="el-dot dot-amber"></span><span>Activity schedule: simple weekly table (same pattern as shows)</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">Audit fix #9</div>Current Atracciones page has a large blank gray section above the footer — a broken component. This replaces it with a proper linked activity grid. Icons are interactive, not rage-click traps.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-dark"><span class="block-name light">05 — Fix: blank gray section removed entirely</span><span class="block-tag tag-fix">fix</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-amber"></span><span>The large blank gray area currently sitting above the Atracciones footer is a broken component. Removed. Page flows cleanly: Shows → Kids → Activities → Cross-links → Newsletter → Footer.</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">Audit priority #5</div>Blank sections signal an unfinished site. Removing it is zero-effort, high-trust-impact.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">06 — Cross-links</span><span class="block-tag tag-new">new</span></div>
+  <div class="block-body">
+    <div class="sub-grid-3">
+      <div class="sub-block"><strong>Todo Incluido</strong>Qué está incluido en su plan</div>
+      <div class="sub-block"><strong>Destino</strong>Explorar Mazatlán</div>
+      <div class="sub-block"><strong>Habitaciones</strong>Reservar su estancia</div>
+    </div>
+  </div>
+</div>
+
+<div class="why-box">
+  <div class="why-title">Why this page improves on the current design</div>
+  <div class="why-row"><div class="why-dot wd-fix">F</div><span>Large blank gray section above footer removed — the most visually obvious "broken page" signal on the entire current site.</span></div>
+  <div class="why-row"><div class="why-dot wd-fix">F</div><span>Shows carousel replaced with a grid + weekly schedule — guests can plan their evenings before arriving, reducing a common check-in frustration point.</span></div>
+  <div class="why-row"><div class="why-dot wd-fix">F</div><span>Activity icons are now linked to real sections — eliminates the rage-click zone identified in the audit.</span></div>
+  <div class="why-row"><div class="why-dot wd-brand">B</div><span>Kids activities section is expanded with age ranges and staff description — directly addresses the family-friendly positioning from the brand doc.</span></div>
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     PAGE 9 — FOTOS
+════════════════════════════════════════════════════ -->
+<div class="page-section">
+<div class="page-label">Page 9 of 9</div>
+<div class="page-title">Fotos <span class="block-tag tag-fix">full rebuild</span></div>
+<div class="page-url">/es/fotos/</div>
+<div class="page-divider"></div>
+
+<div class="block">
+  <div class="block-header bh-navy"><span class="block-name light">01 — Hero (40vh, best hotel shot — aerial or beachfront)</span><span class="block-tag tag-fix">fix</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-purple"></span><span>H1: "Fotos Hotel Playa Mazatlán — vea el hotel antes de llegar"</span></div>
+      <div class="el"><span class="el-dot dot-blue"></span><span>Sub: "Galería oficial. Imágenes reales de habitaciones, restaurantes, albercas, playa y eventos."</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>No booking bar on this page — user is in browse mode, not conversion mode. Single CTA in nav is enough.</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">02 — Category filter tabs</span><span class="block-tag tag-keep">keep + improve</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>Tabs: Hotel · Áreas Comunes · Bares · Restaurantes · Eventos · Habitaciones — existing tabs, add Habitaciones category (currently missing)</span></div>
+      <div class="el"><span class="el-dot dot-amber"></span><span>Active tab: navy underline indicator with gold accent, not just color change (accessibility: state communicated by more than color alone)</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">SOP Phase 1</div>Active state currently communicated by color only — accessibility violation. Underline + color satisfies WCAG AA.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-sand"><span class="block-name dark">03 — Photo masonry grid</span><span class="block-tag tag-fix">fix</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-blue"></span><span>Masonry grid (3-col desktop, 2-col tablet, 1-col mobile). All images: WebP format, lazy-loaded, descriptive alt text</span></div>
+      <div class="el"><span class="el-dot dot-green"></span><span>Lightbox on click: keyboard-navigable (← → arrows), closes on Escape, shows image caption/location label</span></div>
+      <div class="el"><span class="el-dot dot-amber"></span><span>"Load more" button below grid — not infinite scroll (infinite scroll breaks keyboard navigation)</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">SOP Phase 1</div>Image optimization on this page is the highest single-page performance win on the entire site. Full-res unoptimized photos in a grid = guaranteed LCP failure. WebP + lazy-load is mandatory.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">04 — CTA block (end of gallery)</span><span class="block-tag tag-new">new</span></div>
+  <div class="block-body">
+    <div class="elements">
+      <div class="el"><span class="el-dot dot-green"></span><span>After seeing photos, user is warm — close with: "¿Le gusta lo que ve? Reserve directamente y obtenga el mejor precio." + "Verificar disponibilidad" CTA</span></div>
+      <div class="el"><span class="el-dot dot-blue"></span><span>Minimal design — just headline + CTA on navy background, no form fields</span></div>
+    </div>
+    <div class="note-box"><div class="note-label">SOP Phase 3</div>Photo pages are high-intent browse moments. A warm CTA at the end of the gallery catches users at peak inspiration — the current page ends cold with no conversion opportunity.</div>
+  </div>
+</div>
+
+<div class="block">
+  <div class="block-header bh-white"><span class="block-name dark">05 — Cross-links</span><span class="block-tag tag-new">new</span></div>
+  <div class="block-body">
+    <div class="sub-grid-3">
+      <div class="sub-block"><strong>Habitaciones</strong>Ver tipos y reservar</div>
+      <div class="sub-block"><strong>Restaurantes</strong>Menús y horarios</div>
+      <div class="sub-block"><strong>Ofertas</strong>Paquetes disponibles</div>
+    </div>
+  </div>
+</div>
+
+<div class="why-box">
+  <div class="why-title">Why this page improves on the current design</div>
+  <div class="why-row"><div class="why-dot wd-fix">F</div><span>All images WebP + lazy-loaded — this is the most photo-dense page on the site and currently the worst LCP offender. Single biggest performance fix.</span></div>
+  <div class="why-row"><div class="why-dot wd-fix">F</div><span>Lightbox is keyboard-navigable with Escape-to-close — accessibility requirement. Current lightbox behavior is unknown/untested.</span></div>
+  <div class="why-row"><div class="why-dot wd-new">N</div><span>Warm CTA block at end of gallery captures high-intent users at peak inspiration — the current page ends cold with zero conversion opportunity.</span></div>
+  <div class="why-row"><div class="why-dot wd-fix">F</div><span>Active tab state uses underline + color (not color alone) — WCAG AA compliance for state communication.</span></div>
+</div>
+</div>
+
+</div>
